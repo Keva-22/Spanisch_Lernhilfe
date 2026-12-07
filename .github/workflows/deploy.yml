@@ -1,11 +1,8 @@
-# Baut die Seite und veröffentlicht sie auf GitHub Pages.
-# Startet bei jedem Push auf main (freigegeben) oder manuell (Actions → Run workflow).
-# Voraussetzung: Settings → Pages → Source: „GitHub Actions“.
-name: Deploy to GitHub Pages
+# AUSGESCHALTET: Die Seite enthält Buchinhalte (Nuevas Perspectivas, Veritas) und ist nur für den privaten Gebrauch.
+# Nicht veröffentlichen! Der Workflow startet nicht mehr automatisch und darf auch nicht manuell gestartet werden.
+name: Deploy to GitHub Pages (deaktiviert)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

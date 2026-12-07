@@ -13,7 +13,9 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
 - Erlaubte Pakete: Vite-Template react-ts, `react-router-dom`, `vitest`. Alles andere → vorher fragen.
 - Kein Backend, Login, externe API, Tracking, UI- oder CSS-Framework. Code schlicht halten.
 - **Vorher fragen:** Dateien löschen, Datenmodell (`src/content/types.ts`) ändern.
-  Push nach jeder Phase/Einheit ist freigegeben; jeder Push auf `main` deployt automatisch (freigegeben).
+  Push nach jeder Phase/Einheit ist freigegeben – **aber nur, solange das GitHub-Repo privat ist** (Buchinhalte!).
+- **Nichts veröffentlichen:** Die Seite enthält Inhalte aus *Nuevas Perspectivas* (Veritas, Prüfexemplare). Kein Deploy,
+  keine GitHub Pages, keine öffentlichen Links. Nutzung nur lokal (`npm run dev`).
 - Fehler nach 2 Versuchen nicht gelöst → stoppen und Problem beschreiben.
 - Commit nach jeder Einheit; Commit-Nachrichten auf Deutsch, kurz.
 
@@ -148,7 +150,6 @@ gespeicherte Fortschritt verloren. Vokabel-Fächer hängen an `fieldId|es|Richtu
 
 ## Deploy
 
-`vite.config.ts` nutzt `base: './'` (funktioniert mit HashRouter unabhängig vom Repo-Namen).
-Workflow `.github/workflows/deploy.yml` baut, testet und veröffentlicht bei jedem Push auf `main`
-(vom Nutzer freigegeben). Seite: https://keva-22.github.io/Spanisch_Lernhilfe/
-Keine weiteren Pages-Workflows anlegen (z. B. Jekyll-Vorlagen) – sie würden die ungebaute Seite veröffentlichen.
+**Kein Deploy.** Die Seite ist privat (Buchinhalte), der Workflow `.github/workflows/deploy.yml` ist deaktiviert
+und darf nicht gestartet werden. Keine weiteren Pages-Workflows anlegen. Vor jedem Push prüfen, dass das Repo privat ist:
+`gh api repos/Keva-22/Spanisch_Lernhilfe --jq .private` muss `true` liefern.

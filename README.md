@@ -20,9 +20,9 @@ npm run build   # erzeugt dist/
 npm run preview # gebaute Seite lokal ansehen
 ```
 
-## Veröffentlichen (GitHub Pages)
+## Nur privat nutzen
 
-Jeder Push auf `main` baut und veröffentlicht die Seite automatisch (GitHub Actions):
-https://keva-22.github.io/Spanisch_Lernhilfe/
+Die Seite enthält Inhalte aus den Schulbüchern *Nuevas Perspectivas* (VERITAS) und ist nur für den privaten
+Gebrauch gedacht: lokal mit `npm run dev` starten, **nicht veröffentlichen**.
 
 Mehr Details (Datenmodell, Regeln für neue Inhalte): siehe [CLAUDE.md](CLAUDE.md) und [docs/PLAN.md](docs/PLAN.md).
