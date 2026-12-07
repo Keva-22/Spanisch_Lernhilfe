@@ -60,7 +60,8 @@ const fem = (s: string) =>
 /**
  * Richtige spanische Antworten: Buchform und Kurzformen.
  * „el/la dueño/-a" → el dueño, la dueña · „rural (adj.)" → rural · „compartido/-a" → compartido, compartida ·
- * „la familia compuesta/reconstituida" → beide Varianten · „A / B" → A, B
+ * „la familia compuesta/reconstituida" → beide Varianten · „A / B" → A, B ·
+ * „invitar a alg." → invitar a alguien, invitar
  */
 export function vocabAnswers(es: string, accept: string[] = []): string[] {
   const cleaned = es
@@ -68,8 +69,11 @@ export function vocabAnswers(es: string, accept: string[] = []): string[] {
     .replace(/\([^)]*→[^)]*\)/g, '')
     .replace(/\.\.\.|…/g, ' ')
     .trim()
+  const bases = /\balg\./.test(cleaned)
+    ? [cleaned, cleaned.replace(/\balg\./g, 'alguien'), cleaned.replace(/\s*\b(a )?alg\./g, '')]
+    : [cleaned]
   const out = new Set<string>([es, ...accept])
-  for (const alternative of cleaned.split(/\s\/\s/)) {
+  for (const alternative of bases.flatMap((c) => c.split(/\s\/\s/))) {
     const a = alternative.trim()
     for (let b of [a.replace(/\(([^)]*)\)/g, '$1'), a.replace(/\([^)]*\)/g, '')]) {
       b = b.replace(/\s+/g, ' ').trim()
@@ -93,10 +97,17 @@ export function vocabAnswers(es: string, accept: string[] = []): string[] {
   return [...out].filter((x) => normalize(x))
 }
 
-/** Richtige deutsche Antworten: ganze Angabe oder einzelne Bedeutungen, ohne Artikel/„jmd."/„sich" */
+/**
+ * Richtige deutsche Antworten: ganze Angabe oder einzelne Bedeutungen, ohne Artikel/„jmd."/„sich" ·
+ * „der/die Lehrer/-in" → der Lehrer, die Lehrerin (auch ohne Artikel)
+ */
 export function germanAnswers(de: string): string[] {
   const base = de.replace(/hier:\s*/g, '')
-  const noParens = base.replace(/\([^)]*\)/g, ' ')
+  const noParens = base
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/(^|\s)(der|die|das)\/(der|die|das)\s+(\p{L}+)\/-in\b/gu, '$1$2 $4 / $3 $4in')
+    .replace(/(^|\s)(der|die|das)\/(der|die|das)\s+(\p{L}+)/gu, '$1$2 $4 / $3 $4')
+    .replace(/(\p{L}+)\/-in\b/gu, '$1 / $1in')
   const out = new Set<string>([base, noParens])
   noParens.split(/[,;/]| oder /).forEach((p) => out.add(p))
   ;[...out].forEach((p) => out.add(p.trim().replace(/^(der|die|das|ein|eine|jmd\.|jem\.|sich|etw\.)\s+/i, '')))

@@ -34,11 +34,29 @@ describe('Vokabel-Antworten aus dem Buch', () => {
     expect(checkAnswer('hacer compras', b)).toBe('correct')
   })
 
+  it('„alg." darf ausgeschrieben werden oder fehlen', () => {
+    const a = vocabAnswers('invitar a alg.')
+    expect(checkAnswer('invitar a alguien', a)).toBe('correct')
+    expect(checkAnswer('invitar', a)).toBe('correct')
+    expect(checkAnswer('invitar a alg.', a)).toBe('correct')
+    const b = vocabAnswers('dar bien/mal a alg.')
+    expect(checkAnswer('dar bien', b)).toBe('correct')
+  })
+
   it('Deutsch: einzelne Bedeutung genügt, Artikel optional', () => {
     const a = germanAnswers('die Hütte, die Berghütte')
     expect(checkAnswer('Hütte', a)).toBe('correct')
     expect(checkAnswer('die Berghütte', a)).toBe('correct')
     expect(checkAnswer('Haus', a)).toBe('wrong')
+  })
+
+  it('Deutsch: „der/die Lehrer/-in" → männliche und weibliche Form', () => {
+    const a = germanAnswers('der/die Lehrer/-in')
+    expect(checkAnswer('Lehrer', a)).toBe('correct')
+    expect(checkAnswer('die Lehrerin', a)).toBe('correct')
+    expect(checkAnswer('Lehrling', a)).toBe('wrong')
+    const b = germanAnswers('der/die Schriftsteller/-in / der/die Autor/-in')
+    expect(checkAnswer('Autorin', b)).toBe('correct')
   })
 
   it('Tippen DE → ES: fehlender Artikel und Akzent', () => {

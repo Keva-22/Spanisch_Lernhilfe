@@ -46,15 +46,15 @@ ab A2+ zusätzlich Themen-Baukasten und ein „Wort zu viel"-Text.
 
 | Unidad | Titel | Themen | Grammatik → Einheit | ID | Status |
 |---|---|---|---|---|---|
-| 1 | Hola, ¿qué tal? | sich vorstellen, Herkunft, Sprachen | Subjektpronomen, *ser*, *llamarse* (5.2) · Fragen, *no* (5.10) · *este/esta es* (5.9) · Alphabet, Betonung (5.16) · Herkunft (5.15) | `a1a2-u1` | ☐ |
-| 2 | ¡A comer! | Essen & Trinken, Tapas | Nomen, Artikel (5.1) · Verben auf *-ar* (5.2) · Zahlen 1–100, Mengen (5.17) · *te gusta/n* (5.8) | `a1a2-u2` | ☐ |
-| 3 | En el instituto | Schule, Berufe | Berufe m/w, *al/del* (5.1) · Verben auf *-er/-ir* (5.2) · *tener, ir* (5.5) · *gustar* (5.8) | `a1a2-u3` | ☐ |
-| 4 | Familia y amigos | Familie, Freunde | Adjektive (5.4) · Possessiv (5.9) · *¿quién? ¿cuándo?* (5.10) · Datum (5.17) · *conocer a* (6.10) · *lo/la* (6.5) | `a1a2-u4` | ☐ |
-| 5 | Día a día | Tagesablauf, Uhrzeit | *hago, salgo* (5.5) · reflexive Verben (5.7) · Diphthong (5.6) · *querer, poder, tener que* (5.11) · *nunca* (5.10) · Uhrzeit (5.17) | `a1a2-u5` | ☐ |
-| 6 | Tiempo libre | Freizeit, Verabredungen, Sport | *gustar, encantar, interesar* (5.8) · *estar* + Gerundio (5.12) · *decir, venir, jugar* (5.5, 5.6) · *ir a* + Inf. (5.11) | `a1a2-u6` | ☐ |
-| 7 | Mi casa | Zimmer, Wohnung, Möbel | *gran, buen, mal* (5.4) · Vergleich, Superlativ (6.6) · *ser/estar/hay* (5.3) · Präpositionen (5.18) | `a1a2-u7` | ☐ |
-| 8 | En la ciudad | Weg, Verkehrsmittel, Gebäude | *ser/estar/hay* (5.13) · *mucho, poco* (6.8) · *saber, seguir, repetir* (5.5, 5.6) · *en* + Verkehrsmittel, *para* + Inf. (5.18) · Zahlen ab 100 (5.17) | `a1a2-u8` | ☐ |
-| 9 | De viaje | Reisen, Hotel, Bahn | *otro/-a* (6.8) · *¿cuál?* (5.10) · *preferir* (5.6) · *quería* (6.3) · Indefinido (6.2) | `a1a2-u9` | ☐ |
+| 1 | Hola, ¿qué tal? | sich vorstellen, Herkunft, Sprachen | Subjektpronomen, *ser*, *llamarse* (5.2) · Fragen, *no* (5.10) · *este/esta es* (5.9) · Alphabet, Betonung (5.16) · Herkunft (5.15) | `a1a2-u1` | ✅ |
+| 2 | ¡A comer! | Essen & Trinken, Tapas | Nomen, Artikel (5.1) · Verben auf *-ar* (5.2) · Zahlen 1–100, Mengen (5.17) · *te gusta/n* (5.8) | `a1a2-u2` | ✅ |
+| 3 | En el instituto | Schule, Berufe | Berufe m/w, *al/del* (5.1) · Verben auf *-er/-ir* (5.2) · *tener, ir* (5.5) · *gustar* (5.8) | `a1a2-u3` | ✅ |
+| 4 | Familia y amigos | Familie, Freunde | Adjektive (5.4) · Possessiv (5.9) · *¿quién? ¿cuándo?* (5.10) · Datum (5.17) · *conocer a* (6.10) · *lo/la* (6.5) | `a1a2-u4` | ✅ |
+| 5 | Día a día | Tagesablauf, Uhrzeit | *hago, salgo* (5.5) · reflexive Verben (5.7) · Diphthong (5.6) · *querer, poder, tener que* (5.11) · *nunca* (5.10) · Uhrzeit (5.17) | `a1a2-u5` | ✅ |
+| 6 | Tiempo libre | Freizeit, Verabredungen, Sport | *gustar, encantar, interesar* (5.8) · *estar* + Gerundio (5.12) · *decir, venir, jugar* (5.5, 5.6) · *ir a* + Inf. (5.11) | `a1a2-u6` | ✅ |
+| 7 | Mi casa | Zimmer, Wohnung, Möbel | *gran, buen, mal* (5.4) · Vergleich, Superlativ (6.6) · *ser/estar/hay* (5.3) · Präpositionen (5.18) | `a1a2-u7` | ✅ |
+| 8 | En la ciudad | Weg, Verkehrsmittel, Gebäude | *ser/estar/hay* (5.13) · *mucho, poco* (6.8) · *saber, seguir, repetir* (5.5, 5.6) · *en* + Verkehrsmittel, *para* + Inf. (5.18) · Zahlen ab 100 (5.17) | `a1a2-u8` | ✅ |
+| 9 | De viaje | Reisen, Hotel, Bahn | *otro/-a* (6.8) · *¿cuál?* (5.10) · *preferir* (5.6) · *quería* (6.3) · Indefinido (6.2) | `a1a2-u9` | ✅ |
 
 ### Band 2 – A2+
 
@@ -258,6 +258,8 @@ Je Unidad bzw. Einheit: Gegenlesen, `npm test` + `npm run build`, Commit, Häkch
   Teil (Lektion/Ejercicios/¡A profundizar!/¡Acuérdate!); danach **jede Seite gegen das Bild gegengelesen**
   (Akzente, Artikel, Endungen *-o/-a*). Beispielsätze werden nicht übernommen.
 - B1 Unidad 1–3: aus der Vorlage übernommen und stichprobenartig gegen das Buch geprüft.
+- A1–A2: Zwischenüberschrift „Comunicación" zählt als Lektion. Offensichtliche Druckfehler im Buch
+  (z. B. *el albúm*, „Slovakei") werden korrigiert übernommen.
 
 ## 9. Antwortprüfung (unverändert)
 
