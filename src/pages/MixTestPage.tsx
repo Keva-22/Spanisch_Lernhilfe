@@ -1,14 +1,20 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import TestRunner, { type TestItem } from '../components/TestRunner.tsx'
-import { units, unitNumber, unitsOfGrade } from '../content/index.ts'
-import { grades } from '../content/meta.ts'
-import type { Unit } from '../content/types.ts'
+import { bookUnits, getBookUnit, getUnit, units, unitNumber, unitsOfGrade } from '../content/index.ts'
+import { getBook, grades } from '../content/meta.ts'
+import type { BookUnit, Unit } from '../content/types.ts'
+import { textOn } from '../lib/color.ts'
 import { recordMix, useProgress } from '../lib/progress.ts'
 import { shuffle } from '../lib/random.ts'
 import { defaultInstruction } from '../lib/tasks.ts'
 
 const SIZES = [10, 20, 30]
+
+/** fertige Grammatik-Einheiten einer Unidad */
+const grammarOf = (b: BookUnit) => [...new Set(b.grammar.flatMap((g) => g.units))].filter((id) => getUnit(id))
+const grammarOfIds = (ids: string[]) => [...new Set(ids.flatMap((id) => (getBookUnit(id) ? grammarOf(getBookUnit(id)!) : [])))]
+const withGrammar = bookUnits.filter((b) => grammarOf(b).length > 0)
 
 /** Alle Aufgaben einer Einheit (ohne freie Übersetzungen – die sind nicht automatisch bewertbar) */
 function tasksOf(unit: Unit): TestItem[] {
@@ -27,7 +33,10 @@ function tasksOf(unit: Unit): TestItem[] {
 export default function MixTestPage() {
   const [params] = useSearchParams()
   const initialGrade = Number(params.get('grade'))
-  const [chosen, setChosen] = useState<string[]>(() => unitsOfGrade(initialGrade).map((u) => u.id))
+  const fromBook = params.get('u')?.split(',') ?? []
+  const [chosen, setChosen] = useState<string[]>(() =>
+    fromBook.length ? grammarOfIds(fromBook) : unitsOfGrade(initialGrade).map((u) => u.id),
+  )
   const [size, setSize] = useState(10)
   const [items, setItems] = useState<TestItem[] | null>(null)
   const [label, setLabel] = useState('')
@@ -36,6 +45,11 @@ export default function MixTestPage() {
 
   const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))
   const selectGrade = (grade: number) => setChosen(unitsOfGrade(grade).map((u) => u.id))
+  const toggleBook = (b: BookUnit) => {
+    const ids = grammarOf(b)
+    const all = ids.every((id) => chosen.includes(id))
+    setChosen((c) => (all ? c.filter((x) => !ids.includes(x)) : [...new Set([...c, ...ids])]))
+  }
   const available = units.filter((u) => chosen.includes(u.id)).flatMap(tasksOf)
 
   const start = () => {
@@ -43,7 +57,17 @@ export default function MixTestPage() {
     const gradeMatch = grades.find(
       (g) => unitsOfGrade(g.grade).length > 0 && unitsOfGrade(g.grade).every((u) => chosen.includes(u.id)) && selectedUnits.every((u) => u.grade === g.grade),
     )
-    setLabel(gradeMatch ? gradeMatch.title : `${selectedUnits.length} Einheit${selectedUnits.length === 1 ? '' : 'en'}`)
+    const books = withGrammar.filter((b) => grammarOf(b).every((id) => chosen.includes(id)))
+    const covered = new Set(books.flatMap(grammarOf))
+    const bookLabel =
+      books.length > 0 && chosen.every((id) => covered.has(id))
+        ? books.map((b) => `${getBook(b.book)?.short} ${b.short}`).join(', ')
+        : ''
+    setLabel(
+      gradeMatch
+        ? gradeMatch.title
+        : bookLabel || `${selectedUnits.length} Einheit${selectedUnits.length === 1 ? '' : 'en'}`,
+    )
     setItems(shuffle(available).slice(0, size))
     setRun((r) => r + 1)
   }
@@ -52,7 +76,7 @@ export default function MixTestPage() {
     return (
       <div className="page">
         <p className="crumbs">
-          <Link to="/">Start</Link> › <Link to="/mix" onClick={() => setItems(null)}>Mix-Test</Link> › {label}
+          <Link to="/more">Mehr</Link> › <Link to="/mix" onClick={() => setItems(null)}>Mix-Test</Link> › {label}
         </p>
         <h1>Mix-Test: {label}</h1>
         <TestRunner key={run} items={items} onFinish={(points, max) => recordMix(label, points, max)} />
@@ -68,7 +92,7 @@ export default function MixTestPage() {
   return (
     <div className="page">
       <p className="crumbs">
-        <Link to="/">Start</Link> › Mix-Test
+        <Link to="/more">Mehr</Link> › Mix-Test
       </p>
       <h1>Mix-Test</h1>
       <p className="lead">Zufällige Aufgaben aus den gewählten Einheiten – mit Punkten und Auswertung pro Einheit.</p>
@@ -96,6 +120,26 @@ export default function MixTestPage() {
             Auswahl leeren
           </button>
         </div>
+
+        {withGrammar.length > 0 && (
+          <>
+            <h2>Nach Unidad</h2>
+            <div className="chip-row">
+              {withGrammar.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  className="chip uc"
+                  style={{ '--uc': b.color, '--uc-ink': textOn(b.color) } as CSSProperties}
+                  aria-pressed={grammarOf(b).every((id) => chosen.includes(id))}
+                  onClick={() => toggleBook(b)}
+                >
+                  {getBook(b.book)?.short} · {b.label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         <h2>Oder einzelne Einheiten</h2>
         {grades.map((g) => {

@@ -7,7 +7,7 @@ export default function VerbsPage() {
   return (
     <div className="page">
       <p className="crumbs">
-        <Link to="/">Start</Link> › Verbtabellen
+        <Link to="/more">Mehr</Link> › Verbtabellen
       </p>
       <h1>Verbtabellen</h1>
       <p className="lead">

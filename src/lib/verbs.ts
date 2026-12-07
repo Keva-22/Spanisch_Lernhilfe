@@ -38,14 +38,51 @@ export function conjugate(verb: Verb, tense: TenseId): string[] {
   }
 }
 
-/** Imperativ: usted/ustedes und alle verneinten Formen kommen aus dem Subjuntivo */
-export function imperativeRows(verb: Verb): { person: string; affirmative: string; negative: string }[] | null {
+export const IMP_PERSONS = ['tú', 'usted', 'nosotros/-as', 'vosotros/-as', 'ustedes'] as const
+
+/** Imperativ für 5 Personen: tú/vosotros aus den Daten, der Rest (und alle verneinten Formen) aus dem Subjuntivo */
+export function imperativeForms(verb: Verb): { affirmative: string[]; negative: string[] } | null {
   if (!verb.imperative) return null
   const s = verb.subjunctive
-  return [
-    { person: 'tú', affirmative: verb.imperative.tu, negative: `no ${s[1]}` },
-    { person: 'usted', affirmative: s[2], negative: `no ${s[2]}` },
-    { person: 'vosotros/-as', affirmative: verb.imperative.vosotros, negative: `no ${s[4]}` },
-    { person: 'ustedes', affirmative: s[5], negative: `no ${s[5]}` },
-  ]
+  return {
+    affirmative: [verb.imperative.tu, s[2], verb.inf === 'ir' ? 'vamos' : s[3], verb.imperative.vosotros, s[5]],
+    negative: [s[1], s[2], s[3], s[4], s[5]].map((f) => `no ${f}`),
+  }
+}
+
+export function imperativeRows(verb: Verb): { person: string; affirmative: string; negative: string }[] | null {
+  const forms = imperativeForms(verb)
+  if (!forms) return null
+  return IMP_PERSONS.map((person, i) => ({ person, affirmative: forms.affirmative[i], negative: forms.negative[i] }))
+}
+
+/** Zeiten im Konjugations-Trainer (Imperativ: 5 Personen) */
+export type TrainerTense = TenseId | 'imp_afirm' | 'imp_neg'
+
+export const trainerTenses: { id: TrainerTense; name: string }[] = [
+  ...verbTenses.map((t) => {
+    const name = t.name.replace('Pretérito ', '')
+    return { id: t.id, name: name.charAt(0).toUpperCase() + name.slice(1) }
+  }),
+  { id: 'imp_afirm', name: 'Imperativ bejaht' },
+  { id: 'imp_neg', name: 'Imperativ verneint' },
+]
+
+/** weitere richtige Formen im Trainer */
+const ALTERNATIVES: Record<string, string[]> = { 'ir|imp_afirm|2': ['vayamos'] }
+
+export function trainerForms(verb: Verb, tense: TrainerTense): { persons: readonly string[]; forms: string[] } | null {
+  if (tense === 'imp_afirm' || tense === 'imp_neg') {
+    const f = imperativeForms(verb)
+    return f ? { persons: IMP_PERSONS, forms: tense === 'imp_afirm' ? f.affirmative : f.negative } : null
+  }
+  return { persons: PERSONS, forms: conjugate(verb, tense) }
+}
+
+/** richtige Antworten für eine Person (verneinter Imperativ auch ohne „no") */
+export function trainerAnswers(verb: Verb, tense: TrainerTense, person: number): string[] {
+  const t = trainerForms(verb, tense)
+  if (!t) return []
+  const answers = [t.forms[person], ...(ALTERNATIVES[`${verb.inf}|${tense}|${person}`] ?? [])]
+  return tense === 'imp_neg' ? [...answers, ...answers.map((a) => a.replace(/^no /, ''))] : answers
 }

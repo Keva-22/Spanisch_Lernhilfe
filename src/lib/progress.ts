@@ -1,7 +1,6 @@
-// Fortschritt im localStorage: erledigte Übungen, Testergebnisse, Vokabel-Fächer (Leitner).
+// Fortschritt im localStorage: Übungen, Tests, Vokabeln (gewusst/unsicher), eigene Wörter, Schularbeit,
+// Lernplan, Selbsteinschätzung, Entwürfe. Ein Eintrag, Version bleibt v1 (neue Felder werden ergänzt).
 import { useSyncExternalStore } from 'react'
-
-export type Direction = 'es-de' | 'de-es'
 
 export interface ExerciseResult {
   correct: number
@@ -17,17 +16,54 @@ export interface TestResult {
   at: number
 }
 
+/** 1 = unsicher, 2 = gewusst (wie in der Lernbox-Vorlage) */
+export type Known = 1 | 2
+
+/** Selbsteinschätzung: 0 = unsicher, 1 = geht so, 2 = sicher */
+export type SelfRating = 0 | 1 | 2
+
+export interface OwnWord {
+  id: string
+  es: string
+  de: string
+}
+
+export interface Exam {
+  /** JJJJ-MM-TT */
+  date: string
+  /** Unidad-IDs */
+  units: string[]
+}
+
 export interface ProgressData {
   exercises: Record<string, ExerciseResult>
   tests: Record<string, TestResult>
   mix?: { label: string; points: number; max: number; at: number }
-  /** Schlüssel aus vocabKey() → Fach 1–5 */
-  vocab: Record<string, number>
+  /** Schlüssel aus wordKey() */
+  words: Record<string, Known>
+  own: OwnWord[]
+  exam?: Exam
+  /** abgehakte Lernplan-Punkte: „JJJJ-MM-TT:Nr." */
+  planDone: Record<string, boolean>
+  self: Record<string, SelfRating>
+  /** Entwürfe im Schreibtrainer je Textsorte */
+  drafts: Record<string, string>
+  /** Bestwerte (Schnell-Quiz, „Wort zu viel") */
+  best: Record<string, number>
 }
 
 const STORAGE_KEY = 'spanisch-lernhilfe:progress:v1'
 
-const empty = (): ProgressData => ({ exercises: {}, tests: {}, vocab: {} })
+const empty = (): ProgressData => ({
+  exercises: {},
+  tests: {},
+  words: {},
+  own: [],
+  planDone: {},
+  self: {},
+  drafts: {},
+  best: {},
+})
 
 function load(): ProgressData {
   try {
@@ -62,6 +98,8 @@ export function useProgress(): ProgressData {
   return useSyncExternalStore(subscribe, () => state)
 }
 
+export const getProgress = () => state
+
 export function recordExercise(id: string, correct: number, total: number) {
   update((p) => ({
     ...p,
@@ -86,13 +124,58 @@ export function recordMix(label: string, points: number, max: number) {
   update((p) => ({ ...p, mix: { label, points, max, at: Date.now() } }))
 }
 
-export const vocabKey = (fieldId: string, es: string, dir: Direction) => `${fieldId}|${es}|${dir}`
+/** Vokabel-Schlüssel: Unidad- bzw. Wortfeld-ID + spanisches Wort (eigene Wörter: „own|<id>") */
+export const wordKey = (unitId: string, es: string) => `${unitId}|${es}`
 
-/** Fach 1–5; neue Karten liegen in Fach 1 */
-export const boxOf = (p: ProgressData, key: string) => p.vocab[key] ?? 1
+export function markWord(key: string, known: Known) {
+  update((p) => ({ ...p, words: { ...p.words, [key]: known } }))
+}
 
-export function setBox(key: string, box: number) {
-  update((p) => ({ ...p, vocab: { ...p.vocab, [key]: Math.min(5, Math.max(1, box)) } }))
+export function resetWords(keys?: string[]) {
+  update((p) => {
+    if (!keys) return { ...p, words: {} }
+    const words = { ...p.words }
+    for (const k of keys) delete words[k]
+    return { ...p, words }
+  })
+}
+
+export function addOwnWord(es: string, de: string) {
+  const word: OwnWord = { id: Date.now().toString(36), es, de }
+  update((p) => ({ ...p, own: [...p.own, word] }))
+}
+
+export function removeOwnWord(id: string) {
+  update((p) => {
+    const words = { ...p.words }
+    delete words[`own|${id}`]
+    return { ...p, own: p.own.filter((w) => w.id !== id), words }
+  })
+}
+
+export function setExam(exam: Exam | undefined) {
+  update((p) => ({ ...p, exam, planDone: exam?.date === p.exam?.date ? p.planDone : {} }))
+}
+
+export function setPlanDone(key: string, done: boolean) {
+  update((p) => ({ ...p, planDone: { ...p.planDone, [key]: done } }))
+}
+
+export function setSelf(id: string, rating: SelfRating | undefined) {
+  update((p) => {
+    const self = { ...p.self }
+    if (rating === undefined) delete self[id]
+    else self[id] = rating
+    return { ...p, self }
+  })
+}
+
+export function saveDraft(id: string, text: string) {
+  update((p) => ({ ...p, drafts: { ...p.drafts, [id]: text } }))
+}
+
+export function recordBest(id: string, score: number) {
+  update((p) => ({ ...p, best: { ...p.best, [id]: Math.max(score, p.best[id] ?? 0) } }))
 }
 
 export function resetProgress() {

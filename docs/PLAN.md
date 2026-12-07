@@ -12,8 +12,8 @@ Spanien-Spanisch inkl. *vosotros*. **Nur privat** (Buchinhalte): lokal mit `npm 
 
 - **Status:** ☐ offen · 🧪 teilweise (z. B. Vokabeln drin, Themen/„Wort zu viel" folgen) · ✅ fertig
 - **Bereiche:** ZM = Zeiten & Modi · GR = Weitere Grammatik · TF = Typische Fehler
-- **Freigegeben:** alle drei Bände · Lernbox-Stil · Seite privat (kein Deploy) · Push nur bei privatem Repo.
-- **Wartet auf OK:** Datenmodell (Abschnitt 5), Löschen alter Seiten (Abschnitt 6), Reihenfolge (Abschnitt 7).
+- **Freigegeben:** alle drei Bände · Lernbox-Stil · Datenmodell (Abschnitt 5) · Löschen der alten Seiten (Abschnitt 6) ·
+  Reihenfolge A1–A2 → A2+ → B1 (Abschnitt 7) · Seite privat (kein Deploy) · Push nur bei privatem Repo.
 
 ## 1. Aufbau der Seite (wie die Vorlage)
 
@@ -25,7 +25,7 @@ Spanien-Spanisch inkl. *vosotros*. **Nur privat** (Buchinhalte): lokal mit `npm 
      (Akzent-Tasten, Artikel-Hinweis), **Liste zum Abdecken** (+ Suche, Drucken). Seitenleiste: „Gewusst" pro Unidad,
      **eigene Vokabeln** aus dem Unterricht.
   2. **Grammatik** – oben **Konjugations-Trainer** (Zeiten wählbar, inkl. Imperativ bejaht/verneint) und **Verbtabelle**
-     (35 Verben). Darunter die **Grammatik-Themen der gewählten Unidad** (wie im Buch-Inhaltsverzeichnis) → Erklärung +
+     (36 Verben). Darunter die **Grammatik-Themen der gewählten Unidad** (wie im Buch-Inhaltsverzeichnis) → Erklärung +
      Schnell-Quiz daneben, Link zu Übungen (3 Stufen) und Mini-Test.
   3. **Schreiben** – Textsorten der SRDP mit Aufbau (antippbare Teile → Redemittel), **Themen-Baukasten** pro Unidad,
      **Mustertexte** (Redemittel markierbar), **Schreibtrainer** (Wortzahl, Aufbau-Checks, Entwurf bleibt gespeichert),
@@ -76,9 +76,9 @@ ab A2+ zusätzlich Themen-Baukasten und ein „Wort zu viel"-Text.
 | Unidad | Titel | Themen | Grammatik → Einheit | ID | Status |
 |---|---|---|---|---|---|
 | 0 | ¡Ya sabemos mucho! | Wiederholung Band 2 | – | `b1-u0` | ☐ |
-| 1 | Un viaje por España | Madrid, Comunidades, Canarias, Bilbao, Tourismus | Vergangenheit (6.4) · Futuro (7.1) · Pluscuamperfecto (7.3) · *conmigo/contigo* (6.5) · indirekte Rede (8.1) | `b1-u1` | ☐ |
-| 2 | Convivencia | Wohnformen, WG, Familie, *hijos eternos*, Haustiere | Adjektive (5.4) · Subjuntivo-Formen (7.4) · Subjuntivo im Relativsatz (7.11) | `b1-u2` | ☐ |
-| 3 | Salud y bienestar | Gesundheit, Ernährung, Sucht | Imperativ (6.9, 7.6) · Condicional (7.2) · Periphrasen mit Gerundio (7.7) | `b1-u3` | ☐ |
+| 1 | Un viaje por España | Madrid, Comunidades, Canarias, Bilbao, Tourismus | Vergangenheit (6.4) · Futuro (7.1) · Pluscuamperfecto (7.3) · *conmigo/contigo* (6.5) · indirekte Rede (8.1) | `b1-u1` | ✅ |
+| 2 | Convivencia | Wohnformen, WG, Familie, *hijos eternos*, Haustiere | Adjektive (5.4) · Subjuntivo-Formen (7.4) · Subjuntivo im Relativsatz (7.11) | `b1-u2` | ✅ |
+| 3 | Salud y bienestar | Gesundheit, Ernährung, Sucht | Imperativ (6.9, 7.6) · Condicional (7.2) · Periphrasen mit Gerundio (7.7) | `b1-u3` | ✅ |
 | 4 | ¡Cuidemos nuestro planeta! | Umwelt, Tiere, Energie, Verkehr, Recycling | Subjuntivo (7.4) · *cuando/mientras* + Subj. (7.11) · unpersönliche Ausdrücke, Gefühl (7.10) · *aunque* (7.5) | `b1-u4` | ☐ |
 | 5 | Escuela de la vida | Schulsystem, Ausbildung, Jugendarbeitslosigkeit, Bewerbung | Subjuntivo: Hoffnung, Wille, Gefühl, Empfehlung (7.10) · *ponerse, volverse, hacerse* (8.2) · unpersönliche Formen (8.3) · Futuro perfecto (7.1) | `b1-u5` | ☐ |
 | 6 | Arte y cultura | Kunst, Lesen, Kino, Architektur, Malerei | Passiv, *pasiva refleja* (8.3) · Imperfecto de subjuntivo + Bedingungssätze (8.4) | `b1-u6` | ☐ |
@@ -155,7 +155,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | T1 | E-Mail (informell und formell) | A2 ¡Prep! 2 | 180–220 | `email` | ✅ |
 | T2 | Blogeintrag | – | 180–220 | `blog-post` | ☐ |
 | T3 | Artikel | A2 ¡Prep! 3 | 180–220 | `article` | ☐ |
-| T4 | Informe / Bericht (mit und ohne Statistik) | B1 ¡Prep! 1 | 180–220 | `report` | ☐ |
+| T4 | Informe / Bericht (mit und ohne Statistik) | B1 ¡Prep! 1 | 180–220 | `report` | ✅ |
 | T5 | Kommentar (Meinung zu einem Text/Thema) | – | 180–220 | `comment` | ☐ |
 
 Jede Textsorte: Aufbau (antippbare Teile → Redemittel), Mustertexte, Schreibtrainer mit Wortzahl und Checks.
@@ -180,12 +180,12 @@ Die früher geplanten Wortfelder W6.2–W7.5 entfallen – die Buchvokabeln deck
 
 | Bereich | Inhalt |
 |---|---|
-| Verbtabelle & Konjugations-Trainer | 35 Verben (bisherige 23 + *viajar, conducir, valer, caer, seguir, preferir, pensar, volver, empezar, leer, escribir, llegar, buscar* – soweit nicht schon da) in allen Zeiten, Imperativ bejaht + verneint für *tú, usted, nosotros, vosotros, ustedes* |
+| Verbtabelle & Konjugations-Trainer | 36 Verben (bisherige 23 + *viajar, conducir, valer, caer, seguir, preferir, pensar, volver, empezar, leer, escribir, llegar, buscar*) in allen Zeiten, Imperativ bejaht + verneint für *tú, usted, nosotros, vosotros, ustedes* |
 | Zeitenübersicht | Zeitstrahl wie bisher, ergänzt um Futuro perfecto und Imperfecto de subjuntivo |
 | Mix-Test | zufällige Aufgaben aus gewählten Unidades/Einheiten (10/20/30) |
 | Vorlesen | 🔊 bei Vokabeln, Karteikarten, Beispielsätzen, Mustertexten (Browser-Sprachausgabe) |
 
-## 5. Datenmodell (neu – wartet auf OK)
+## 5. Datenmodell (neu)
 
 ```ts
 type BookId = 'a1a2' | 'a2p' | 'b1'                 // meta.ts: books (Titel, GERS, Klassen)
@@ -235,20 +235,19 @@ interface BookWord {
 | `#/plan` | Schularbeit, Lernplan, Selbsteinschätzung |
 | `#/verbs/:verb`, `#/tenses`, `#/mistakes`, `#/mix`, `#/search`, `#/progress` | Mehr |
 
-**Wird ersetzt und gelöscht (wartet auf OK):** `HomePage`, `GradePage`, `AreaPage`, `VocabIndexPage`, `FlashcardsPage`,
+**Wird ersetzt und gelöscht:** `HomePage`, `GradePage`, `AreaPage`, `VocabIndexPage`, `FlashcardsPage`,
 `TypingPage`, `VerbDrillPage`, `BoxBars` – ihre Funktionen stecken danach in den Lernbox-Tabs (Karteikarten, Tippen,
 Konjugations-Trainer). Leitner-Fächer entfallen zugunsten von gewusst/unsicher wie in der Vorlage.
 
-## 7. Reihenfolge (Vorschlag)
+## 7. Reihenfolge
 
-1. **Gerüst + B1 Unidad 1–3:** Lernbox-Design, Tabs, Band-/Unidad-Filter, alle Vokabel-Modi, Grammatik-Tab mit Trainer
+1. ✅ **Gerüst + B1 Unidad 1–3:** Lernbox-Design, Tabs, Band-/Unidad-Filter, alle Vokabel-Modi, Grammatik-Tab mit Trainer
    und Verbtabelle, Schreiben-Tab, Plan-Tab; Daten aus der Vorlage (607 Vokabeln, Report, Themen, „Wort zu viel").
-   → Die Seite kann dann alles, was die Vorlage kann.
-2. **B1 komplett:** Vokabeln ¡Ya sabemos!, Unidad 4–6, Opción 1–3; Einheiten 7.3, 7.4, 7.10, 7.11, 7.5, 8.1–8.4, 7.1,
-   7.2, 6.9, 7.6, 7.7, 6.4; Themen-Baukasten + „Wort zu viel" für Unidad 4–6.
-3. **A2+ komplett:** Vokabeln Unidad 0–9; restliche Einheiten 6.x, 7.8, 7.9; Textsorten E-Mail formell, Artikel, Blog,
-   Kommentar.
-4. **A1–A2 komplett:** Vokabeln Unidad 1–9; Einheiten 5.17, 5.18, 6.6, 6.10.
+2. **A1–A2 komplett:** Vokabeln Unidad 1–9; Einheiten 5.17, 5.18, 6.5, 6.6, 6.8, 6.10.
+3. **A2+ komplett:** Vokabeln Unidad 0–9; Einheiten 6.1, 6.3, 6.4, 6.7, 6.9, 6.11–6.14, 7.1, 7.2, 7.4, 7.6–7.11;
+   Textsorten E-Mail formell, Artikel, Blog, Kommentar; Themen-Baukasten + „Wort zu viel".
+4. **B1 komplett:** Vokabeln ¡Ya sabemos!, Unidad 4–6, Opción 1–3; Einheiten 7.3, 7.5, 8.1–8.4;
+   Themen-Baukasten + „Wort zu viel" für Unidad 4–6.
 
 Je Unidad bzw. Einheit: Gegenlesen, `npm test` + `npm run build`, Commit, Häkchen hier. Push nur bei privatem Repo.
 

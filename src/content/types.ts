@@ -1,4 +1,4 @@
-// Datenmodell für alle Inhalte. Neue Inhalte = neue Datei in units/, vocab/ oder text-types/.
+// Datenmodell für alle Inhalte. Neue Inhalte = neue Datei in units/, vocab/, text-types/ oder book/.
 
 /** Klasse (5, 6, 7 – für Klasse 8 reichen neue Daten + ein Eintrag in meta.ts) */
 export type Grade = number
@@ -150,7 +150,39 @@ export interface VocabField {
   words: Word[]
 }
 
-/** Textsorte (Extra): Aufbau mit Redemitteln, Musterbeispiel, Checkliste */
+/** Teil einer Textsorte (antippbar im Schreiben-Tab) */
+export interface TextPart {
+  part: string
+  /** worum es in diesem Teil geht, kurz */
+  goal?: string
+  tip: string
+  phrases: Example[]
+}
+
+/** Mustertext; Absätze als [Zwischenüberschrift, Text] (Überschrift darf leer sein) */
+export interface ModelText {
+  title: string
+  /** Unidad-ID, zu der der Text passt (Farbe, Filter) */
+  unit?: string
+  task: string
+  points?: string[]
+  /** Balkengrafik (Übungsdaten): [Beschriftung, Prozent, hervorheben?] */
+  chart?: { title: string; caption: string; rows: [string, number, boolean?][] }
+  head?: string[]
+  body: [string, string][]
+  /** Grammatik im Text, kurz */
+  grammar?: string
+}
+
+/** automatischer Check im Schreibtrainer */
+export type WritingCheck =
+  | { type: 'words' } // Wortzahl im Zielbereich
+  | { type: 'header'; fields: string[] } // Kopfzeilen wie „Fecha:“, „Asunto:“
+  | { type: 'headings'; min: number } // Zwischenüberschriften
+  | { type: 'phrases'; label: string; min: number; items: string[] } // z. B. Konnektoren
+  | { type: 'percent' } // Prozentangaben mit Artikel (el 35 %)
+
+/** Textsorte: Aufbau mit Redemitteln, Mustertexte, Schreibtrainer */
 export interface TextType {
   id: string
   title: string
@@ -160,9 +192,77 @@ export interface TextType {
   /** Wofür, typische Aufgabe, Umfang */
   description: string
   /** Aufbau: Teil, Tipp, Redemittel */
-  structure: { part: string; tip: string; phrases: Example[] }[]
+  structure: TextPart[]
+  /** zweite Variante des Aufbaus, z. B. Informe ohne Statistik */
+  variant?: { label: string; mainLabel: string; structure: TextPart[] }
   /** weitere Redemittel (z. B. Konnektoren) */
   phrases: { title: string; items: Example[] }[]
-  model: { task: string; text: string; de: string }
+  /** Mustertext mit Übersetzung */
+  model?: { task: string; text: string; de: string }
+  /** weitere Mustertexte (Schreiben-Tab) */
+  models?: ModelText[]
+  /** Redemittel, die in Mustertexten markiert werden */
+  highlight?: string[]
   checklist: string[]
+  /** Ziel-Wortzahl im Schreibtrainer */
+  words?: [number, number]
+  /** Vorlage zum Einfügen im Schreibtrainer */
+  template?: string
+  checks?: WritingCheck[]
+}
+
+/** Band von Nuevas Perspectivas Austria */
+export type BookId = 'a1a2' | 'a2p' | 'b1'
+
+/** Teil der Vokabelliste: Lektion · Ejercicios · ¡A profundizar! · ¡Acuérdate! */
+export type WordPart = 'L' | 'E' | 'P' | 'A'
+
+/** Wort aus dem Vocabulario cronológico (ohne Beispielsatz) */
+export interface BookWord {
+  /** wie im Buch: „el/la silbador/-a", „rural (adj.)" */
+  es: string
+  de: string
+  part: WordPart
+  /** im Buch kursiv = passiver Wortschatz */
+  passive?: true
+  /** weitere richtige Antworten im Tipp-Modus */
+  accept?: string[]
+}
+
+/** Karte im Themen-Baukasten (Inline-Formatierung erlaubt) */
+export interface TopicCard {
+  title: string
+  items?: string[]
+  /** Vor- und Nachteile */
+  proCon?: { pro: string[]; con: string[] }
+  table?: { head: string[]; rows: string[][] }
+}
+
+/** „Wort zu viel": Zeile und überflüssiges Wort ('' = Zeile ist korrekt) */
+export type ExtraWordLine = [string, string]
+
+/** Unidad eines Bandes: Inhaltsverzeichnis, Vokabeln, Themen, „Wort zu viel" */
+export interface BookUnit {
+  id: string
+  book: BookId
+  /** „Unidad 4", „¡Ya sabemos mucho!", „Opción 1" */
+  label: string
+  /** kurz für Chips: „U4", „0", „O1" */
+  short: string
+  order: number
+  title: string
+  /** Unidad-Farbe wie im Buch */
+  color: string
+  themes: string[]
+  /** Kommunikationsziele → Selbsteinschätzung */
+  goals: string[]
+  /** Grammatik laut Buch → Einheit-IDs */
+  grammar: { label: string; units: string[] }[]
+  culture?: string[]
+  /** Seiten im Vocabulario cronológico */
+  pages?: string
+  words: BookWord[]
+  /** Themen-Baukasten zum Schreiben und Sprechen */
+  topics?: TopicCard[]
+  extraWord?: { title: string; lines: ExtraWordLine[] }
 }

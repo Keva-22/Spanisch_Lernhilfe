@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest'
 import planMarkdown from '../../docs/PLAN.md?raw'
 import { checkAnswer } from '../lib/answer.ts'
 import { vocabAnswers } from '../lib/vocab.ts'
-import { textTypes, units, vocabFields } from './index.ts'
-import { areas, grades } from './meta.ts'
+import { bareWord, extraWordSolution } from '../lib/writing.ts'
+import { bookUnits, getUnit, textTypes, units, vocabFields } from './index.ts'
+import { areas, books, grades, partLabels } from './meta.ts'
 import { tenses } from './tenses.ts'
 import type { Task } from './types.ts'
 import { verbs } from './verbs.ts'
@@ -72,7 +73,7 @@ describe('Plan', () => {
   })
 
   it('jeder fertige Inhalt ist im Plan abgehakt (✅ oder 🧪) und umgekehrt', () => {
-    const existing = new Set([...units, ...vocabFields, ...textTypes].map((x) => x.id))
+    const existing = new Set([...units, ...vocabFields, ...textTypes, ...bookUnits].map((x) => x.id))
     for (const row of planRows) {
       if (row.status !== '☐') expect(existing.has(row.id), `${row.id} ist im Plan abgehakt, fehlt aber`).toBe(true)
       else expect(existing.has(row.id), `${row.id} existiert – im Plan abhaken`).toBe(false)
@@ -179,7 +180,7 @@ describe('Wortfelder', () => {
       for (const w of field.words) {
         expect(w.es.trim() && w.de.trim(), `${w.es}: ES/DE fehlt`).toBeTruthy()
         if (w.pos === 'noun') expect(ARTICLE.test(w.es), `${w.es}: Nomen ohne Artikel`).toBe(true)
-        expect(checkAnswer(w.es, vocabAnswers(w))).toBe('correct')
+        expect(checkAnswer(w.es, vocabAnswers(w.es, w.accept))).toBe('correct')
         if (w.example) expect(w.example.es.trim() && w.example.de.trim()).toBeTruthy()
       }
     })
@@ -196,9 +197,91 @@ describe('Textsorten', () => {
   for (const t of textTypes) {
     it(`${t.id}: Aufbau, Mustertext und Checkliste`, () => {
       expect(t.structure.length).toBeGreaterThanOrEqual(2)
-      for (const part of t.structure) expect(part.phrases.length).toBeGreaterThan(0)
-      expect(t.model.text.trim() && t.model.de.trim() && t.model.task.trim()).toBeTruthy()
+      for (const part of [...t.structure, ...(t.variant?.structure ?? [])]) {
+        expect(part.part.trim() && part.tip.trim(), `${t.id}: Teil ohne Titel/Tipp`).toBeTruthy()
+        expect(part.phrases.length, `${t.id} ${part.part}: keine Redemittel`).toBeGreaterThan(0)
+      }
+      expect(t.model || t.models?.length, `${t.id}: kein Mustertext`).toBeTruthy()
+      if (t.model) expect(t.model.text.trim() && t.model.de.trim() && t.model.task.trim()).toBeTruthy()
+      for (const m of t.models ?? []) {
+        expect(m.title.trim() && m.task.trim(), `${t.id}: Mustertext ohne Titel/Aufgabe`).toBeTruthy()
+        expect(m.body.length, `${m.title}: leer`).toBeGreaterThan(0)
+        if (m.unit) expect(plannedIds.has(m.unit), `${m.title}: Unidad ${m.unit} fehlt im Plan`).toBe(true)
+        for (const r of m.chart?.rows ?? []) expect(r[1]).toBeGreaterThan(0)
+      }
       expect(t.checklist.length).toBeGreaterThan(0)
+      if (t.words) expect(t.words[0]).toBeLessThan(t.words[1])
+      for (const c of t.checks ?? []) {
+        if (c.type === 'words') expect(t.words, `${t.id}: Wortzahl-Check ohne words`).toBeTruthy()
+        if (c.type === 'phrases') expect(c.items.length).toBeGreaterThanOrEqual(c.min)
+      }
+    })
+  }
+})
+
+describe('Buch-Unidades', () => {
+  it('haben eindeutige IDs, die im Plan stehen', () => {
+    const ids = bookUnits.map((u) => u.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const u of bookUnits) {
+      expect(isSlug(u.id) && u.id.startsWith(`${u.book}-`), `${u.id}: ID muss mit ${u.book}- beginnen`).toBe(true)
+      expect(plannedIds.has(u.id), `${u.id} fehlt in docs/PLAN.md`).toBe(true)
+    }
+    const keys = bookUnits.map((u) => `${u.book}.${u.order}`)
+    expect(new Set(keys).size, 'Reihenfolge doppelt').toBe(keys.length)
+  })
+
+  for (const u of bookUnits) {
+    describe(u.id, () => {
+      it('hat Band, Titel, Farbe, Themen und Ziele', () => {
+        expect(books.map((b) => b.id)).toContain(u.book)
+        expect(u.label.trim() && u.short.trim() && u.title.trim()).toBeTruthy()
+        expect(u.color).toMatch(/^#[0-9a-f]{6}$/i)
+        expect(u.themes.length).toBeGreaterThan(0)
+        expect(u.goals.length).toBeGreaterThan(0)
+      })
+
+      it('verweist nur auf geplante Grammatik-Einheiten', () => {
+        expect(u.grammar.length).toBeGreaterThan(0)
+        for (const g of u.grammar) {
+          expect(g.label.trim()).toBeTruthy()
+          expect(g.units.length, `${g.label}: keine Einheit`).toBeGreaterThan(0)
+          for (const id of g.units) expect(plannedIds.has(id) || !!getUnit(id), `${g.label}: ${id} fehlt im Plan`).toBe(true)
+        }
+      })
+
+      it('hat vollständige Vokabeln ohne Dubletten', () => {
+        expect(u.words.length).toBeGreaterThan(0)
+        const keys = u.words.map((w) => `${w.es}|${w.part}`)
+        const dup = keys.filter((k, i) => keys.indexOf(k) !== i)
+        expect(dup, 'doppelte Wörter').toEqual([])
+        for (const w of u.words) {
+          expect(w.es.trim() && w.de.trim(), `${w.es}: ES/DE fehlt`).toBeTruthy()
+          expect(Object.keys(partLabels)).toContain(w.part)
+          expect(w.es, `${w.es}: Leerzeichen am Rand`).toBe(w.es.trim())
+          expect(checkAnswer(w.es, vocabAnswers(w.es, w.accept)), w.es).toBe('correct')
+        }
+      })
+
+      it('hat brauchbare Themen und „Wort zu viel"', () => {
+        for (const t of u.topics ?? []) {
+          expect(t.title.trim()).toBeTruthy()
+          expect(t.items?.length || t.proCon || t.table, `${t.title}: leer`).toBeTruthy()
+        }
+        if (!u.extraWord) return
+        const lines = u.extraWord.lines
+        expect(lines.length).toBeGreaterThanOrEqual(8)
+        const sol = extraWordSolution(lines)
+        lines.forEach(([text, extra], i) => {
+          if (!extra) return
+          expect(sol[i], `Zeile ${i + 1}: „${extra}" kommt nicht vor`).toBeGreaterThanOrEqual(0)
+          const count = text.split(' ').filter((w) => bareWord(w) === extra).length
+          expect(count, `Zeile ${i + 1}: „${extra}" kommt mehrfach vor`).toBe(1)
+        })
+        const correct = lines.filter(([, extra]) => !extra).length
+        expect(correct, 'korrekte Zeilen').toBeGreaterThanOrEqual(2)
+        expect(correct, 'korrekte Zeilen').toBeLessThanOrEqual(lines.length / 2)
+      })
     })
   }
 })
@@ -206,12 +289,12 @@ describe('Textsorten', () => {
 describe('Verbtabellen', () => {
   const simple = ['present', 'preterite', 'imperfect', 'future', 'conditional', 'subjunctive'] as const
 
-  it('enthalten 3 Musterverben und 15–20 unregelmäßige Verben', () => {
+  it('enthalten die Musterverben und 30–35 unregelmäßige Verben', () => {
     expect(new Set(verbs.map((v) => v.inf)).size).toBe(verbs.length)
-    expect(verbs.filter((v) => v.regular).map((v) => v.inf)).toEqual(['hablar', 'comer', 'vivir'])
+    expect(verbs.filter((v) => v.regular).map((v) => v.inf)).toEqual(['hablar', 'comer', 'vivir', 'viajar'])
     const irregular = verbs.filter((v) => !v.regular).length
-    expect(irregular).toBeGreaterThanOrEqual(15)
-    expect(irregular).toBeLessThanOrEqual(20)
+    expect(irregular).toBeGreaterThanOrEqual(30)
+    expect(irregular).toBeLessThanOrEqual(35)
   })
 
   for (const v of verbs) {

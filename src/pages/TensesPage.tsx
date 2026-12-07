@@ -9,7 +9,7 @@ export default function TensesPage() {
   return (
     <div className="page">
       <p className="crumbs">
-        <Link to="/">Start</Link> › Zeitenübersicht
+        <Link to="/more">Mehr</Link> › Zeitenübersicht
       </p>
       <h1>Zeitenübersicht</h1>
       <p className="lead">Alle Zeiten auf einem Zeitstrahl – mit Bildung, Beispiel und Link zur Einheit.</p>

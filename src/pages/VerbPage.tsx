@@ -19,7 +19,7 @@ export default function VerbPage() {
   return (
     <div className="page verb-page">
       <p className="crumbs no-print">
-        <Link to="/">Start</Link> › <Link to="/verbs">Verbtabellen</Link> › {verb.inf}
+        <Link to="/more">Mehr</Link> › <Link to="/verbs">Verbtabellen</Link> › {verb.inf}
       </p>
       <div className="summary-head">
         <h1>

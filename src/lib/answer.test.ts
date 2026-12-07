@@ -69,17 +69,17 @@ describe('Antwortprüfung', () => {
 
 describe('Vokabel-Antworten', () => {
   it('erlaubt el/la-Kurzformen und Adjektiv-Formen', () => {
-    const turista = vocabAnswers({ es: 'el/la turista', de: 'der Tourist', pos: 'noun' })
+    const turista = vocabAnswers('el/la turista')
     expect(checkAnswer('el turista', turista)).toBe('correct')
     expect(checkAnswer('la turista', turista)).toBe('correct')
-    const barato = vocabAnswers({ es: 'barato/-a', de: 'billig', pos: 'adj' })
+    const barato = vocabAnswers('barato/-a')
     expect(checkAnswer('barato', barato)).toBe('correct')
     expect(checkAnswer('barata', barato)).toBe('correct')
     expect(checkAnswer('baratos', barato)).toBe('wrong')
   })
 
   it('erkennt fehlende Artikel', () => {
-    const billete = vocabAnswers({ es: 'el billete', de: 'die Fahrkarte', pos: 'noun' })
+    const billete = vocabAnswers('el billete')
     expect(checkAnswer('billete', billete)).toBe('wrong')
     expect(checkAnswer('billete', withoutArticle(billete))).toBe('correct')
   })

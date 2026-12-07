@@ -6,7 +6,7 @@ export default function TextTypesPage() {
   return (
     <div className="page">
       <p className="crumbs">
-        <Link to="/">Start</Link> › Textsorten
+        <Link to="/more">Mehr</Link> › Textsorten
       </p>
       <h1>Textsorten & Redemittel</h1>
       <p className="lead">

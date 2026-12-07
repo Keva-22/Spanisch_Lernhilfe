@@ -1,4 +1,4 @@
-import type { Task, TaskType } from '../content/types.ts'
+import type { ChoiceTask, Task, TaskType, Unit } from '../content/types.ts'
 
 /** Arbeitsanweisung, wenn eine Aufgabe ohne Übung (Mini-Test) angezeigt wird */
 export const defaultInstruction: Record<TaskType, string> = {
@@ -49,4 +49,11 @@ export function taskPrompt(task: Task): string {
     case 'translate':
       return task.de
   }
+}
+
+/** alle Multiple-Choice-Aufgaben der Einheiten (Übungen + Mini-Test) – für das Schnell-Quiz */
+export function choiceTasks(list: Unit[]): ChoiceTask[] {
+  return list.flatMap((u) =>
+    [...u.exercises.flatMap((e) => e.tasks), ...(u.test ?? [])].filter((t): t is ChoiceTask => t.type === 'choice'),
+  )
 }

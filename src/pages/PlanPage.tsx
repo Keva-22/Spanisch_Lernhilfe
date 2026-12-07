@@ -1,0 +1,198 @@
+import { useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import { bookUnits, getBookUnit } from '../content/index.ts'
+import { books } from '../content/meta.ts'
+import type { BookUnit } from '../content/types.ts'
+import { textOn } from '../lib/color.ts'
+import { buildPlan, dayLabel, daysUntil, isoDate, parseDate, selfGroups } from '../lib/plan.ts'
+import { setExam, setPlanDone, setSelf, useProgress, type SelfRating } from '../lib/progress.ts'
+
+const RATINGS: { value: SelfRating; label: string }[] = [
+  { value: 2, label: 'sicher' },
+  { value: 1, label: 'geht so' },
+  { value: 0, label: 'unsicher' },
+]
+
+export default function PlanPage() {
+  const progress = useProgress()
+  const [draft, setDraft] = useState(() => progress.exam ?? { date: '', units: [] as string[] })
+  const selected = draft.units.map((id) => getBookUnit(id)).filter((u): u is BookUnit => !!u)
+  const exam = progress.exam
+  const days = exam ? buildPlan(exam.date, selected) : []
+  const [today] = useState(() => isoDate(new Date()))
+  const left = exam ? daysUntil(exam.date) : null
+  const counts = { 0: 0, 1: 0, 2: 0 }
+  const groups = selfGroups(selected)
+  groups.forEach((g) =>
+    g.items.forEach((it) => {
+      const r = progress.self[it.id]
+      if (r !== undefined) counts[r]++
+    }),
+  )
+
+  const change = (next: { date: string; units: string[] }) => {
+    setDraft(next)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(next.date)) setExam(next)
+  }
+  const toggleUnit = (id: string) =>
+    change({
+      ...draft,
+      units: draft.units.includes(id)
+        ? draft.units.filter((x) => x !== id)
+        : bookUnits.filter((u) => u.id === id || draft.units.includes(u.id)).map((u) => u.id),
+    })
+
+  return (
+    <section className="plan-tab">
+      <h2 className="sr-only">Plan</h2>
+      <div className="box exam-box">
+        <h2>Schularbeit</h2>
+        <div className="row">
+          <label className="field">
+            <span>Datum</span>
+            <input type="date" value={draft.date} onChange={(e) => change({ ...draft, date: e.target.value })} />
+          </label>
+          {exam && (
+            <button
+              type="button"
+              className="btn small"
+              onClick={() => {
+                setExam(undefined)
+                setDraft({ date: '', units: [] })
+              }}
+            >
+              Eintrag löschen
+            </button>
+          )}
+        </div>
+        <p className="lead small">Welche Unidades kommen? (Stoffliste deiner Lehrkraft)</p>
+        {books.map((b) => {
+          const list = bookUnits.filter((u) => u.book === b.id)
+          if (list.length === 0) return null
+          return (
+            <div key={b.id} className="exam-units">
+              <span className="mute">{b.short}</span>
+              <div className="seg" role="group" aria-label={`Unidades ${b.short}`}>
+                {list.map((u) => (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="chip uc"
+                    style={{ '--uc': u.color, '--uc-ink': textOn(u.color) } as CSSProperties}
+                    aria-pressed={draft.units.includes(u.id)}
+                    onClick={() => toggleUnit(u.id)}
+                  >
+                    <span className="lg">
+                      {u.label} · {u.title}
+                    </span>
+                    <span className="sm">{u.short}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+        {!draft.date && <p className="keys left">Trag zuerst das Datum ein – dann entsteht der Lernplan.</p>}
+      </div>
+
+      <div className="plan">
+        <div>
+          <h2>Lernplan{exam && left !== null && left > 0 ? ` bis ${dayLabel(parseDate(exam.date))}` : ''}</h2>
+          {!exam ? (
+            <p className="lead">Noch keine Schularbeit eingetragen.</p>
+          ) : left !== null && left <= 0 ? (
+            <p className="lead">
+              {left === 0 ? 'Heute ist die Schularbeit – ¡suerte!' : 'Die Schularbeit ist vorbei. Trag oben die nächste ein.'}
+            </p>
+          ) : selected.length === 0 ? (
+            <p className="lead">Wähle oben die Unidades der Schularbeit.</p>
+          ) : (
+            <>
+              <p className="lead">
+                Ein Block pro Tag, abhaken wenn erledigt.
+                {left !== null && left > 14 && ' Der Plan beginnt zwei Wochen vor der Schularbeit.'}
+              </p>
+              {days.map((d) => (
+                <div key={d.date} className={d.date === today ? 'day today' : 'day'}>
+                  <b>{d.label}</b>
+                  <div>
+                    {d.items.map((it) => {
+                      const key = `${d.date}|${it.text}`
+                      return (
+                        <label key={key}>
+                          <input
+                            type="checkbox"
+                            checked={!!progress.planDone[key]}
+                            onChange={(e) => setPlanDone(key, e.target.checked)}
+                          />
+                          <span>
+                            {it.text}
+                            {it.to && (
+                              <>
+                                {' '}
+                                <Link to={it.to} className="go">
+                                  los →
+                                </Link>
+                              </>
+                            )}
+                          </span>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+        <div>
+          <h2>Stoffliste · Selbsteinschätzung</h2>
+          {groups.length === 0 ? (
+            <p className="lead">Sobald du Unidades gewählt hast, steht hier die Stoffliste zum Einschätzen.</p>
+          ) : (
+            <>
+              <p className="lead">
+                Wie auf dem Blatt deiner Lehrkraft. Bei „unsicher“ führt der Link direkt zum Üben.{' '}
+                <span className="num">
+                  {counts[2]} sicher · {counts[1]} geht so · {counts[0]} unsicher
+                </span>
+              </p>
+              {groups.map((g) => (
+                <div key={g.title} className="grp">
+                  <h4>{g.title}</h4>
+                  {g.items.map((it) => (
+                    <div key={it.id} className="self">
+                      <div>
+                        <span>{it.text.replace(/\*/g, '')}</span>{' '}
+                        <Link to={it.to} className="go">
+                          üben →
+                        </Link>
+                      </div>
+                      <div className="r" role="group" aria-label={`Selbsteinschätzung: ${it.text.replace(/\*/g, '')}`}>
+                        {RATINGS.map((r) => (
+                          <button
+                            key={r.value}
+                            type="button"
+                            className={`s${r.value}`}
+                            aria-pressed={progress.self[it.id] === r.value}
+                            onClick={() => setSelf(it.id, progress.self[it.id] === r.value ? undefined : r.value)}
+                          >
+                            {r.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+      <p className="note">
+        Vokabeln: <i>Vocabulario cronológico</i> der Bücher, ohne Beispielsätze. Die Grafiken in den Mustertexten sind
+        erfundene Übungsdaten. Fortschritt, eigene Wörter und Entwürfe werden nur in diesem Browser gespeichert.
+      </p>
+    </section>
+  )
+}

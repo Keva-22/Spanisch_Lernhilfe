@@ -25,7 +25,7 @@ export default function VocabListPage() {
   return (
     <div className="page vocab-page">
       <p className="crumbs no-print">
-        <Link to="/">Start</Link> › <Link to="/vocab">Vokabeln</Link> › {field.title}
+        <Link to="/">Vokabeln</Link> › {field.title}
       </p>
       <h1>{field.title}</h1>
       <p className="lead">

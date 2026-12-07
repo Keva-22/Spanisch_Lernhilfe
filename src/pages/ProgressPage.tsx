@@ -1,16 +1,32 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import BoxBars from '../components/BoxBars.tsx'
-import { unitNumber, unitsOfGrade, vocabOfGrade } from '../content/index.ts'
-import { grades } from '../content/meta.ts'
+import { unitNumber, unitsOfBook, unitsOfGrade, vocabFields } from '../content/index.ts'
+import { books, grades } from '../content/meta.ts'
 import { resetProgress, useProgress } from '../lib/progress.ts'
-import { gradeStats, unitDone } from '../lib/stats.ts'
-import { boxCounts } from '../lib/vocab.ts'
+import { knownCount, unitDone } from '../lib/stats.ts'
+import { FIELD_COLOR, itemsOfBookUnit, itemsOfField, ownItems, type VocabItem } from '../lib/vocab.ts'
 
-const percent = (part: number, total: number) => (total === 0 ? 0 : Math.round((part / total) * 100))
+function Meter({ label, items, color, to }: { label: string; items: VocabItem[]; color: string; to: string }) {
+  const progress = useProgress()
+  if (items.length === 0) return null
+  const k = knownCount(items, progress)
+  return (
+    <div className="meter">
+      <Link to={to} className="linkish">
+        {label}
+      </Link>
+      <div className="bar" style={{ '--uc': color } as CSSProperties}>
+        <i style={{ width: `${Math.round((k / items.length) * 100)}%` }} />
+      </div>
+      <span className="num">
+        {k} / {items.length}
+      </span>
+    </div>
+  )
+}
 
 export default function ProgressPage() {
   const progress = useProgress()
-
   const reset = () => {
     if (window.confirm('Wirklich den gesamten Fortschritt löschen? Das kann nicht rückgängig gemacht werden.')) {
       resetProgress()
@@ -18,103 +34,90 @@ export default function ProgressPage() {
   }
 
   return (
-    <div className="page">
-      <p className="crumbs">
-        <Link to="/">Start</Link> › Fortschritt
+    <section>
+      <p className="crumbs no-print">
+        <Link to="/more">Mehr</Link> › Fortschritt
       </p>
-      <h1>Dein Fortschritt</h1>
+      <h2>Dein Fortschritt</h2>
       <p className="lead">Gespeichert nur in diesem Browser auf diesem Gerät.</p>
-      {progress.mix && (
-        <p>
-          Letzter Mix-Test ({progress.mix.label}): <strong>{progress.mix.points}/{progress.mix.max}</strong> Punkte
-        </p>
-      )}
 
-      {grades.map((g) => {
-        const stats = gradeStats(g.grade, progress)
-        const units = unitsOfGrade(g.grade)
-        const fields = vocabOfGrade(g.grade)
-        return (
-          <section key={g.grade} className="card progress-card">
-            <h2>
-              {g.title} <span className="badge">{g.cefr}</span>
-            </h2>
-            {units.length === 0 && fields.length === 0 ? (
-              <p className="muted">Noch keine Inhalte.</p>
-            ) : (
-              <>
-                <div className="stat-row">
-                  <Stat label="Übungen erledigt" value={`${stats.exercisesDone}/${stats.exercises}`} pct={percent(stats.exercisesDone, stats.exercises)} />
-                  <Stat label="Mini-Tests gemacht" value={`${stats.testsDone}/${stats.tests}`} pct={percent(stats.testsDone, stats.tests)} />
-                  <Stat label="Vokabeln sicher (Fach 4–5)" value={`${stats.cardsKnown}/${stats.cards}`} pct={percent(stats.cardsKnown, stats.cards)} />
-                </div>
-                {units.length > 0 && (
-                  <table className="progress-table">
-                    <thead>
-                      <tr>
-                        <th>Einheit</th>
-                        <th>Übungen</th>
-                        <th>Mini-Test (beste)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {units.map((u) => {
-                        const test = progress.tests[u.id]
-                        return (
-                          <tr key={u.id}>
-                            <td>
-                              <Link to={`/unit/${u.id}`}>
-                                {unitNumber(u)} {u.title}
-                              </Link>
-                            </td>
-                            <td>{Math.round(unitDone(u, progress) * 100)} %</td>
-                            <td>{test ? `${test.best}/${test.max}` : '–'}</td>
-                          </tr>
-                        )
-                      })}
-                    </tbody>
-                  </table>
-                )}
-                {fields.map((f) => (
-                  <div key={f.id} className="progress-vocab">
-                    <h3>
-                      <Link to={`/vocab/${f.id}`}>{f.title}</Link>
-                    </h3>
-                    <div className="two-cols">
-                      <div>
-                        <p className="small muted">ES → DE</p>
-                        <BoxBars counts={boxCounts(f, 'es-de', progress)} />
-                      </div>
-                      <div>
-                        <p className="small muted">DE → ES</p>
-                        <BoxBars counts={boxCounts(f, 'de-es', progress)} />
-                      </div>
-                    </div>
-                  </div>
+      <div className="cols">
+        <div className="box">
+          <h3>Vokabeln (gewusst)</h3>
+          {books.map((b) => {
+            const list = unitsOfBook(b.id)
+            if (list.length === 0) return null
+            return (
+              <div key={b.id} className="grp">
+                <h4>{b.title}</h4>
+                {list.map((u) => (
+                  <Meter key={u.id} label={u.label} items={itemsOfBookUnit(u)} color={u.color} to={`/?u=${u.id}`} />
                 ))}
-              </>
-            )}
-          </section>
-        )
-      })}
-
+              </div>
+            )
+          })}
+          <div className="grp">
+            <h4>Wortfelder</h4>
+            {vocabFields.map((f) => (
+              <Meter key={f.id} label={f.title} items={itemsOfField(f)} color={FIELD_COLOR} to={`/?u=${f.id}`} />
+            ))}
+            <Meter label="Eigene" items={ownItems(progress.own)} color={FIELD_COLOR} to="/?u=own&s=fields" />
+          </div>
+        </div>
+        <div className="box">
+          <h3>Grammatik</h3>
+          {progress.mix && (
+            <p className="small">
+              Letzter Mix-Test ({progress.mix.label}):{' '}
+              <b>
+                {progress.mix.points}/{progress.mix.max}
+              </b>{' '}
+              Punkte
+            </p>
+          )}
+          {grades.map((g) => {
+            const list = unitsOfGrade(g.grade)
+            if (list.length === 0) return null
+            return (
+              <div key={g.grade} className="grp">
+                <h4>
+                  {g.title} · {g.cefr}
+                </h4>
+                <table className="vt progress-table">
+                  <thead>
+                    <tr>
+                      <th>Einheit</th>
+                      <th>Übungen</th>
+                      <th>Mini-Test</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {list.map((u) => {
+                      const test = progress.tests[u.id]
+                      return (
+                        <tr key={u.id}>
+                          <td>
+                            <Link to={`/unit/${u.id}`}>
+                              {unitNumber(u)} {u.title}
+                            </Link>
+                          </td>
+                          <td className="num">{Math.round(unitDone(u, progress) * 100)} %</td>
+                          <td className="num">{test ? `${test.best}/${test.max}` : '–'}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )
+          })}
+        </div>
+      </div>
       <p>
-        <button type="button" className="btn btn-bad" onClick={reset}>
-          Fortschritt zurücksetzen
+        <button type="button" className="btn bad" onClick={reset}>
+          Gesamten Fortschritt löschen
         </button>
       </p>
-    </div>
-  )
-}
-
-function Stat({ label, value, pct }: { label: string; value: string; pct: number }) {
-  return (
-    <div className="stat">
-      <span className="stat-value">{value}</span>
-      <span className="small muted">{label}</span>
-      <div className="bar">
-        <span style={{ width: `${pct}%` }} />
-      </div>
-    </div>
+    </section>
   )
 }

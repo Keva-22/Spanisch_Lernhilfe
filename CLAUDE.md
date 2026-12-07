@@ -1,7 +1,9 @@
 # CLAUDE.md – Arbeitsanleitung für dieses Projekt
 
-Spanisch-Lernhilfe: statische Website (Vite + React + TypeScript, HashRouter) für Spanisch an der
+Spanisch-Lernbox: statische Website (Vite + React + TypeScript, HashRouter) für Spanisch an der
 AHS-Oberstufe in Österreich (2. lebende Fremdsprache ab der 5. Klasse, Ziel B1 zur Matura).
+Aufbau und Design wie die Vorlage „Lernbox" des Nutzers: Tabs **Vokabeln · Grammatik · Schreiben · Plan · Mehr**,
+Band-Umschalter (*Nuevas Perspectivas* A1–A2 · A2+ · B1 · eigene Wortfelder), Unidad-Chips in den Buchfarben.
 Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setzen).
 
 ## Grundregeln
@@ -33,23 +35,29 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
 ```
 src/content/           Inhalte (nur Daten, kein UI)
   types.ts             Datenmodell
-  meta.ts              Klassen (grades), Bereiche (areas), Stufen, Wortarten
-  index.ts             sammelt units/, vocab/, text-types/ automatisch ein (import.meta.glob)
-  units/<id>.ts        eine Datei pro Einheit (Grammatik oder Typische Fehler)
-  vocab/<id>.ts        eine Datei pro Wortfeld
-  text-types/<id>.ts   eine Datei pro Textsorte
-  verbs.ts             Verbtabellen (einfache Zeiten ausgeschrieben)
+  meta.ts              Klassen (grades), Bereiche (areas), Bände (books), Teile der Vokabelliste (partLabels)
+  index.ts             sammelt units/, vocab/, text-types/, book/ automatisch ein (import.meta.glob)
+  book/<id>.ts         eine Datei pro Buch-Unidad (z. B. b1-u4): Inhaltsverzeichnis, Vokabeln, Themen, „Wort zu viel"
+  units/<id>.ts        eine Datei pro Grammatik-Einheit (Grammatik oder Typische Fehler)
+  vocab/<id>.ts        eine Datei pro eigenem Wortfeld
+  text-types/<id>.ts   eine Datei pro Textsorte (Aufbau, Redemittel, Mustertexte, Checks)
+  verbs.ts             Verbtabellen (einfache Zeiten ausgeschrieben; Imperativ für 5 Personen wird gebildet)
   tenses.ts            Zeitenübersicht
   content.test.ts      Inhaltsprüfung
-src/lib/               Logik: answer.ts (Antwortprüfung), progress.ts (localStorage), verbs.ts, vocab.ts …
-src/components/        Layout, Übungstypen (tasks/), ExerciseView, TestRunner …
-src/pages/             eine Datei pro Route
+src/lib/               Logik: answer.ts (Antwortprüfung), vocab.ts (Karten, Varianten), progress.ts (Fortschritt),
+                       settings.ts (Ansicht), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
+                       writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ) …
+src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner …
+src/pages/             eine Datei pro Route (VocabPage = Tab Vokabeln auf „/")
+src/assets/fonts/      Bree Serif + Fira Sans (lokal, SIL OFL – keine Verbindung zu Google)
 materialien/           eigene Unterlagen des Nutzers (Quelle, wird nicht angezeigt)
 docs/PLAN.md           Plan mit IDs und Status
 ```
 
 **Neuer Inhalt = neue Datei.** Kein Umbau, keine Registrierung. Die ID muss vorher in `docs/PLAN.md`
-stehen (der Test prüft das), nach Fertigstellung Status auf ✅ setzen (wird ebenfalls geprüft).
+stehen (der Test prüft das), nach Fertigstellung Status auf ✅ setzen (wird ebenfalls geprüft; 🧪 = teilweise).
+Buch-Unidades verweisen in `grammar` auf Einheit-IDs aus dem Plan – auch auf noch nicht geschriebene
+(der Grammatik-Tab zeigt dann „Noch in Arbeit").
 **Klasse 8:** Eintrag in `grades` (`src/content/meta.ts`) + Inhalte mit `grade: 8` + Zeilen im Plan.
 
 ## Datenmodell (Kurzfassung, Details in `src/content/types.ts`)
@@ -59,7 +67,7 @@ Unit {
   id, title, subtitle, grade, area: 'tenses' | 'grammar' | 'mistakes', cefr, order,  // order = Nr. im Plan
   prerequisites: string[],   // Unit-IDs
   keywords?: string[],       // für die Suche
-  summary: Block[],          // „Auf einen Blick" (druckbar)
+  summary: Block[],          // „Auf einen Blick" (druckbar; erscheint auch im Grammatik-Tab)
   explanation: { title, blocks: Block[] }[],
   examples: { es, de }[],    // 8–12 (Typische Fehler: ≥ 4)
   exercises: Exercise[],     // { id: '<unit-id>-e1', level: 'easy'|'medium'|'hard', instruction, tasks }
@@ -67,10 +75,19 @@ Unit {
 }
 Block = text | table { head, rows, caption? } | list | checklist | tip | warning
 Task  = gap | choice | table | match | order | fix | translate   (+ reason, points?, instruction?)
+BookUnit { id: 'b1-u4', book: 'a1a2'|'a2p'|'b1', label: 'Unidad 4', short: 'U4', order, title, color,
+           themes, goals (→ Selbsteinschätzung), grammar: { label, units: string[] }[], culture?, pages?,
+           words: BookWord[], topics?: TopicCard[], extraWord?: { title, lines: [Zeile, Wort | ''][] } }
+BookWord  { es (wie im Buch), de, part: 'L'|'E'|'P'|'A', passive?: true (im Buch kursiv), accept? }
+TopicCard { title, items? | proCon?: { pro, con } | table?: { head, rows } }   // Themen-Baukasten
 VocabField { id, title, grade, cefr, order, words: Word[] }      // 30–50 Wörter
 Word  { es, de, pos, example?, accept? }
-TextType { id, title, grade, cefr, order, description, structure, phrases, model, checklist }
+TextType { id, title, grade, cefr, order, description, structure: TextPart[], variant?, phrases, model?, models?,
+           highlight?, checklist, words?: [min, max], template?, checks? }
 ```
+
+Choice-Aufgaben einer Einheit (Übungen + Mini-Test) bilden das **Schnell-Quiz** im Grammatik-Tab – darum
+in jeder Einheit genug gute `choice`-Aufgaben mit kurzer Begründung.
 
 Inline-Formatierung in allen Texten: `**fett**`, `*kursiv*` (spanische Wörter im deutschen Text),
 `~~falsch~~` (durchgestrichen, für falsche Formen). Nicht verschachteln.
@@ -97,8 +114,9 @@ Mini-Test-Aufgaben bekommen `instruction`, wenn die Standard-Anweisung nicht ein
 - Subjektpronomen optional (*yo hablo* = *hablo*), außer nach Präpositionen/Vergleichen (*para él*, *que yo*)
 - mehrere Lösungen: alle in `answers` eintragen
 - nur Akzent/Tilde falsch → `accent` („Fast – Akzent!"), zählt als falsch
-- Vokabeln (Tipp-Modus): `el/la turista` akzeptiert auch *el turista* / *la turista*; `barato/-a` akzeptiert *barato* / *barata*.
-  Andere Varianten (z. B. *español, española*) über `accept`. Fehlt nur der Artikel → Hinweis „Artikel fehlt".
+- Vokabeln (Tipp-Modus): `el/la turista` akzeptiert auch *el turista* / *la turista*; `barato/-a` akzeptiert *barato* / *barata*;
+  Klammerzusätze wie *(adj.)*, *(e → i)* sind optional; `A / B` und `x/y` gelten einzeln. Andere Varianten über `accept`.
+  Fehlt nur der Artikel → „Artikel fehlt". DE-Antworten: eine der Bedeutungen genügt, Artikel/„jmd."/„sich" optional.
 
 ## Stilregeln für Erklärungen
 
@@ -145,8 +163,12 @@ Mini-Test-Aufgaben bekommen `instruction`, wenn die Standard-Anweisung nicht ein
 
 ## Fortschritt (localStorage)
 
-Schlüssel `spanisch-lernhilfe:progress:v1`. Übungs-IDs und Wortfeld-IDs **nie umbenennen** – sonst geht der
-gespeicherte Fortschritt verloren. Vokabel-Fächer hängen an `fieldId|es|Richtung`.
+Schlüssel `spanisch-lernhilfe:progress:v1` (nur ergänzen, nie umbenennen): Übungen, Tests, Mix-Test,
+Vokabeln wie in der Vorlage `words[<unidad>|<es>] = 1 (unsicher) | 2 (gewusst)`, eigene Wörter (`own|<id>`),
+Schularbeit (`exam`: Datum + Unidades), abgehakter Lernplan, Selbsteinschätzung, Entwürfe, Bestwerte.
+Ansicht (Band, Unidad, Filter, Modus) separat unter `spanisch-lernhilfe:ui:v1`.
+Übungs-, Unidad- und Wortfeld-IDs **nie umbenennen**; das spanische Wort (`es`) ist Teil des Vokabel-Schlüssels –
+Tippfehler darin dürfen korrigiert werden, der Lernstand dieses einen Worts beginnt dann neu.
 
 ## Deploy
 

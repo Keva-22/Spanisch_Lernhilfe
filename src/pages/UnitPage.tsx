@@ -1,10 +1,11 @@
+import type { CSSProperties } from 'react'
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom'
 import ExerciseView from '../components/ExerciseView.tsx'
 import { Blocks } from '../components/Rich.tsx'
 import SpeakButton from '../components/SpeakButton.tsx'
 import TestRunner from '../components/TestRunner.tsx'
-import { getUnit, unitNumber } from '../content/index.ts'
-import { getArea, getGrade, levels } from '../content/meta.ts'
+import { bookUnitsOfUnit, getUnit, unitNumber } from '../content/index.ts'
+import { getArea, getBook, getGrade, levels } from '../content/meta.ts'
 import type { Level, Unit } from '../content/types.ts'
 import { printOnly } from '../lib/print.ts'
 import { recordTest, useProgress } from '../lib/progress.ts'
@@ -23,13 +24,13 @@ export default function UnitPage({ tab }: { tab: Tab }) {
 function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
   const grade = getGrade(unit.grade)
   const area = getArea(unit.area)
+  const bookUnits = bookUnitsOfUnit(unit.id)
   const prerequisites = unit.prerequisites.map((p) => getUnit(p)).filter((u): u is Unit => !!u)
 
   return (
     <div className="page unit-page">
       <p className="crumbs no-print">
-        <Link to="/">Start</Link> › <Link to={`/grade/${unit.grade}`}>{grade?.title ?? `${unit.grade}. Klasse`}</Link> ›{' '}
-        <Link to={`/area/${unit.area}`}>{area?.title}</Link>
+        <Link to="/grammar">Grammatik</Link> › {grade?.title ?? `${unit.grade}. Klasse`} · {area?.title}
       </p>
       <header className="unit-header">
         <h1>
@@ -38,6 +39,16 @@ function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
         <p className="lead">{unit.subtitle}</p>
         <p className="unit-meta">
           <span className="badge">{unit.cefr}</span> <span className="badge badge-soft">{area?.title}</span>
+          {bookUnits.map((b) => (
+            <Link
+              key={b.id}
+              to={`/grammar?u=${b.id}&t=${unit.id}`}
+              className="badge badge-unit no-print"
+              style={{ '--uc': b.color } as CSSProperties}
+            >
+              {getBook(b.book)?.short} · {b.label}
+            </Link>
+          ))}
         </p>
         {prerequisites.length > 0 && (
           <p className="small muted no-print">
@@ -54,7 +65,7 @@ function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
         )}
       </header>
 
-      <nav className="tabs no-print" aria-label="Teile der Einheit">
+      <nav className="subtabs no-print" aria-label="Teile der Einheit">
         <NavLink to={`/unit/${unit.id}`} end>
           Erklärung
         </NavLink>

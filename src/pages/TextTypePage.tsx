@@ -13,7 +13,7 @@ export default function TextTypePage() {
   return (
     <div className="page text-type-page">
       <p className="crumbs no-print">
-        <Link to="/">Start</Link> › <Link to="/text-types">Textsorten</Link> › {t.title}
+        <Link to="/writing">Schreiben</Link> › {t.title}
       </p>
       <div className="summary-head">
         <h1>{t.title}</h1>
@@ -47,6 +47,22 @@ export default function TextTypePage() {
         </ol>
       </section>
 
+      {t.variant && (
+        <section>
+          <h2>Aufbau {t.variant.label}</h2>
+          <ol className="structure">
+            {t.variant.structure.map((part) => (
+              <li key={part.part} className="card">
+                <h3>{part.part}</h3>
+                <p className="small">
+                  <Rich text={part.tip} />
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {t.phrases.map((group) => (
         <section key={group.title}>
           <h2>{group.title}</h2>
@@ -61,28 +77,65 @@ export default function TextTypePage() {
         </section>
       ))}
 
-      <section>
-        <h2>Musterbeispiel</h2>
-        <div className="card">
-          <p className="small">
-            <strong>Aufgabe:</strong> <Rich text={t.model.task} />
-          </p>
-          <div className="model-text" lang="es">
-            {t.model.text.split('\n').map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
+      {t.model && (
+        <section>
+          <h2>Musterbeispiel</h2>
+          <div className="card">
+            <p className="small">
+              <strong>Aufgabe:</strong> <Rich text={t.model.task} />
+            </p>
+            <div className="model-text" lang="es">
+              {t.model.text.split('\n').map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+            </div>
+            <p className="no-print">
+              <SpeakButton text={t.model.text} label="Mustertext vorlesen" />
+            </p>
+            <details>
+              <summary>Deutsche Übersetzung</summary>
+              {t.model.de.split('\n').map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+            </details>
           </div>
-          <p className="no-print">
-            <SpeakButton text={t.model.text} label="Mustertext vorlesen" />
-          </p>
-          <details>
-            <summary>Deutsche Übersetzung</summary>
-            {t.model.de.split('\n').map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </details>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {t.models?.map((m, k) => (
+        <section key={m.title}>
+          <h2>
+            Modelo {String.fromCharCode(65 + k)}: <span lang="es">{m.title}</span>
+          </h2>
+          <div className="card">
+            <p className="small" lang="es">
+              <strong lang="de">Aufgabe:</strong> {m.task}
+            </p>
+            {m.points && (
+              <ul className="small" lang="es">
+                {m.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            )}
+            <div className="model-text" lang="es">
+              {m.head?.map((h) => (
+                <p key={h}>{h}</p>
+              ))}
+              {m.body.map(([h, text], i) => (
+                <div key={i}>
+                  {h && (
+                    <p>
+                      <b>{h}</b>
+                    </p>
+                  )}
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
 
       <section>
         <h2>Checkliste vor der Abgabe</h2>
