@@ -1,0 +1,505 @@
+import type { Unit } from '../types.ts'
+
+const unit: Unit = {
+  id: 'prepositions',
+  title: 'Präpositionen: a, en, de, con, para …',
+  subtitle: 'Ort, Richtung, Zeit und Zweck – voy a Madrid, estoy en casa, al lado del banco, en tren, para aprender',
+  grade: 5,
+  area: 'grammar',
+  cefr: 'A1',
+  order: 18,
+  prerequisites: ['articles-nouns', 'ser-estar-hay'],
+  keywords: [
+    'Präpositionen', 'a', 'en', 'de', 'al', 'del', 'con', 'sin', 'para', 'por', 'desde', 'hasta', 'entre', 'Ortsangaben',
+    'Ortspräpositionen', 'delante de', 'detrás de', 'al lado de', 'encima de', 'debajo de', 'enfrente de', 'cerca de',
+    'lejos de', 'Verkehrsmittel', 'en tren', 'a pie', 'antes de', 'después de', 'para + Infinitiv', 'wohin', 'wo',
+  ],
+
+  summary: [
+    {
+      type: 'table',
+      caption: 'Die wichtigsten Präpositionen',
+      head: ['Präposition', 'wofür?', 'Beispiel'],
+      rows: [
+        ['a', 'Ziel (wohin?), Uhrzeit, Entfernung', '*Voy a Madrid. a las ocho, a diez minutos*'],
+        ['en', 'Ort (wo?), Verkehrsmittel, Monat', '*Estoy en casa. en tren, en mayo*'],
+        ['de', 'Herkunft, Besitz, „von“', '*Soy de Linz. el móvil de Ana*'],
+        ['con / sin', 'mit / ohne', '*con mis amigos, sin azúcar*'],
+        ['para + Infinitiv', 'Zweck: „um … zu“', '*para aprender*'],
+        ['de … a', 'von … bis', '*de lunes a viernes*'],
+        ['antes de / después de', 'vor / nach (+ Nomen oder Infinitiv)', '*antes del examen, después de comer*'],
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Wo? – Ortsangaben',
+      head: ['Spanisch', 'Deutsch'],
+      rows: [
+        ['delante de · detrás de', 'vor · hinter'],
+        ['al lado de · enfrente de', 'neben · gegenüber'],
+        ['encima de · debajo de', 'auf · unter'],
+        ['entre … y …', 'zwischen'],
+        ['cerca de · lejos de', 'in der Nähe von · weit weg von'],
+        ['a la derecha de · a la izquierda de', 'rechts von · links von'],
+      ],
+    },
+    {
+      type: 'list',
+      items: [
+        '*a* + *el* = **al**, *de* + *el* = **del**: *Voy al cine. Vivo cerca del centro.*',
+        'Ziel mit **a**, Ort mit **en**: *Voy a Viena. – Estoy en Viena.*',
+        'Verkehrsmittel: *en coche, en tren, en bici* – aber *a pie* (zu Fuß).',
+        'nach Präpositionen: *para mí, para ti* – aber *conmigo, contigo*.',
+      ],
+    },
+  ],
+
+  explanation: [
+    {
+      title: 'a oder en? – Ziel und Ort',
+      blocks: [
+        { type: 'text', text: '**a** zeigt das Ziel einer Bewegung (wohin?), **en** den Ort (wo?), **de** die Herkunft (woher?).' },
+        {
+          type: 'table',
+          head: ['Frage', 'Präposition', 'Beispiel'],
+          rows: [
+            ['¿Adónde? – wohin?', 'a', '*Voy a Madrid. Vamos al cine.*'],
+            ['¿Dónde? – wo?', 'en', '*Vivo en Salzburgo. Estoy en el cine.*'],
+            ['¿De dónde? – woher?', 'de', '*Soy de Linz. Vengo del gimnasio.*'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Verben der Bewegung (*ir, venir, llegar, volver, viajar*) stehen mit **a**, Verben des Seins und Bleibens (*estar, vivir, quedarse, trabajar*) mit **en**: *Llego a casa a las tres. Me quedo en casa.*',
+        },
+        {
+          type: 'text',
+          text: '*a* + *el* wird zu **al**, *de* + *el* zu **del**: *Voy al parque. Salgo del instituto.* Mit *la, los, las* verschmilzt nichts: *a la playa, de los Alpes*.',
+        },
+        { type: 'warning', text: '*llegar* hat **a**: ~~Llego en casa.~~ → *Llego a casa.*' },
+      ],
+    },
+    {
+      title: 'Ortsangaben: Wo ist was?',
+      blocks: [
+        {
+          type: 'table',
+          head: ['Spanisch', 'Deutsch', 'Beispiel'],
+          rows: [
+            ['delante de', 'vor', '*El coche está delante de la casa.*'],
+            ['detrás de', 'hinter', '*El jardín está detrás de la casa.*'],
+            ['al lado de', 'neben', '*La farmacia está al lado del banco.*'],
+            ['encima de / sobre', 'auf, über', '*El móvil está encima de la mesa.*'],
+            ['debajo de', 'unter', '*El gato está debajo de la cama.*'],
+            ['entre … y …', 'zwischen', '*El sofá está entre la ventana y la puerta.*'],
+            ['enfrente de', 'gegenüber', '*El instituto está enfrente del parque.*'],
+            ['cerca de / lejos de', 'in der Nähe von / weit weg von', '*Vivo cerca del centro.*'],
+            ['a la derecha de / a la izquierda de', 'rechts von / links von', '*El baño está a la derecha de la cocina.*'],
+            ['dentro de / fuera de', 'in, drinnen / draußen, außerhalb', '*Las llaves están dentro del bolso.*'],
+          ],
+        },
+        { type: 'text', text: 'Nach diesen Ausdrücken (außer *entre* und *sobre*) steht **de** – und *de* + *el* wird zu **del**: *al lado del banco, cerca del centro*.' },
+        {
+          type: 'text',
+          text: 'Wo etwas ist, sagt man mit **estar**: *El banco está al lado del supermercado.* Für „es gibt“ nimmt man **hay**: *Al lado del banco hay una farmacia.*',
+        },
+        { type: 'text', text: '*en* allein heißt je nach Satz „in“, „auf“ oder „an“: *en la mochila* (im Rucksack), *en la mesa* (auf dem Tisch), *en la pared* (an der Wand).' },
+      ],
+    },
+    {
+      title: 'Verkehrsmittel und Wege',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            '**en** + Verkehrsmittel, **ohne** Artikel: *en coche, en tren, en autobús, en metro, en avión, en bici*',
+            'Ausnahme: *a pie* oder *andando* = zu Fuß',
+            '„von … nach“: *de Salzburgo a Viena* · „bis“: *hasta la estación*',
+            '**por** = durch, entlang: *Paseamos por el centro. Sigue por esta calle.*',
+            'Entfernung mit **a**: *El instituto está a diez minutos de mi casa. Linz está a 130 kilómetros de Salzburgo.*',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Zeit: a, en, de … a, antes de, después de',
+      blocks: [
+        {
+          type: 'table',
+          head: ['Spanisch', 'Deutsch'],
+          rows: [
+            ['*a las ocho*', 'um acht'],
+            ['*en mayo, en verano, en 2026*', 'im Mai, im Sommer, 2026'],
+            ['*el lunes, el fin de semana*', 'am Montag, am Wochenende (ohne Präposition!)'],
+            ['*por la mañana, por la tarde*', 'am Vormittag, am Nachmittag'],
+            ['*de lunes a viernes, de ocho a dos*', 'von Montag bis Freitag, von acht bis zwei'],
+            ['*desde las ocho hasta las dos*', 'von acht bis zwei'],
+            ['*antes de clase, antes de salir*', 'vor dem Unterricht, bevor ich ausgehe'],
+            ['*después de clase, después de comer*', 'nach dem Unterricht, nach dem Essen'],
+          ],
+        },
+        {
+          type: 'text',
+          text: '**antes de** und **después de** stehen vor einem Nomen oder einem **Infinitiv**. Wo das Deutsche einen ganzen Satz braucht („Nachdem ich gegessen habe …“), reicht im Spanischen der Infinitiv: *Después de comer, descanso.*',
+        },
+      ],
+    },
+    {
+      title: 'con, sin, para, de, sobre',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            '**con** = mit: *con mis amigos, un bocadillo con queso, café con leche*',
+            '**sin** = ohne: *sin azúcar, sin dinero*',
+            '**para** + Infinitiv = um … zu (Zweck): *Voy a España para aprender español.*',
+            '**para** + Person oder Termin = für: *El regalo es para ti. Los deberes son para el lunes.*',
+            '**de** = Besitz, Material, Inhalt, Thema: *el móvil de Ana, una mesa de madera, un vaso de agua, el libro de Historia*',
+            '**sobre** = über (Thema): *un artículo sobre el cambio climático*',
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Nach Präpositionen stehen *mí* und *ti* – sonst die bekannten Pronomen: *para mí, para ti, con él, sin nosotros*. Ausnahme: *conmigo, contigo* (mehr in Einheit 6.5).',
+        },
+        { type: 'warning', text: '*mí* hat einen Akzent, *ti* nie: ~~para tí~~ → *para ti*' },
+      ],
+    },
+    {
+      title: 'Unterschied zum Deutschen',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Deutsch sagt je nach Ziel „nach“, „zu“ oder „in“ – Spanisch immer **a**: „nach Spanien, zum Arzt, in die Schule“ = *a España, al médico, al instituto*.',
+            '„in der Schule“ (wo?) = *en el instituto* – „in die Schule“ (wohin?) = *al instituto*.',
+            '„mit dem Zug“ = *en tren* (nicht ~~con el tren~~).',
+            '„am Montag“, „am Wochenende“ ohne Präposition: *el lunes, el fin de semana*.',
+            '„um … zu“ = *para* + Infinitiv: *para aprender*.',
+            'Örtliches „vor“ = *delante de*, zeitliches „vor“ = *antes de*.',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Typische Fehler',
+      blocks: [
+        { type: 'warning', text: '~~Voy en Madrid.~~ → *Voy a Madrid.* · ~~Estoy a casa.~~ → *Estoy en casa.*' },
+        { type: 'warning', text: '~~Voy a el cine.~~ → *Voy al cine.* · ~~el móvil de el profesor~~ → *el móvil del profesor*' },
+        { type: 'warning', text: '~~con el tren~~ → *en tren* · ~~en pie~~ → *a pie*' },
+        { type: 'warning', text: '~~al lado la puerta~~ → *al lado de la puerta* · ~~cerca el parque~~ → *cerca del parque*' },
+        { type: 'warning', text: '~~después comer~~ → *después de comer* · ~~antes de el examen~~ → *antes del examen*' },
+        { type: 'warning', text: '~~para aprendo~~ → *para aprender* (nach Präpositionen steht der Infinitiv)' },
+        { type: 'warning', text: '~~El coche está antes de la casa.~~ → *El coche está delante de la casa.*' },
+        { type: 'warning', text: '~~con mí~~ → *conmigo* · ~~para tí~~ → *para ti*' },
+      ],
+    },
+    {
+      title: 'Merkhilfe',
+      blocks: [
+        { type: 'tip', text: '**a = Pfeil (→), en = Punkt (•):** *Voy a casa* (→) – *Estoy en casa* (•).' },
+        { type: 'tip', text: '**Ortsangabe + de:** *delante de, detrás de, al lado de, cerca de* … – und *de* + *el* = *del*.' },
+        { type: 'tip', text: '**Fahren mit en, gehen mit a:** *en coche, en tren, en bici* – aber *a pie*.' },
+        { type: 'tip', text: '**para = wofür?** *para aprender, para ti, para el lunes*.' },
+      ],
+    },
+  ],
+
+  examples: [
+    { es: 'Los sábados voy al centro en autobús.', de: 'Samstags fahre ich mit dem Bus ins Zentrum.' },
+    { es: 'Mi hermana vive en Barcelona y trabaja en un hotel.', de: 'Meine Schwester wohnt in Barcelona und arbeitet in einem Hotel.' },
+    { es: '¿Vienes al cine con nosotros?', de: 'Kommst du mit uns ins Kino?' },
+    { es: 'El gimnasio está enfrente del instituto.', de: 'Das Fitnessstudio ist gegenüber der Schule.' },
+    { es: 'Las llaves están debajo de la mochila.', de: 'Die Schlüssel sind unter dem Rucksack.' },
+    { es: 'Después de clase voy a casa a pie.', de: 'Nach dem Unterricht gehe ich zu Fuß nach Hause.' },
+    { es: 'Antes de salir, hago los deberes.', de: 'Bevor ich ausgehe, mache ich die Hausaufgaben.' },
+    { es: 'Estudio español para viajar por América Latina.', de: 'Ich lerne Spanisch, um durch Lateinamerika zu reisen.' },
+    { es: 'El instituto está a diez minutos de mi casa.', de: 'Die Schule ist zehn Minuten von meinem Haus entfernt.' },
+    { es: 'Tenemos clase de lunes a viernes, de ocho a dos.', de: 'Wir haben von Montag bis Freitag Unterricht, von acht bis zwei.' },
+    { es: 'Este regalo es para ti.', de: 'Dieses Geschenk ist für dich.' },
+    { es: 'Tomo un café con leche, pero sin azúcar.', de: 'Ich trinke einen Kaffee mit Milch, aber ohne Zucker.' },
+  ],
+
+  exercises: [
+    // ---------- leicht ----------
+    {
+      id: 'prepositions-e1',
+      level: 'easy',
+      instruction: 'Ziel oder Ort? Wähle die passende Präposition.',
+      tasks: [
+        { type: 'choice', prompt: 'Mañana voy ___ Madrid.', options: ['a', 'en', 'de'], answer: 'a', reason: 'Ziel nach *ir* → **a**.' },
+        { type: 'choice', prompt: 'Mis abuelos viven ___ un pueblo.', options: ['en', 'a', 'de'], answer: 'en', reason: '*vivir* → Ort → **en**.' },
+        { type: 'choice', prompt: '¿Estás ___ casa?', options: ['en', 'a', 'con'], answer: 'en', reason: 'Ort mit *estar* → **en casa**.' },
+        { type: 'choice', prompt: 'Vuelvo ___ casa a las dos.', options: ['a', 'en', 'con'], answer: 'a', reason: 'Bewegung, Ziel → **a casa**.' },
+        { type: 'choice', prompt: 'Viajamos a Viena ___ tren.', options: ['en', 'con', 'a'], answer: 'en', reason: 'Verkehrsmittel → **en tren** (ohne Artikel).' },
+        { type: 'choice', prompt: 'Voy al instituto ___ pie.', options: ['a', 'en', 'con'], answer: 'a', reason: '„zu Fuß“ = **a pie**.' },
+        { type: 'choice', prompt: 'Los domingos me quedo ___ casa.', options: ['en', 'a', 'con'], answer: 'en', reason: '*quedarse* (bleiben) → Ort → **en**.' },
+        { type: 'choice', prompt: 'Llegamos ___ Salzburgo a las diez.', options: ['a', 'en', 'con'], answer: 'a', reason: '*llegar* + Ziel → **a**.' },
+        { type: 'choice', prompt: 'Trabajo ___ un supermercado los sábados.', options: ['en', 'a', 'con'], answer: 'en', reason: '*trabajar* → Ort → **en**.' },
+        { type: 'choice', prompt: 'Mi padre va ___ trabajo en bici.', options: ['al', 'a el', 'en el'], answer: 'al', reason: 'Ziel + *el trabajo* → *a* + *el* = **al**.' },
+      ],
+    },
+    {
+      id: 'prepositions-e2',
+      level: 'easy',
+      instruction: 'Wo ist was? Wähle die passende Ortsangabe.',
+      tasks: [
+        { type: 'choice', prompt: 'El gato está ___ la cama. (unter)', options: ['debajo de', 'encima de', 'delante de'], answer: 'debajo de', reason: '„unter“ = **debajo de**.' },
+        { type: 'choice', prompt: 'El móvil está ___ la mesa. (auf)', options: ['encima de', 'debajo de', 'detrás de'], answer: 'encima de', reason: '„auf“ = **encima de** (oder *sobre*).' },
+        { type: 'choice', prompt: 'El jardín está ___ la casa. (hinter)', options: ['detrás de', 'delante de', 'al lado de'], answer: 'detrás de', reason: '„hinter“ = **detrás de**.' },
+        {
+          type: 'choice',
+          prompt: 'La farmacia está ___ banco. (neben)',
+          options: ['al lado del', 'al lado de el', 'al lado el'],
+          answer: 'al lado del',
+          reason: '*al lado de* + *el banco* → **al lado del banco**.',
+        },
+        {
+          type: 'choice',
+          prompt: 'El sofá está ___ la ventana y la puerta. (zwischen)',
+          options: ['entre', 'en', 'enfrente de'],
+          answer: 'entre',
+          reason: '„zwischen … und …“ = **entre … y …**',
+        },
+        { type: 'choice', prompt: 'Vivo ___ centro. (in der Nähe)', options: ['cerca del', 'lejos del', 'cerca de el'], answer: 'cerca del', reason: '*cerca de* + *el centro* → **cerca del centro**.' },
+        {
+          type: 'choice',
+          prompt: 'El parque está ___ instituto. (gegenüber)',
+          options: ['enfrente del', 'enfrente de el', 'dentro del'],
+          answer: 'enfrente del',
+          reason: '„gegenüber“ = *enfrente de* → **enfrente del instituto**.',
+        },
+        {
+          type: 'choice',
+          prompt: 'El coche está ___ la casa. (vor)',
+          options: ['delante de', 'antes de', 'detrás de'],
+          answer: 'delante de',
+          reason: 'örtliches „vor“ = **delante de**; *antes de* ist zeitlich.',
+        },
+      ],
+    },
+    {
+      id: 'prepositions-e3',
+      level: 'easy',
+      instruction: 'Ordne zu: zuerst links antippen, dann rechts.',
+      tasks: [
+        {
+          type: 'match',
+          pairs: [
+            ['delante de', 'vor'],
+            ['detrás de', 'hinter'],
+            ['al lado de', 'neben'],
+            ['debajo de', 'unter'],
+            ['enfrente de', 'gegenüber'],
+            ['entre', 'zwischen'],
+          ],
+          reason: 'Ortsangaben – fast alle mit **de**.',
+        },
+        {
+          type: 'match',
+          pairs: [
+            ['en coche', 'mit dem Auto'],
+            ['en tren', 'mit dem Zug'],
+            ['a pie', 'zu Fuß'],
+            ['en bici', 'mit dem Rad'],
+            ['en avión', 'mit dem Flugzeug'],
+          ],
+          reason: 'Verkehrsmittel mit **en** – nur „zu Fuß“ heißt *a pie*.',
+        },
+      ],
+    },
+
+    // ---------- mittel ----------
+    {
+      id: 'prepositions-m1',
+      level: 'medium',
+      instruction: 'Setze *a, en, de, al* oder *del* ein.',
+      tasks: [
+        { type: 'gap', text: 'Esta tarde vamos ___ cine.', answers: ['al'], reason: 'Ziel + *el cine* → **al**.' },
+        { type: 'gap', text: 'Mi madre trabaja ___ un hospital.', answers: ['en'], reason: 'Ort → **en**.' },
+        { type: 'gap', text: 'Javier es ___ Sevilla.', answers: ['de'], reason: 'Herkunft → **de**.' },
+        { type: 'gap', text: '¿A qué hora sales ___ instituto?', answers: ['del'], reason: '*salir de* + *el instituto* → **del**.' },
+        { type: 'gap', text: 'Los lunes voy ___ la piscina.', answers: ['a'], reason: 'Ziel → **a** (*a la* verschmilzt nicht).' },
+        { type: 'gap', text: 'Las llaves están ___ la mesa.', answers: ['en'], reason: 'Ort → **en** (hier: auf dem Tisch).' },
+        { type: 'gap', text: 'Viajamos ___ Salzburgo a Barcelona en avión.', answers: ['de'], reason: '„von … nach“ = **de** … *a*.' },
+        { type: 'gap', text: 'El instituto está ___ diez minutos de mi casa.', answers: ['a'], reason: 'Entfernung → **a** diez minutos.' },
+        { type: 'gap', text: 'Es el móvil ___ profesor.', answers: ['del'], reason: 'Besitz: *de* + *el profesor* → **del**.' },
+        { type: 'gap', text: 'Hoy llego ___ casa muy tarde.', answers: ['a'], reason: '*llegar* + Ziel → **a casa**.' },
+      ],
+    },
+    {
+      id: 'prepositions-m2',
+      level: 'medium',
+      instruction: 'Setze die passende Präposition ein. In Klammern steht die deutsche Bedeutung.',
+      tasks: [
+        { type: 'gap', text: 'Un café ___ azúcar, por favor.', hint: 'ohne', answers: ['sin'], reason: '„ohne“ = **sin**.' },
+        { type: 'gap', text: 'Voy al cine ___ mis amigos.', hint: 'mit', answers: ['con'], reason: '„mit“ = **con**.' },
+        { type: 'gap', text: 'Estudio mucho ___ aprobar el examen.', hint: 'um zu', answers: ['para'], reason: 'Zweck → **para** + Infinitiv.' },
+        { type: 'gap', text: 'Este regalo es ___ ti.', hint: 'für', answers: ['para'], reason: '„für“ + Person → **para**.' },
+        { type: 'gap', text: 'Paseamos ___ el centro de la ciudad.', hint: 'durch', answers: ['por'], reason: '„durch“ = **por**.' },
+        { type: 'gap', text: 'La tienda está abierta ___ las ocho.', hint: 'bis', answers: ['hasta'], reason: '„bis“ = **hasta**.' },
+        { type: 'gap', text: 'Hago los deberes ___ cenar.', hint: 'vor', answers: ['antes de'], reason: 'zeitlich „vor“ + Infinitiv → **antes de** cenar.' },
+        { type: 'gap', text: '___ clase jugamos al fútbol.', hint: 'nach', answers: ['después de'], reason: '„nach dem Unterricht“ = **después de** clase.' },
+        { type: 'gap', text: 'El banco está ___ la farmacia y el supermercado.', hint: 'zwischen', answers: ['entre'], reason: '„zwischen … und …“ = **entre … y …**' },
+        { type: 'gap', text: 'Necesito un bolígrafo ___ escribir.', hint: 'um zu', answers: ['para'], reason: 'Zweck → **para** + Infinitiv.' },
+      ],
+    },
+    {
+      id: 'prepositions-m3',
+      level: 'medium',
+      instruction: 'Wähle die richtige Antwort.',
+      tasks: [
+        { type: 'choice', prompt: 'Después ___ comer, descanso un poco.', options: ['de', 'a', 'que'], answer: 'de', reason: '**después de** + Infinitiv.' },
+        { type: 'choice', prompt: 'Antes ___ examen estoy nervioso.', options: ['del', 'de el', 'al'], answer: 'del', reason: '*antes de* + *el examen* → **antes del examen**.' },
+        { type: 'choice', prompt: 'Voy a España ___ aprender español.', options: ['para', 'con', 'de'], answer: 'para', reason: 'Zweck „um … zu“ → **para** + Infinitiv.' },
+        { type: 'choice', prompt: 'Hablo con mis abuelos ___ teléfono.', options: ['por', 'en', 'con'], answer: 'por', reason: '„am Telefon“ = **por teléfono**.' },
+        { type: 'choice', prompt: 'Las clases son ___ lunes a viernes.', options: ['de', 'en', 'por'], answer: 'de', reason: '„von … bis“ = **de** … *a*.' },
+        { type: 'choice', prompt: '¿Vienes ___ nosotros a la playa?', options: ['con', 'de', 'en'], answer: 'con', reason: '„mit uns“ = **con** nosotros.' },
+        { type: 'choice', prompt: 'Mi casa está ___ de la estación.', options: ['cerca', 'entre', 'en'], answer: 'cerca', reason: '**cerca de** = in der Nähe von.' },
+        { type: 'choice', prompt: 'La piscina está ___ cinco minutos de aquí.', options: ['a', 'en', 'de'], answer: 'a', reason: 'Entfernung → **a** cinco minutos.' },
+      ],
+    },
+
+    // ---------- schwer ----------
+    {
+      id: 'prepositions-h1',
+      level: 'hard',
+      instruction: 'In jedem Satz steckt genau ein Fehler. Korrigiere ihn.',
+      tasks: [
+        { type: 'fix', wrong: 'Mañana voy en Madrid.', answers: ['Mañana voy a Madrid.'], reason: 'Ziel → **a**.' },
+        { type: 'fix', wrong: 'Esta noche estoy a casa.', answers: ['Esta noche estoy en casa.'], reason: 'Ort mit *estar* → **en**.' },
+        { type: 'fix', wrong: 'Vamos a el cine esta tarde.', answers: ['Vamos al cine esta tarde.'], reason: '*a* + *el* → **al**.' },
+        { type: 'fix', wrong: 'Viajo a Viena con el tren.', answers: ['Viajo a Viena en tren.'], reason: 'Verkehrsmittel → **en tren**.' },
+        { type: 'fix', wrong: 'Voy al instituto en pie.', answers: ['Voy al instituto a pie.'], reason: '„zu Fuß“ = **a pie**.' },
+        { type: 'fix', wrong: 'La farmacia está al lado el banco.', answers: ['La farmacia está al lado del banco.'], reason: '*al lado de* + *el* → **del**.' },
+        { type: 'fix', wrong: 'Después comer, hago los deberes.', answers: ['Después de comer, hago los deberes.'], reason: '**después de** + Infinitiv.' },
+        { type: 'fix', wrong: 'Estudio mucho para apruebo el examen.', answers: ['Estudio mucho para aprobar el examen.'], reason: 'nach *para* steht der **Infinitiv**.' },
+        { type: 'fix', wrong: 'Vivo cerca de el parque.', answers: ['Vivo cerca del parque.'], reason: '*de* + *el* → **del**.' },
+        { type: 'fix', wrong: '¿Vienes con mí al concierto?', answers: ['¿Vienes conmigo al concierto?'], reason: '*con* + *mí* → **conmigo**.' },
+        { type: 'fix', wrong: 'El regalo es para tí.', answers: ['El regalo es para ti.'], reason: '*ti* schreibt man **ohne** Akzent.' },
+      ],
+    },
+    {
+      id: 'prepositions-h2',
+      level: 'hard',
+      instruction: 'Übersetze ins Spanische.',
+      tasks: [
+        {
+          type: 'translate',
+          de: 'Ich fahre mit dem Zug nach Wien.',
+          answers: ['Voy a Viena en tren.', 'Voy en tren a Viena.', 'Viajo a Viena en tren.', 'Viajo en tren a Viena.'],
+          reason: 'Ziel mit **a**, Verkehrsmittel mit **en**.',
+        },
+        { type: 'translate', de: 'Wir sind zu Hause.', answers: ['Estamos en casa.'], reason: 'Ort mit *estar* → **en casa**.' },
+        {
+          type: 'translate',
+          de: 'Ich gehe zu Fuß in die Schule.',
+          answers: [
+            'Voy al instituto a pie.',
+            'Voy a pie al instituto.',
+            'Voy al colegio a pie.',
+            'Voy a pie al colegio.',
+            'Voy a la escuela a pie.',
+            'Voy a pie a la escuela.',
+            'Voy andando al instituto.',
+            'Voy al instituto andando.',
+            'Voy andando al colegio.',
+            'Voy al colegio andando.',
+          ],
+          reason: '„in die Schule“ = Ziel → *al instituto*; „zu Fuß“ = *a pie*.',
+        },
+        { type: 'translate', de: 'nach dem Essen', answers: ['después de comer', 'después de la comida'], reason: '**después de** + Infinitiv oder Nomen.' },
+        { type: 'translate', de: 'vor der Prüfung', answers: ['antes del examen', 'antes de la prueba'], reason: 'zeitlich „vor“ = **antes de**; *de* + *el* → *del*.' },
+        { type: 'translate', de: 'neben der Bank', answers: ['al lado del banco'], reason: '*al lado de* + *el banco* → **al lado del banco**.' },
+        { type: 'translate', de: 'Das ist für dich.', answers: ['Es para ti.', 'Esto es para ti.', 'Eso es para ti.'], reason: '„für dich“ = **para ti** (ohne Akzent).' },
+        { type: 'translate', de: 'ohne Zucker', answers: ['sin azúcar'], reason: '„ohne“ = **sin**.' },
+        {
+          type: 'translate',
+          de: 'von Montag bis Freitag',
+          answers: ['de lunes a viernes', 'desde el lunes hasta el viernes'],
+          reason: '**de** … *a* (oder *desde* … *hasta*).',
+        },
+        {
+          type: 'translate',
+          de: 'Nach dem Unterricht fahre ich mit dem Bus ins Zentrum, um mit meinen Freunden ins Kino zu gehen.',
+          answers: ['Después de clase voy al centro en autobús para ir al cine con mis amigos.'],
+          free: true,
+          reason: '*después de clase*, Ziel mit *a* (*al centro, al cine*), *en autobús*, Zweck mit *para* + Infinitiv.',
+        },
+      ],
+    },
+    {
+      id: 'prepositions-h3',
+      level: 'hard',
+      instruction: 'Bilde den Satz: Tippe die Wörter in der richtigen Reihenfolge an.',
+      tasks: [
+        {
+          type: 'order',
+          words: ['el', 'gato', 'está', 'debajo', 'de', 'la', 'cama'],
+          answers: ['debajo de la cama está el gato'],
+          de: 'Die Katze ist unter dem Bett.',
+          reason: 'Ort mit *estar* + **debajo de**.',
+        },
+        {
+          type: 'order',
+          words: ['voy', 'al', 'gimnasio', 'en', 'bici'],
+          answers: ['voy en bici al gimnasio'],
+          de: 'Ich fahre mit dem Rad ins Fitnessstudio.',
+          reason: 'Ziel *al gimnasio*, Verkehrsmittel *en bici*.',
+        },
+        {
+          type: 'order',
+          words: ['después', 'de', 'cenar', 'veo', 'la', 'tele'],
+          answers: ['veo la tele después de cenar'],
+          de: 'Nach dem Abendessen schaue ich fern.',
+          reason: '**después de** + Infinitiv.',
+        },
+        {
+          type: 'order',
+          words: ['ahorro', 'dinero', 'para', 'comprar', 'una', 'bici'],
+          answers: ['para comprar una bici ahorro dinero'],
+          de: 'Ich spare Geld, um ein Fahrrad zu kaufen.',
+          reason: 'Zweck: **para** + Infinitiv.',
+        },
+      ],
+    },
+  ],
+
+  test: [
+    { type: 'choice', prompt: 'Esta tarde vamos ___ cine.', options: ['al', 'a el', 'en el'], answer: 'al', reason: 'Ziel + *el* → **al**.' },
+    { type: 'choice', prompt: 'Viajo a Barcelona ___ avión.', options: ['en', 'con', 'a'], answer: 'en', reason: 'Verkehrsmittel → **en avión**.' },
+    {
+      type: 'choice',
+      prompt: 'El coche está ___ la casa. (vor)',
+      options: ['delante de', 'antes de', 'debajo de'],
+      answer: 'delante de',
+      reason: 'örtliches „vor“ = **delante de**.',
+    },
+    { type: 'gap', instruction: 'Setze *a* oder *en* ein.', text: 'Mis primos viven ___ Granada.', answers: ['en'], reason: '*vivir* → Ort → **en**.' },
+    { type: 'gap', instruction: 'Setze *a* oder *en* ein.', text: 'Los sábados voy ___ la piscina.', answers: ['a'], reason: 'Ziel → **a**.' },
+    {
+      type: 'gap',
+      instruction: 'Setze die passende Präposition ein.',
+      text: 'Estudio mucho ___ aprobar.',
+      hint: 'um zu',
+      answers: ['para'],
+      reason: 'Zweck → **para** + Infinitiv.',
+    },
+    { type: 'fix', wrong: 'La parada está al lado el instituto.', answers: ['La parada está al lado del instituto.'], reason: '*al lado de* + *el* → **del**.' },
+    { type: 'fix', wrong: 'Después cenar, leo un poco.', answers: ['Después de cenar, leo un poco.'], reason: '**después de** + Infinitiv.' },
+    {
+      type: 'match',
+      instruction: 'Ordne zu.',
+      pairs: [
+        ['en coche', 'mit dem Auto'],
+        ['a pie', 'zu Fuß'],
+        ['al lado de', 'neben'],
+        ['detrás de', 'hinter'],
+      ],
+      reason: 'Verkehrsmittel mit *en* (außer *a pie*), Ortsangaben mit *de*.',
+    },
+    { type: 'translate', de: 'Ich bin zu Hause.', answers: ['Estoy en casa.'], reason: 'Ort mit *estar* → **en casa**.' },
+  ],
+}
+
+export default unit

@@ -113,7 +113,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 5.15 | Land, Nationalität, Sprache | TF | A1 | A1 U1 · A2 U2 | `mistake-country-nationality` | ✅ |
 | 5.16 | Akzente richtig setzen | TF | A1 | A1 U1 | `mistake-accents` | ✅ |
 | 5.17 | Zahlen, Datum, Uhrzeit, Mengenangaben (*un kilo de …*) | GR | A1 | A1 U2, U4, U5, U8 | `numbers-dates` | ✅ |
-| 5.18 | Präpositionen (*a, en, de, con, para* + Inf., Ortsangaben, *en* + Verkehrsmittel) | GR | A1/A2 | A1 U7, U8 · A2 U3 | `prepositions` | ☐ |
+| 5.18 | Präpositionen (*a, en, de, con, para* + Inf., Ortsangaben, *en* + Verkehrsmittel) | GR | A1/A2 | A1 U7, U8 · A2 U3 | `prepositions` | ✅ |
 | 6.1 | Pretérito perfecto & Partizip | ZM | A2 | A2 U2, U3 | `present-perfect` | ☐ |
 | 6.2 | Pretérito indefinido | ZM | A2 | A1 U9 · A2 U2, U3 · B1 U1 | `preterite` | ✅ |
 | 6.3 | Pretérito imperfecto (inkl. *cuando*, höfliches *quería*) | ZM | A2 | A1 U9 · A2 U4 | `imperfect` | ☐ |
@@ -144,7 +144,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (18 fertig, 29 offen).
+**Umfang:** 47 Einheiten (19 fertig, 28 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
