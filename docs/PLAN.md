@@ -118,7 +118,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 6.2 | Pretérito indefinido | ZM | A2 | A1 U9 · A2 U2, U3 · B1 U1 | `preterite` | ✅ |
 | 6.3 | Pretérito imperfecto (inkl. *cuando*, höfliches *quería*) | ZM | A2 | A1 U9 · A2 U4 | `imperfect` | ☐ |
 | 6.4 | Indefinido vs. Imperfecto vs. Perfecto (+ Entscheidungs-Checkliste) | ZM | A2/B1 | A2 U2, U5, U8 · B1 U1 | `past-tenses-contrast` | ☐ |
-| 6.5 | Objektpronomen direkt & indirekt (*lo/la/le, se lo, conmigo/contigo*) | GR | A2 | A1 U4 · A2 U1 · B1 U1 | `object-pronouns` | ☐ |
+| 6.5 | Objektpronomen direkt & indirekt (*lo/la/le, se lo, conmigo/contigo*) | GR | A2 | A1 U4 · A2 U1 · B1 U1 | `object-pronouns` | ✅ |
 | 6.6 | Komparativ & Superlativ (*más … que, tan … como, -ísimo*) | GR | A2 | A1 U7 | `comparison` | ☐ |
 | 6.7 | Adverbien (*-mente, bien/bueno, muy/mucho*) | GR | A2 | A2 U8 | `adverbs` | ☐ |
 | 6.8 | Indefinitbegleiter (*mucho, poco, otro, todo, demasiado, tanto, algo/nada*) | GR | A2 | A1 U8, U9 · A2 U9 | `indefinites` | ☐ |
@@ -144,7 +144,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (19 fertig, 28 offen).
+**Umfang:** 47 Einheiten (20 fertig, 27 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
