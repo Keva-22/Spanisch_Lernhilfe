@@ -43,7 +43,11 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="table-wrap">
           <table>
-            {block.caption && <caption>{block.caption}</caption>}
+            {block.caption && (
+              <caption>
+                <Rich text={block.caption} />
+              </caption>
+            )}
             <thead>
               <tr>
                 {block.head.map((cell, i) => (
