@@ -1,0 +1,552 @@
+import type { Unit } from '../types.ts'
+
+const unit: Unit = {
+  id: 'relative-pronouns',
+  title: 'Relativpronomen: que, donde, lo que …',
+  subtitle: 'Sätze verbinden – el chico que vive aquí, la ciudad donde nací, lo que quiero, la amiga con la que viajo',
+  grade: 7,
+  area: 'grammar',
+  cefr: 'B1',
+  order: 9,
+  prerequisites: ['articles-nouns', 'prepositions'],
+  keywords: [
+    'Relativpronomen',
+    'Relativsatz',
+    'que',
+    'donde',
+    'lo que',
+    'el que',
+    'la que',
+    'los que',
+    'las que',
+    'quien',
+    'quienes',
+    'todo lo que',
+    'der die das',
+    'welcher',
+    'was',
+    'wo',
+    'Nebensatz',
+  ],
+
+  summary: [
+    {
+      type: 'table',
+      head: ['Pronomen', 'Wann?', 'Beispiel'],
+      rows: [
+        ['*que*', 'Personen und Sachen ohne Präposition (am häufigsten)', '*el chico que vive aquí* · *el libro que leo*'],
+        ['*donde*', 'Orte (= *en el que*)', '*la ciudad donde nací*'],
+        ['*lo que*', '„was“: bezieht sich auf eine ganze Aussage oder etwas Unbestimmtes', '*Lo que necesito es dormir.* · *todo lo que sé*'],
+        ['*el/la/los/las que*', 'nach Präpositionen, richtet sich nach dem Nomen', '*la amiga con la que viajo* · *el tema del que hablamos*'],
+        ['*quien, quienes*', 'nur Personen, nach einem Nomen nur mit Präposition', '*el chico con quien salgo*'],
+      ],
+    },
+    {
+      type: 'list',
+      items: [
+        'Deutsch „der, die, das, den, dem …“ ohne Präposition → fast immer *que*.',
+        'Mit Präposition: Präposition + Artikel + *que*: *con la que, en el que, de los que* (*de + el* = *del que*, *a + el* = *al que*).',
+        '„was“, „alles, was“ → *lo que*, *todo lo que*.',
+      ],
+    },
+  ],
+
+  explanation: [
+    {
+      title: 'Bildung: Die Relativpronomen im Überblick',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Ein Relativsatz beschreibt ein Nomen genauer. Er steht direkt dahinter und beginnt mit einem Relativpronomen: *El chico que vive al lado es mi primo.* (Der Bursch, der nebenan wohnt, ist mein Cousin.)',
+        },
+        {
+          type: 'table',
+          head: ['Pronomen', 'bezieht sich auf', 'Beispiel'],
+          rows: [
+            ['*que*', 'Personen und Sachen', '*la profe que tenemos* · *la peli que vimos*'],
+            ['*donde*', 'Orte', '*el pueblo donde vive mi abuela*'],
+            ['*lo que*', 'eine ganze Aussage, etwas Unbestimmtes', '*Eso es lo que necesito.*'],
+            ['*el que, la que, los que, las que*', 'Personen und Sachen nach Präpositionen', '*el equipo en el que juego*'],
+            ['*quien, quienes*', 'nur Personen (nach Präpositionen)', '*la chica con quien hablo*'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Der Artikel vor *que* richtet sich nach dem Nomen, auf das sich der Satz bezieht:',
+        },
+        {
+          type: 'table',
+          head: ['', 'Singular', 'Plural'],
+          rows: [
+            ['männlich', '*el que*', '*los que*'],
+            ['weiblich', '*la que*', '*las que*'],
+            ['ganze Aussage', '*lo que*', '–'],
+          ],
+        },
+        {
+          type: 'warning',
+          text: 'Zusammenziehen nicht vergessen: *de + el que* → *del que*, *a + el que* → *al que*: *el chico del que te hablé*, *el gimnasio al que voy*.',
+        },
+        {
+          type: 'tip',
+          text: 'In Texten liest du manchmal *el cual, la cual, los cuales*: Das bedeutet dasselbe wie *el que, la que, los que*.',
+        },
+      ],
+    },
+    {
+      title: 'Verwendung: que, donde, lo que',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            '*que* = der, die, das, welcher – für Personen und Sachen, als Subjekt oder Objekt: *El profesor que nos enseña español es de Bilbao.* · *El libro que estoy leyendo es muy bueno.*',
+            '*donde* = wo – für Orte (wie *en el que*): *Este es el bar donde nos conocimos.*',
+            '*lo que* = was – wenn kein Nomen davorsteht oder sich der Satz auf eine ganze Aussage bezieht: *Lo que más me gusta es esquiar.* · *Perdí el bus, lo que significa que llego tarde.*',
+          ],
+        },
+        {
+          type: 'text',
+          text: '**Signalwörter** (Deutsch → Spanisch):',
+        },
+        {
+          type: 'list',
+          items: [
+            '„der, die, das“ ohne Präposition → *que*',
+            '„wo“ nach einem Ort → *donde*',
+            '„was“, „das, was“, „alles, was“ → *lo que*, *todo lo que*',
+            '„mit dem“, „in der“, „von denen“ … → Präposition + *el/la/los/las que* (bei Personen auch *quien, quienes*)',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Verwendung: Präposition + el que oder quien',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Nach Präpositionen (*con, de, en, a, para, por, sobre …*) steht *el que, la que, los que, las que*. Die Präposition steht wie im Deutschen **vor** dem Pronomen.',
+        },
+        {
+          type: 'table',
+          head: ['Nomen', 'Präposition + Pronomen', 'Beispiel'],
+          rows: [
+            ['*el amigo* (m. Sg.)', '*con el que*', '*el amigo con el que juego al fútbol*'],
+            ['*la ciudad* (w. Sg.)', '*en la que*', '*la ciudad en la que vivo*'],
+            ['*los temas* (m. Pl.)', '*de los que*', '*los temas de los que hablamos*'],
+            ['*las chicas* (w. Pl.)', '*con las que*', '*las chicas con las que salgo*'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Bei Personen geht auch *quien* (Plural *quienes*) – ohne Artikel: *el amigo con quien juego*, *las chicas con quienes salgo*.',
+        },
+        {
+          type: 'warning',
+          text: 'Bei Personen braucht *que* nach einer Präposition den Artikel: ~~la chica con que hablo~~ → *la chica con la que hablo*.',
+        },
+      ],
+    },
+    {
+      title: 'Unterschied zum Deutschen',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Deutsch hat viele Formen (*der, die, das, den, dem, denen, welcher …*), Spanisch meistens nur *que*: „der Film, den ich sehe“ → *la película que veo*.',
+            'Im Deutschen steht das Verb am Ende („…, das ich gestern gekauft habe“). Im Spanischen bleibt die normale Satzstellung: *el libro que compré ayer*.',
+            'Kein Komma vor einem Relativsatz, der das Nomen näher bestimmt: *El chico que vive aquí es simpático.* Ein Komma steht nur bei einer Zusatzinfo: *Mi abuela, que es de Praga, cocina muy bien.*',
+            '„was“ als Relativpronomen → *lo que* (ohne Akzent). *¿qué?* mit Akzent nur in Fragen: *¿Qué quieres?*',
+          ],
+        },
+        {
+          type: 'tip',
+          text: 'Deutsch „wo“ ist oft umgangssprachlich („der Bursch, wo …“). Spanisch *donde* steht nur nach Orten: *la ciudad donde vivo*.',
+        },
+      ],
+    },
+    {
+      title: 'Typische Fehler',
+      blocks: [
+        { type: 'warning', text: '~~El chico quien vive aquí …~~ → *El chico que vive aquí …* (ohne Präposition → *que*)' },
+        { type: 'warning', text: '~~Todo que dices es verdad.~~ → *Todo lo que dices es verdad.*' },
+        { type: 'warning', text: '~~Que más me gusta es el verano.~~ → *Lo que más me gusta es el verano.*' },
+        { type: 'warning', text: '~~el gimnasio a el que voy~~ → *el gimnasio al que voy* (*a + el* = *al*)' },
+        { type: 'warning', text: '~~la casa en el que vivo~~ → *la casa en la que vivo* (Artikel passt zu *la casa*)' },
+        { type: 'warning', text: '~~el libro qué compré~~ → *el libro que compré* (Relativpronomen ohne Akzent)' },
+      ],
+    },
+    {
+      title: 'Merkhilfe',
+      blocks: [
+        {
+          type: 'tip',
+          text: '**Faustregel:** ohne Präposition → *que* · mit Präposition → Präposition + *el/la/los/las que* · Ort → *donde* · „was“ → *lo que*.',
+        },
+        {
+          type: 'tip',
+          text: '*quien* nach einem Nomen nur mit Präposition davor: *el chico con quien hablo* – sonst *que*.',
+        },
+      ],
+    },
+  ],
+
+  examples: [
+    { es: 'El chico que vive al lado juega en mi equipo de hockey.', de: 'Der Bursch, der nebenan wohnt, spielt in meiner Hockeymannschaft.' },
+    { es: 'La película que vimos ayer era muy aburrida.', de: 'Der Film, den wir gestern gesehen haben, war sehr langweilig.' },
+    { es: 'Salzburgo es la ciudad donde voy al instituto.', de: 'Salzburg ist die Stadt, in der ich in die Schule gehe.' },
+    { es: 'Lo que más me gusta del verano es montar en bici.', de: 'Was mir am Sommer am besten gefällt, ist Radfahren.' },
+    { es: 'No entiendo lo que dice el profe.', de: 'Ich verstehe nicht, was der Lehrer sagt.' },
+    { es: 'Esta es la amiga con la que fui a Barcelona.', de: 'Das ist die Freundin, mit der ich nach Barcelona gefahren bin.' },
+    { es: 'El gimnasio al que voy abre a las seis.', de: 'Das Fitnessstudio, in das ich gehe, öffnet um sechs.' },
+    { es: 'Los temas de los que hablamos en clase son muy actuales.', de: 'Die Themen, über die wir im Unterricht sprechen, sind sehr aktuell.' },
+    { es: 'Mi abuela, que es de Praga, cocina muy bien.', de: 'Meine Oma, die aus Prag ist, kocht sehr gut.' },
+    { es: 'El profesor con quien hablé es muy simpático.', de: 'Der Lehrer, mit dem ich gesprochen habe, ist sehr nett.' },
+    { es: 'Te cuento todo lo que pasó en la fiesta.', de: 'Ich erzähle dir alles, was auf der Party passiert ist.' },
+    { es: 'Busco el libro que me prestaste.', de: 'Ich suche das Buch, das du mir geliehen hast.' },
+  ],
+
+  exercises: [
+    {
+      id: 'relative-pronouns-e1',
+      level: 'easy',
+      instruction: 'Setze das passende Relativpronomen ein: *que*, *donde* oder *lo que*.',
+      tasks: [
+        { type: 'gap', text: 'El chico ___ vive al lado se llama Pablo.', hint: 'que/donde/lo que', answers: ['que'], reason: 'Person ohne Präposition → **que**.' },
+        { type: 'gap', text: 'Este es el restaurante ___ comimos el sábado.', hint: 'que/donde/lo que', answers: ['donde', 'en el que', 'en que'], reason: 'Ort → **donde** (= *en el que*).' },
+        { type: 'gap', text: '___ más me gusta es dormir los domingos.', hint: 'que/donde/lo que', answers: ['lo que'], reason: '„Was“ am Satzanfang, kein Nomen davor → **lo que**.' },
+        { type: 'gap', text: 'La camiseta ___ compré ayer es demasiado grande.', hint: 'que/donde/lo que', answers: ['que'], reason: 'Sache ohne Präposition → **que**.' },
+        { type: 'gap', text: 'No entiendo ___ dices.', hint: 'que/donde/lo que', answers: ['lo que'], reason: '„was du sagst“ – kein Nomen davor → **lo que**.' },
+        { type: 'gap', text: 'Viena es la ciudad ___ nació mi madre.', hint: 'que/donde/lo que', answers: ['donde', 'en la que', 'en que'], reason: 'Ort → **donde** (= *en la que*).' },
+        { type: 'gap', text: 'Los chicos ___ juegan conmigo son muy buenos.', hint: 'que/donde/lo que', answers: ['que'], reason: 'Personen ohne Präposition → **que**.' },
+        { type: 'gap', text: 'Gracias por todo ___ has hecho por mí.', hint: 'que/donde/lo que', answers: ['lo que'], reason: '„alles, was“ → *todo* **lo que**.' },
+        { type: 'gap', text: 'El libro ___ estoy leyendo es muy emocionante.', hint: 'que/donde/lo que', answers: ['que'], reason: 'Sache ohne Präposition → **que**.' },
+        { type: 'gap', text: 'Ese es el parque ___ entrenamos en verano.', hint: 'que/donde/lo que', answers: ['donde', 'en el que', 'en que'], reason: 'Ort → **donde**.' },
+      ],
+    },
+    {
+      id: 'relative-pronouns-e2',
+      level: 'easy',
+      instruction: 'Wähle das richtige Relativpronomen.',
+      tasks: [
+        { type: 'choice', prompt: 'Tengo un amigo ___ habla cuatro idiomas.', options: ['que', 'donde', 'lo que'], answer: 'que', reason: 'Person ohne Präposition → **que**.' },
+        { type: 'choice', prompt: 'Esta es la playa ___ pasamos las vacaciones.', options: ['donde', 'que', 'lo que'], answer: 'donde', reason: 'Ort („wo“) → **donde**.' },
+        { type: 'choice', prompt: '___ me preocupa es el examen de mañana.', options: ['Lo que', 'Que', 'Donde'], answer: 'Lo que', reason: '„Was“ am Satzanfang → **lo que**.' },
+        { type: 'choice', prompt: 'La chica ___ está allí es mi hermana.', options: ['que', 'quien', 'lo que'], answer: 'que', reason: 'Ohne Präposition und ohne Komma → **que** (nicht *quien*).' },
+        { type: 'choice', prompt: 'Me encanta ___ cocina mi abuela.', options: ['lo que', 'que', 'donde'], answer: 'lo que', reason: '„was meine Oma kocht“ – kein Nomen davor → **lo que**.' },
+        { type: 'choice', prompt: 'Es un pueblo ___ no hay ni un supermercado.', options: ['donde', 'que', 'lo que'], answer: 'donde', reason: 'Ort („in dem“) → **donde**.' },
+        { type: 'choice', prompt: 'Los deberes ___ nos ha puesto la profe son muy difíciles.', options: ['que', 'lo que', 'donde'], answer: 'que', reason: 'Sache (*los deberes*) ohne Präposition → **que**.' },
+        { type: 'choice', prompt: 'Mi hermano, ___ tiene 20 años, estudia en Graz.', options: ['que', 'lo que', 'donde'], answer: 'que', reason: 'Zusatzinfo zu einer Person → **que** (zwischen Kommas).' },
+      ],
+    },
+    {
+      id: 'relative-pronouns-e3',
+      level: 'easy',
+      instruction: 'Verbinde die Satzteile.',
+      tasks: [
+        {
+          type: 'match',
+          instruction: 'Ordne jedem Satzanfang das passende Ende zu.',
+          pairs: [
+            ['Este es el pueblo', 'donde nació mi padre.'],
+            ['Me gusta mucho la música', 'que escuchas.'],
+            ['No entiendo', 'lo que dice.'],
+            ['Tengo una amiga', 'que vive en Sevilla.'],
+          ],
+          reason: 'Ort → *donde* · Person oder Sache → *que* · kein Nomen davor → *lo que*.',
+        },
+        {
+          type: 'match',
+          instruction: 'Ordne jedem Nomen das passende Pronomen zu (Genus und Zahl!).',
+          pairs: [
+            ['el amigo', 'con el que juego'],
+            ['la ciudad', 'en la que vivo'],
+            ['los temas', 'de los que hablamos'],
+            ['las chicas', 'con las que salgo'],
+          ],
+          reason: 'Der Artikel vor *que* passt zum Nomen: *el/la/los/las que*.',
+        },
+      ],
+    },
+    {
+      id: 'relative-pronouns-m1',
+      level: 'medium',
+      instruction: 'Setze Präposition + *el/la/los/las que* ein. Die Präposition steht in Klammern.',
+      tasks: [
+        { type: 'gap', text: 'La chica ___ hablo todos los días se llama Lucía.', hint: 'con', answers: ['con la que', 'con quien'], reason: '*la chica* → **con la que** (oder *con quien*).' },
+        { type: 'gap', text: 'El equipo ___ juego es de Salzburgo.', hint: 'en', answers: ['en el que', 'en que', 'donde'], reason: '*el equipo* → **en el que**.' },
+        { type: 'gap', text: 'Los amigos ___ fui de vacaciones son de Linz.', hint: 'con', answers: ['con los que', 'con quienes'], reason: '*los amigos* → **con los que** (oder *con quienes*).' },
+        { type: 'gap', text: 'Este es el tema ___ quiero hablar hoy.', hint: 'de', answers: ['del que'], reason: '*de + el que* → **del que**.' },
+        { type: 'gap', text: 'El gimnasio ___ voy está cerca de casa.', hint: 'a', answers: ['al que', 'adonde', 'a donde'], reason: '*a + el que* → **al que**.' },
+        { type: 'gap', text: 'Las razones ___ estudio español son muchas.', hint: 'por', answers: ['por las que'], reason: '*las razones* → **por las que**.' },
+        { type: 'gap', text: 'La empresa ___ trabaja mi madre es muy grande.', hint: 'para', answers: ['para la que'], reason: '*la empresa* → **para la que**.' },
+        { type: 'gap', text: 'Los profesores ___ más aprendo son los más exigentes.', hint: 'de', answers: ['de los que', 'de quienes'], reason: '*los profesores* → **de los que** (oder *de quienes*).' },
+        { type: 'gap', text: 'La mesa ___ está el ordenador es de mi hermano.', hint: 'sobre', answers: ['sobre la que'], reason: '*la mesa* → **sobre la que**.' },
+        { type: 'gap', text: 'El chico ___ te hablé ayer es mi mejor amigo.', hint: 'de', answers: ['del que', 'de quien'], reason: '*de + el que* → **del que** (oder *de quien*).' },
+      ],
+    },
+    {
+      id: 'relative-pronouns-m2',
+      level: 'medium',
+      instruction: 'Wähle die richtige Form.',
+      tasks: [
+        { type: 'choice', prompt: 'La profesora ___ hablé me dio un buen consejo.', options: ['con la que', 'con el que', 'con que'], answer: 'con la que', reason: '*la profesora* (w. Sg.) → **con la que**.' },
+        { type: 'choice', prompt: 'Es el bar ___ siempre quedamos.', options: ['en el que', 'en la que', 'en lo que'], answer: 'en el que', reason: '*el bar* (m. Sg.) → **en el que**.' },
+        { type: 'choice', prompt: 'Las montañas ___ subimos el verano pasado eran altísimas.', options: ['a las que', 'a los que', 'a la que'], answer: 'a las que', reason: '*las montañas* (w. Pl.) → **a las que**.' },
+        { type: 'choice', prompt: 'No me gusta ___ estás haciendo.', options: ['lo que', 'que', 'donde'], answer: 'lo que', reason: '„was du machst“ – kein Nomen davor → **lo que**.' },
+        { type: 'choice', prompt: 'Mis primos, ___ viven en Málaga, vienen en agosto.', options: ['que', 'lo que', 'donde'], answer: 'que', reason: 'Zusatzinfo zu Personen → **que**.' },
+        { type: 'choice', prompt: '¿Es este el móvil ___ te regalaron?', options: ['que', 'lo que', 'quien'], answer: 'que', reason: 'Sache ohne Präposition → **que**.' },
+        { type: 'choice', prompt: 'He perdido el autobús, ___ significa que voy a llegar tarde.', options: ['lo que', 'que', 'el que'], answer: 'lo que', reason: 'Bezieht sich auf die ganze Aussage → **lo que**.' },
+        { type: 'choice', prompt: 'Las chicas ___ jugamos al pádel son muy simpáticas.', options: ['con las que', 'con quien', 'con que'], answer: 'con las que', reason: '*las chicas* (w. Pl.) → **con las que** (*con quien* wäre Singular).' },
+        { type: 'choice', prompt: 'Este es el chico ___ te hablé.', options: ['del que', 'de que', 'que'], answer: 'del que', reason: '*hablar de* + *el chico* → **del que**.' },
+        { type: 'choice', prompt: 'Todo ___ sé de historia lo aprendí con este profe.', options: ['lo que', 'que', 'el que'], answer: 'lo que', reason: '„alles, was“ → *todo* **lo que**.' },
+      ],
+    },
+    {
+      id: 'relative-pronouns-m3',
+      level: 'medium',
+      instruction: 'Bring die Wörter in die richtige Reihenfolge.',
+      tasks: [
+        {
+          type: 'order',
+          words: ['el', 'chico', 'que', 'vive', 'aquí', 'es', 'mi', 'primo'],
+          answers: ['mi primo es el chico que vive aquí'],
+          de: 'Der Bursch, der hier wohnt, ist mein Cousin.',
+          reason: 'Der Relativsatz steht direkt hinter dem Nomen: *el chico* **que** *vive aquí*.',
+        },
+        {
+          type: 'order',
+          words: ['lo', 'que', 'más', 'me', 'gusta', 'es', 'esquiar'],
+          answers: ['esquiar es lo que más me gusta'],
+          de: 'Was mir am meisten gefällt, ist Skifahren.',
+          reason: '„Was“ am Satzanfang → **lo que**.',
+        },
+        {
+          type: 'order',
+          words: ['la', 'ciudad', 'donde', 'nací', 'es', 'muy', 'bonita'],
+          de: 'Die Stadt, in der ich geboren bin, ist sehr schön.',
+          reason: 'Ort → **donde**, direkt nach *la ciudad*.',
+        },
+        {
+          type: 'order',
+          words: ['esta', 'es', 'la', 'amiga', 'con', 'la', 'que', 'voy', 'al', 'cine'],
+          de: 'Das ist die Freundin, mit der ich ins Kino gehe.',
+          reason: 'Präposition vor dem Pronomen: *con la que*.',
+        },
+      ],
+    },
+    {
+      id: 'relative-pronouns-h1',
+      level: 'hard',
+      instruction: 'Übersetze ins Spanische.',
+      tasks: [
+        {
+          type: 'translate',
+          de: 'Das ist alles, was ich weiß.',
+          answers: ['Es todo lo que sé.', 'Eso es todo lo que sé.', 'Esto es todo lo que sé.'],
+          reason: '„alles, was“ → *todo* **lo que**.',
+        },
+        {
+          type: 'translate',
+          de: 'Ich verstehe nicht, was du sagst.',
+          answers: ['No entiendo lo que dices.', 'No entiendo lo que estás diciendo.', 'No entiendo qué dices.'],
+          reason: '„was du sagst“ → **lo que** *dices*.',
+        },
+        {
+          type: 'translate',
+          de: 'Das ist die Stadt, in der ich wohne.',
+          answers: [
+            'Es la ciudad donde vivo.',
+            'Esta es la ciudad donde vivo.',
+            'Es la ciudad en la que vivo.',
+            'Esta es la ciudad en la que vivo.',
+            'Es la ciudad en que vivo.',
+            'Esta es la ciudad en que vivo.',
+          ],
+          reason: 'Ort → **donde** oder *en la que*.',
+        },
+        {
+          type: 'translate',
+          de: 'Der Bursch, mit dem ich rede, heißt Leo.',
+          answers: [
+            'El chico con el que hablo se llama Leo.',
+            'El chico con quien hablo se llama Leo.',
+            'El chico con el que estoy hablando se llama Leo.',
+            'El chico con quien estoy hablando se llama Leo.',
+          ],
+          reason: '„mit dem“ → **con el que** oder *con quien*.',
+        },
+        {
+          type: 'translate',
+          de: 'Ich habe einen Freund, der in Madrid wohnt.',
+          answers: ['Tengo un amigo que vive en Madrid.'],
+          reason: 'Person ohne Präposition → **que**.',
+        },
+        {
+          type: 'translate',
+          de: 'Was mir nicht gefällt, ist der Lärm.',
+          answers: ['Lo que no me gusta es el ruido.', 'El ruido es lo que no me gusta.'],
+          reason: '„Was“ am Satzanfang → **lo que**.',
+        },
+        {
+          type: 'translate',
+          de: 'Das Buch, von dem ich dir erzählt habe, liegt auf dem Tisch.',
+          answers: ['El libro del que te hablé está en la mesa.'],
+          free: true,
+          reason: '„von dem“ → **del que**; „liegt“ → *está*.',
+        },
+        {
+          type: 'translate',
+          de: 'Die Freunde, mit denen ich auf Urlaub gefahren bin, sind aus Wien.',
+          answers: ['Los amigos con los que fui de vacaciones son de Viena.'],
+          free: true,
+          reason: '„mit denen“ → **con los que** (oder *con quienes*).',
+        },
+      ],
+    },
+    {
+      id: 'relative-pronouns-h2',
+      level: 'hard',
+      instruction: 'Finde den Fehler und schreibe den Satz richtig.',
+      tasks: [
+        { type: 'fix', wrong: 'El chico quien vive aquí es simpático.', answers: ['El chico que vive aquí es simpático.'], reason: 'Ohne Präposition und ohne Komma → **que**.' },
+        { type: 'fix', wrong: 'Todo que dices es mentira.', answers: ['Todo lo que dices es mentira.'], reason: '„alles, was“ → *todo* **lo que**.' },
+        { type: 'fix', wrong: 'Que más me gusta es la pizza.', answers: ['Lo que más me gusta es la pizza.'], reason: '„Was“ am Satzanfang → **lo que**.' },
+        {
+          type: 'fix',
+          wrong: 'El gimnasio a el que voy es nuevo.',
+          answers: ['El gimnasio al que voy es nuevo.', 'El gimnasio adonde voy es nuevo.'],
+          reason: '*a + el* → **al**: *al que*.',
+        },
+        {
+          type: 'fix',
+          wrong: 'La chica con que salgo es de Granada.',
+          answers: ['La chica con la que salgo es de Granada.', 'La chica con quien salgo es de Granada.'],
+          reason: 'Person nach Präposition → **con la que** oder *con quien*.',
+        },
+        {
+          type: 'fix',
+          wrong: 'Los amigos con las que juego son muy buenos.',
+          answers: ['Los amigos con los que juego son muy buenos.', 'Los amigos con quienes juego son muy buenos.'],
+          reason: '*los amigos* (m. Pl.) → **con los que**.',
+        },
+        {
+          type: 'fix',
+          wrong: 'La casa en el que vivo es pequeña.',
+          answers: ['La casa en la que vivo es pequeña.', 'La casa donde vivo es pequeña.', 'La casa en que vivo es pequeña.'],
+          reason: '*la casa* (w. Sg.) → **en la que**.',
+        },
+        {
+          type: 'fix',
+          wrong: 'El restaurante donde que comimos era caro.',
+          answers: ['El restaurante donde comimos era caro.', 'El restaurante en el que comimos era caro.', 'El restaurante en que comimos era caro.'],
+          reason: 'Nur **ein** Relativpronomen: *donde* oder *en el que*.',
+        },
+        {
+          type: 'fix',
+          wrong: 'Es la profesora de la quien te hablé.',
+          answers: ['Es la profesora de la que te hablé.', 'Es la profesora de quien te hablé.'],
+          reason: '*quien* steht ohne Artikel: **de la que** oder *de quien*.',
+        },
+      ],
+    },
+    {
+      id: 'relative-pronouns-h3',
+      level: 'hard',
+      instruction: 'Wähle die passende Form.',
+      tasks: [
+        { type: 'choice', prompt: 'Esa es la razón ___ no vine.', options: ['por la que', 'por lo que', 'por el que'], answer: 'por la que', reason: '*la razón* (w. Sg.) → **por la que**.' },
+        { type: 'choice', prompt: 'Llovió todo el fin de semana, ___ no pudimos salir.', options: ['por lo que', 'por la que', 'por el que'], answer: 'por lo que', reason: 'Bezieht sich auf die ganze Aussage („weshalb“) → **por lo que**.' },
+        { type: 'choice', prompt: 'Hay muchas cosas ___ no estoy de acuerdo.', options: ['con las que', 'con los que', 'con lo que'], answer: 'con las que', reason: '*las cosas* (w. Pl.) → **con las que**.' },
+        { type: 'choice', prompt: 'Esta es la mochila ___ llevo los libros.', options: ['en la que', 'en el que', 'en lo que'], answer: 'en la que', reason: '*la mochila* (w. Sg.) → **en la que**.' },
+        { type: 'choice', prompt: 'Mis abuelos, a ___ visito cada mes, viven en el campo.', options: ['quienes', 'quien', 'que'], answer: 'quienes', reason: 'Personen im Plural nach Präposition → *a* **quienes**.' },
+        { type: 'choice', prompt: 'Aprobé todos los exámenes, ___ me hizo muy feliz.', options: ['lo que', 'que', 'el que'], answer: 'lo que', reason: 'Bezieht sich auf die ganze Aussage → **lo que**.' },
+        { type: 'choice', prompt: 'Es una película ___ todo el mundo habla.', options: ['de la que', 'del que', 'que'], answer: 'de la que', reason: '*hablar de* + *la película* → **de la que**.' },
+      ],
+    },
+  ],
+
+  test: [
+    {
+      type: 'gap',
+      instruction: 'Setze das passende Relativpronomen ein.',
+      text: 'Este es el pueblo ___ nació mi abuelo.',
+      hint: 'que/donde/lo que',
+      answers: ['donde', 'en el que', 'en que'],
+      reason: 'Ort → **donde**.',
+    },
+    {
+      type: 'gap',
+      instruction: 'Setze das passende Relativpronomen ein.',
+      text: 'No me creo ___ me cuentas.',
+      hint: 'que/donde/lo que',
+      answers: ['lo que'],
+      reason: '„was du mir erzählst“ → **lo que**.',
+    },
+    {
+      type: 'choice',
+      instruction: 'Wähle das richtige Relativpronomen.',
+      prompt: 'La chica ___ vive enfrente es de Italia.',
+      options: ['que', 'quien', 'lo que'],
+      answer: 'que',
+      reason: 'Ohne Präposition und ohne Komma → **que**.',
+    },
+    {
+      type: 'choice',
+      instruction: 'Wähle die richtige Form.',
+      prompt: 'El equipo ___ juego ha ganado la liga.',
+      options: ['en el que', 'en la que', 'en lo que'],
+      answer: 'en el que',
+      reason: '*el equipo* (m. Sg.) → **en el que**.',
+    },
+    {
+      type: 'choice',
+      instruction: 'Wähle die richtige Form.',
+      prompt: 'Los amigos ___ voy al cine son muy divertidos.',
+      options: ['con los que', 'con las que', 'con que'],
+      answer: 'con los que',
+      reason: '*los amigos* (m. Pl.) → **con los que**.',
+    },
+    {
+      type: 'match',
+      instruction: 'Ordne jedem Nomen das passende Pronomen zu.',
+      pairs: [
+        ['el profe', 'del que te hablé'],
+        ['la mochila', 'en la que llevo los libros'],
+        ['los vecinos', 'con los que hablo'],
+        ['las fotos', 'de las que estoy orgulloso'],
+      ],
+      reason: 'Der Artikel vor *que* passt zum Nomen.',
+    },
+    {
+      type: 'fix',
+      instruction: 'Finde den Fehler und schreibe den Satz richtig.',
+      wrong: 'Todo que sé lo aprendí en internet.',
+      answers: ['Todo lo que sé lo aprendí en internet.'],
+      reason: '„alles, was“ → *todo* **lo que**.',
+    },
+    {
+      type: 'fix',
+      instruction: 'Finde den Fehler und schreibe den Satz richtig.',
+      wrong: 'La ciudad en el que vivo es pequeña.',
+      answers: ['La ciudad en la que vivo es pequeña.', 'La ciudad donde vivo es pequeña.', 'La ciudad en que vivo es pequeña.'],
+      reason: '*la ciudad* (w. Sg.) → **en la que**.',
+    },
+    {
+      type: 'translate',
+      instruction: 'Übersetze ins Spanische.',
+      de: 'Ich habe eine Freundin, die Spanisch spricht.',
+      answers: ['Tengo una amiga que habla español.', 'Tengo una amiga que habla castellano.'],
+      reason: 'Person ohne Präposition → **que**.',
+    },
+    {
+      type: 'order',
+      instruction: 'Bring die Wörter in die richtige Reihenfolge.',
+      words: ['lo', 'que', 'necesito', 'es', 'dormir'],
+      answers: ['dormir es lo que necesito'],
+      de: 'Was ich brauche, ist Schlaf.',
+      reason: '„Was“ am Satzanfang → **lo que**.',
+    },
+  ],
+}
+
+export default unit
