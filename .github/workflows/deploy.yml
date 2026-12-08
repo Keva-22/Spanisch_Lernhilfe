@@ -1,8 +1,12 @@
-# AUSGESCHALTET: Die Seite enthält Buchinhalte (Nuevas Perspectivas, Veritas) und ist nur für den privaten Gebrauch.
-# Nicht veröffentlichen! Der Workflow startet nicht mehr automatisch und darf auch nicht manuell gestartet werden.
-name: Deploy to GitHub Pages (deaktiviert)
+# Baut die Seite und veröffentlicht sie auf GitHub Pages – ausdrücklicher Wunsch des Nutzers (8.12.2026),
+# obwohl sie Buchinhalte enthält (Nuevas Perspectivas, Veritas). Seite mit noindex; Link nicht weitergeben.
+# Startet bei jedem Push auf main oder manuell (Actions → Run workflow).
+# Voraussetzung: Settings → Pages → Source: „GitHub Actions“.
+name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

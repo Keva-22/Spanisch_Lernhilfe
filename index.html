@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- nicht in Suchmaschinen (Buchinhalte) -->
+    <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
       content="Spanisch-Lernbox für die AHS-Oberstufe: Vokabeln aus Nuevas Perspectivas, Grammatik, Schreiben und Lernplan bis zur Schularbeit."
@@ -16,7 +18,7 @@
       <div style="max-width: 34rem; margin: 3rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #333">
         <h1 style="font-size: 1.5rem; margin: 0 0 0.5rem">Spanisch · Lernbox</h1>
         <p>Die Lernbox wird geladen …</p>
-        <p style="color: #666">
+        <p id="boot-hint" style="color: #666">
           Bleibt diese Seite so? Dann wurde die Datei in einer Vorschau geöffnet, die keine Programme ausführt.
           Speichere sie auf deinem Computer und öffne sie mit <b>Doppelklick</b> in Chrome, Edge, Firefox oder Safari.
           Am Handy funktioniert das meist nicht.
@@ -25,6 +27,8 @@
       </div>
     </div>
     <script>
+      // Online (http/https) gibt es keine Vorschau-Probleme – Hinweis nur bei der Datei zeigen
+      if (/^https?:$/.test(location.protocol)) document.getElementById('boot-hint').hidden = true
       // Startfehler sichtbar machen, solange die Lernbox noch nicht läuft
       addEventListener('error', function (e) {
         var el = document.getElementById('boot-error')
