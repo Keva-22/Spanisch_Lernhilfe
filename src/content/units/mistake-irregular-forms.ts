@@ -299,7 +299,7 @@ const unit: Unit = {
       tasks: [
         {
           type: 'match',
-          instruction: 'Indefinido (yo): *u*-Stamm',
+          instruction: 'Ordne die Indefinido-Formen (yo) zu: *u*-Stamm.',
           pairs: [
             ['tener', 'tuve'],
             ['estar', 'estuve'],
@@ -311,7 +311,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Indefinido (yo): *i*- und *j*-Stamm',
+          instruction: 'Ordne die Indefinido-Formen (yo) zu: *i*- und *j*-Stamm.',
           pairs: [
             ['hacer', 'hice'],
             ['querer', 'quise'],
@@ -323,7 +323,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Unregelmäßige Partizipien',
+          instruction: 'Ordne jedem Infinitiv das unregelmäßige Partizip zu.',
           pairs: [
             ['abrir', 'abierto'],
             ['volver', 'vuelto'],

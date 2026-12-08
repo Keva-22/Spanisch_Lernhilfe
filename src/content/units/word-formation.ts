@@ -365,7 +365,7 @@ const unit: Unit = {
       tasks: [
         {
           type: 'match',
-          instruction: 'Stadt und Einwohner',
+          instruction: 'Ordne die Städte den Einwohnern zu.',
           pairs: [
             ['Madrid', 'madrileño'],
             ['Lima', 'limeño'],
@@ -377,7 +377,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Land und Herkunftsadjektiv',
+          instruction: 'Ordne die Länder den Herkunftsadjektiven zu.',
           pairs: [
             ['Estados Unidos', 'estadounidense'],
             ['Japón', 'japonés'],
@@ -389,7 +389,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Verkleinerung und Bedeutung',
+          instruction: 'Ordne die Verkleinerungen den Bedeutungen zu.',
           pairs: [
             ['ahorita', 'gleich, sofort'],
             ['un momentito', 'einen kleinen Moment'],

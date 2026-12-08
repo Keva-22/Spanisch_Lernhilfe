@@ -54,6 +54,11 @@ export default function ExerciseView({ exercise, number }: { exercise: Exercise;
       <ol className="task-list">
         {active.map((i) => (
           <li key={`${round}-${i}`} value={i + 1}>
+            {exercise.tasks[i].instruction && (
+              <p className="task-instruction">
+                <Rich text={exercise.tasks[i].instruction ?? ''} />
+              </p>
+            )}
             <TaskView task={exercise.tasks[i]} onDone={(ok) => setResults((r) => ({ ...r, [i]: ok }))} />
           </li>
         ))}

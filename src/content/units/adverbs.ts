@@ -368,7 +368,7 @@ const unit: Unit = {
       tasks: [
         {
           type: 'match',
-          instruction: 'Adjektiv und Adverb',
+          instruction: 'Ordne jedem Adjektiv das Adverb zu.',
           pairs: [
             ['rápido', 'rápidamente'],
             ['fácil', 'fácilmente'],
@@ -380,7 +380,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Adverb und Bedeutung',
+          instruction: 'Ordne die Adverbien den Bedeutungen zu.',
           pairs: [
             ['despacio', 'langsam'],
             ['a menudo', 'oft'],

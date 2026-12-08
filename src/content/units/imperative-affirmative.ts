@@ -414,7 +414,7 @@ const unit: Unit = {
       tasks: [
         {
           type: 'match',
-          instruction: 'Infinitiv und *tú*-Imperativ',
+          instruction: 'Ordne jedem Infinitiv den *tú*-Imperativ zu.',
           pairs: [
             ['decir', 'di'],
             ['hacer', 'haz'],
@@ -427,7 +427,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Infinitiv und *tú*-Imperativ',
+          instruction: 'Ordne jedem Infinitiv den *tú*-Imperativ zu.',
           pairs: [
             ['ser', 'sé'],
             ['venir', 'ven'],
@@ -438,7 +438,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: '*tú* und *vosotros*',
+          instruction: 'Ordne jeder *tú*-Form die *vosotros*-Form zu.',
           pairs: [
             ['habla', 'hablad'],
             ['come', 'comed'],
