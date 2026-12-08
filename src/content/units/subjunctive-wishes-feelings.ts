@@ -1,0 +1,528 @@
+import type { Unit } from '../types.ts'
+
+const unit: Unit = {
+  id: 'subjunctive-wishes-feelings',
+  title: 'Subjuntivo nach Wunsch, Gefühl und Empfehlung',
+  subtitle: 'Me alegra que vengas, te recomiendo que descanses, es importante que duermas – und wann der Infinitiv reicht',
+  grade: 7,
+  area: 'tenses',
+  cefr: 'B1',
+  order: 10,
+  prerequisites: ['subjunctive-present'],
+  keywords: [
+    'Subjuntivo',
+    'Wunsch',
+    'Gefühl',
+    'Empfehlung',
+    'Ratschlag',
+    'Bitte',
+    'unpersönliche Ausdrücke',
+    'me alegra que',
+    'me molesta que',
+    'me da miedo que',
+    'siento que',
+    'recomendar que',
+    'aconsejar que',
+    'pedir que',
+    'es importante que',
+    'es una pena que',
+    'es verdad que',
+    'WEGE',
+  ],
+
+  summary: [
+    {
+      type: 'table',
+      head: ['Auslöser', 'Beispiele', 'Satz'],
+      rows: [
+        ['**W**unsch, Wille', '*querer, desear, preferir, esperar que*', '*Prefiero que vengas mañana.*'],
+        ['**E**mpfehlung, Bitte, Erlaubnis', '*recomendar, aconsejar, pedir, dejar, prohibir que*', '*Te recomiendo que descanses.*'],
+        ['**G**efühl', '*me alegra, me gusta, me molesta, me da miedo, siento que*', '*Me alegra que estés aquí.*'],
+        ['**E**s ist … (Bewertung)', '*es importante, es necesario, es mejor, es normal, es una pena que*', '*Es importante que duermas bien.*'],
+      ],
+    },
+    {
+      type: 'list',
+      items: [
+        'Merkwort: Der Subjuntivo geht eigene **WEGE** – **W**unsch, **E**mpfehlung, **G**efühl, **E**s ist …',
+        'Nur bei **zwei verschiedenen Personen**: *Me alegra verte.* (ich – ich) · *Me alegra que me visites.* (ich – du).',
+        'Tatsache → Indicativo: *Es verdad que / Es evidente que / Está claro que / Sé que* + Indicativo.',
+      ],
+    },
+  ],
+
+  explanation: [
+    {
+      title: 'Bildung: Auslöser + que + Subjuntivo',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Der Satz hat zwei Teile: Im **Hauptsatz** steht der Auslöser (Wunsch, Gefühl …) im Indicativo, im **Nebensatz** nach *que* steht das Verb im Subjuntivo. Die Formen wiederholst du in Einheit 7.4.',
+        },
+        {
+          type: 'table',
+          head: ['Hauptsatz (Indicativo)', '', 'Nebensatz (Subjuntivo)'],
+          rows: [
+            ['*Mis padres quieren*', '*que*', '*saque buenas notas.*'],
+            ['*Te aconsejo*', '*que*', '*hables con ella.*'],
+            ['*Me molesta*', '*que*', '*llegues tarde.*'],
+            ['*Es importante*', '*que*', '*hagáis los deberes.*'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Gefühlsverben wie *gustar* (*me gusta, me encanta, me molesta, me preocupa, me da miedo …*) stehen vor einem *que*-Satz immer im **Singular**: *Me molesta que mis hermanos griten.*',
+        },
+        {
+          type: 'table',
+          head: ['gleiche Person → Infinitiv', 'andere Person → que + Subjuntivo'],
+          rows: [
+            ['*Prefiero quedarme en casa.* (ich – ich)', '*Prefiero que te quedes en casa.* (ich – du)'],
+            ['*Me alegra verte.* (ich – ich)', '*Me alegra que me visites.* (ich – du)'],
+            ['*Es importante dormir bien.* (allgemein)', '*Es importante que duermas bien.* (du)'],
+          ],
+        },
+        {
+          type: 'tip',
+          text: 'Wiederholung der wichtigsten Formen: *tenga, haga, diga, salga, venga, ponga* (yo-Form) · *sea, esté, vaya, sepa, dé, haya* („DISHES“).',
+        },
+      ],
+    },
+    {
+      title: 'Verwendung & Signalwörter: Wunsch und Empfehlung',
+      blocks: [
+        {
+          type: 'table',
+          head: ['Bedeutung', 'Auslöser', 'Beispiel'],
+          rows: [
+            ['Wunsch, Wille', '*querer, desear, preferir, esperar que* · *ojalá*', '*Espero que te guste.*'],
+            ['Bitte, Aufforderung', '*pedir que, decir que* (= jemand soll etwas tun)', '*Te pido que me ayudes.*'],
+            ['Rat, Empfehlung', '*recomendar, aconsejar, sugerir que*', '*Te recomiendo que veas esta serie.*'],
+            ['Erlaubnis, Verbot', '*dejar, permitir, prohibir que*', '*Mis padres no dejan que salga entre semana.*'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Bei Empfehlungen und Bitten steht oft ein Pronomen davor: *Te recomiendo que …, Os pido que …, Le aconsejo que …* Mit *dejar, permitir, prohibir* geht auch der Infinitiv: *Mis padres no me dejan salir.*',
+        },
+        {
+          type: 'warning',
+          text: '*decir que* hat zwei Bedeutungen. **Mitteilung** → Indicativo: *Dice que viene mañana.* (Er sagt, dass er morgen kommt.) **Aufforderung** → Subjuntivo: *Dice que vengas mañana.* (Er sagt, du sollst morgen kommen.)',
+        },
+      ],
+    },
+    {
+      title: 'Verwendung & Signalwörter: Gefühl und Bewertung',
+      blocks: [
+        {
+          type: 'table',
+          head: ['Bedeutung', 'Auslöser', 'Beispiel'],
+          rows: [
+            ['Freude', '*me alegra, me alegro de, me encanta, me gusta que*', '*Me encanta que vengas.*'],
+            ['Ärger', '*me molesta, me fastidia, odio que*', '*Me molesta que no me escuches.*'],
+            ['Angst, Sorge', '*me da miedo, me preocupa, tengo miedo de que*', '*Me preocupa que no duermas.*'],
+            ['Bedauern', '*siento, me da pena, es una pena, es una lástima que*', '*Siento que no puedas venir.*'],
+            ['Überraschung', '*me sorprende, me extraña que*', '*Me sorprende que no sepas nadar.*'],
+          ],
+        },
+        {
+          type: 'text',
+          text: '**Unpersönliche Ausdrücke** (*es* + Adjektiv oder Nomen + *que*) bewerten etwas → Subjuntivo:',
+        },
+        {
+          type: 'list',
+          items: [
+            '*es importante, es necesario, hace falta que* (es ist nötig)',
+            '*es mejor, es bueno, es malo que*',
+            '*es normal, es lógico, es raro que*',
+            '*es posible, es probable que*',
+            '*es una pena, es una lástima que*',
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Stellt der Ausdruck dagegen eine **Tatsache** fest, folgt der Indicativo (mehr dazu in Einheit 7.5):',
+        },
+        {
+          type: 'table',
+          head: ['Bewertung → Subjuntivo', 'Tatsache → Indicativo'],
+          rows: [
+            ['*Es normal que estés cansado.*', '*Es evidente que estás cansado.*'],
+            ['*Es posible que llueva.*', '*Está claro que llueve.*'],
+            ['*Es importante que vengas.*', '*Es verdad que vienes.*'],
+            ['*Me alegra que te guste.*', '*Sé que te gusta.*'],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Unterschied zum Deutschen',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Deutsch: „Ich freue mich, dass du da **bist**“ – normales Verb. Spanisch: *Me alegra que estés aquí.* – Subjuntivo.',
+            '„Er sagt, ich **soll** kommen“ – Spanisch braucht kein „sollen“: *Dice que vaya.*',
+            '„Es ist wichtig, dass …“ → *Es importante que* + Subjuntivo.',
+            '„Ich freue mich, dich zu sehen“ (gleiche Person) → Infinitiv: *Me alegro de verte.*',
+          ],
+        },
+        {
+          type: 'tip',
+          text: '*me alegra que* und *me alegro de que* bedeuten dasselbe – beide mit Subjuntivo.',
+        },
+      ],
+    },
+    {
+      title: 'Typische Fehler',
+      blocks: [
+        { type: 'warning', text: '~~Me alegra que estás aquí.~~ → *Me alegra que estés aquí.* (Gefühl → Subjuntivo)' },
+        { type: 'warning', text: '~~Te recomiendo que vas al médico.~~ → *Te recomiendo que vayas al médico.*' },
+        { type: 'warning', text: '~~Es importante que haces deporte.~~ → *Es importante que hagas deporte.*' },
+        { type: 'warning', text: '~~Me molestan que mis hermanos griten.~~ → *Me molesta que mis hermanos griten.* (Singular!)' },
+        { type: 'warning', text: '~~Es verdad que sea difícil.~~ → *Es verdad que es difícil.* (Tatsache → Indicativo)' },
+        { type: 'warning', text: '~~Espero que yo apruebe.~~ → *Espero aprobar.* (gleiche Person → Infinitiv)' },
+      ],
+    },
+    {
+      title: 'Merkhilfe',
+      blocks: [
+        {
+          type: 'tip',
+          text: 'Der Subjuntivo geht eigene **WEGE**: **W**unsch · **E**mpfehlung · **G**efühl · **E**s ist … (Bewertung).',
+        },
+        {
+          type: 'tip',
+          text: '**Tatsache oder nicht?** Wunsch, Gefühl, Bewertung → Subjuntivo. Tatsache (*es verdad, es evidente, está claro, sé*) → Indicativo.',
+        },
+        {
+          type: 'tip',
+          text: 'Gleiche Person → Infinitiv: *Quiero ir.* · Zwei Personen → *que* + Subjuntivo: *Quiero que vayas.*',
+        },
+      ],
+    },
+  ],
+
+  examples: [
+    { es: 'Me alegra que estés mejor.', de: 'Ich freue mich, dass es dir besser geht.' },
+    { es: 'Mis padres quieren que saque buenas notas.', de: 'Meine Eltern wollen, dass ich gute Noten bekomme.' },
+    { es: 'El entrenador nos pide que lleguemos puntuales.', de: 'Der Trainer bittet uns, pünktlich zu kommen.' },
+    { es: 'Te recomiendo que veas esta serie.', de: 'Ich empfehle dir, diese Serie anzuschauen.' },
+    { es: 'Me molesta que mi hermano use mi móvil sin preguntar.', de: 'Es stört mich, dass mein Bruder mein Handy benutzt, ohne zu fragen.' },
+    { es: 'Es importante que bebáis mucha agua durante el partido.', de: 'Es ist wichtig, dass ihr während des Spiels viel Wasser trinkt.' },
+    { es: 'Siento que no puedas venir a mi cumpleaños.', de: 'Es tut mir leid, dass du nicht zu meinem Geburtstag kommen kannst.' },
+    { es: 'Me da miedo que haya un examen sorpresa.', de: 'Ich habe Angst, dass es einen unangekündigten Test gibt.' },
+    { es: 'Es una pena que el verano sea tan corto.', de: 'Es ist schade, dass der Sommer so kurz ist.' },
+    { es: 'Mis padres no dejan que salga entre semana.', de: 'Meine Eltern lassen mich unter der Woche nicht weggehen.' },
+    { es: 'El médico me aconseja que descanse una semana.', de: 'Der Arzt rät mir, mich eine Woche auszuruhen.' },
+    { es: 'Es verdad que el español es fácil, pero es necesario que practiques.', de: 'Es stimmt, dass Spanisch leicht ist, aber du musst üben.' },
+  ],
+
+  exercises: [
+    {
+      id: 'subjunctive-wishes-feelings-e1',
+      level: 'easy',
+      instruction: 'Setze das Verb im Presente de subjuntivo ein.',
+      tasks: [
+        { type: 'gap', text: 'Me alegra que ___ a mi fiesta.', hint: 'venir, tú', answers: ['vengas'], reason: 'Gefühl (*me alegra que*) → Subjuntivo: *vengo* → **vengas**.' },
+        { type: 'gap', text: 'Es importante que ___ bien antes del examen.', hint: 'dormir, tú', answers: ['duermas'], reason: 'Bewertung (*es importante que*) → Subjuntivo: **duermas** (*o → ue*).' },
+        { type: 'gap', text: 'Te recomiendo que ___ este libro.', hint: 'leer, tú', answers: ['leas'], reason: 'Empfehlung → Subjuntivo: **leas**.' },
+        { type: 'gap', text: 'Me molesta que mi hermano ___ la música tan alta.', hint: 'poner, él', answers: ['ponga'], reason: 'Gefühl → Subjuntivo: *pongo* → **ponga**.' },
+        { type: 'gap', text: 'Mis padres quieren que ___ más en casa.', hint: 'ayudar, yo', answers: ['ayude'], reason: 'Wunsch, zwei Personen → Subjuntivo: **ayude**.' },
+        { type: 'gap', text: 'Es una pena que no ___ ir al concierto.', hint: 'poder, vosotros', answers: ['podáis'], reason: 'Bedauern → Subjuntivo: **podáis** (ohne Stammwechsel bei *vosotros*).' },
+        { type: 'gap', text: 'El profe nos pide que ___ en silencio.', hint: 'trabajar, nosotros', answers: ['trabajemos'], reason: 'Bitte (*pedir que*) → Subjuntivo: **trabajemos**.' },
+        { type: 'gap', text: 'Me da miedo que mañana ___ mucho.', hint: 'llover', answers: ['llueva'], reason: 'Angst → Subjuntivo: **llueva**.' },
+        { type: 'gap', text: 'Es mejor que ___ en autobús.', hint: 'ir, vosotros', answers: ['vayáis'], reason: 'Bewertung (*es mejor que*) → Subjuntivo: **vayáis**.' },
+        { type: 'gap', text: 'Espero que el partido ___ bien.', hint: 'salir, él', answers: ['salga'], reason: 'Hoffnung → Subjuntivo: *salgo* → **salga**.' },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-e2',
+      level: 'easy',
+      instruction: 'Indicativo, Subjuntivo oder Infinitiv? Wähle die richtige Form.',
+      tasks: [
+        { type: 'choice', prompt: 'Me alegra que ___ aquí.', options: ['estés', 'estás', 'estar'], answer: 'estés', reason: 'Gefühl + *que* → Subjuntivo: **estés**.' },
+        { type: 'choice', prompt: 'Es verdad que el examen ___ difícil.', options: ['es', 'sea', 'ser'], answer: 'es', reason: '*Es verdad que* = Tatsache → Indicativo: **es**.' },
+        { type: 'choice', prompt: '(tú) Te aconsejo que ___ con tu profesora.', options: ['hables', 'hablas', 'hablar'], answer: 'hables', reason: 'Rat (*aconsejar que*) → Subjuntivo: **hables**.' },
+        { type: 'choice', prompt: '(Ich selbst gehe.) Quiero ___ al cine esta noche.', options: ['ir', 'que vaya', 'que voy'], answer: 'ir', reason: 'Gleiche Person → **Infinitiv**.' },
+        { type: 'choice', prompt: '(tú) Es normal que ___ nervioso antes de un partido.', options: ['estés', 'estás', 'estar'], answer: 'estés', reason: 'Bewertung (*es normal que*) → Subjuntivo: **estés**.' },
+        { type: 'choice', prompt: 'Sé que mañana ___ sol.', options: ['hace', 'haga', 'hacer'], answer: 'hace', reason: '*Sé que* = Tatsache → Indicativo: **hace**.' },
+        { type: 'choice', prompt: 'Me encanta que mis amigos ___ a verme jugar.', options: ['vengan', 'vienen', 'venir'], answer: 'vengan', reason: 'Gefühl → Subjuntivo: **vengan**.' },
+        { type: 'choice', prompt: '(Aufforderung: Ich soll den Tisch decken.) Mi madre dice que ___ la mesa.', options: ['ponga', 'pongo', 'poner'], answer: 'ponga', reason: '*decir que* als Aufforderung → Subjuntivo: **ponga**.' },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-e3',
+      level: 'easy',
+      instruction: 'Ordne zu.',
+      tasks: [
+        {
+          type: 'match',
+          instruction: 'Ordne jedem Auslöser die passende Gruppe zu.',
+          pairs: [
+            ['me alegra que', 'Gefühl'],
+            ['te recomiendo que', 'Empfehlung'],
+            ['quiero que', 'Wunsch'],
+            ['es importante que', 'Es ist … (Bewertung)'],
+          ],
+          reason: 'Merkwort **WEGE**: Wunsch, Empfehlung, Gefühl, Es ist …',
+        },
+        {
+          type: 'match',
+          instruction: 'Ordne jedem Infinitiv die Subjuntivo-Form (yo) zu.',
+          pairs: [
+            ['tener', 'tenga'],
+            ['ir', 'vaya'],
+            ['ser', 'sea'],
+            ['saber', 'sepa'],
+            ['hacer', 'haga'],
+          ],
+          reason: 'yo-Form ohne *-o* + Gegenvokal (*tenga, haga*) oder „DISHES“ (*vaya, sea, sepa*).',
+        },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-m1',
+      level: 'medium',
+      instruction: 'Subjuntivo, Indicativo oder Infinitiv? Setze die richtige Form ein.',
+      tasks: [
+        { type: 'gap', text: 'Es evidente que ___ cansado.', hint: 'estar, tú', answers: ['estás'], reason: '*Es evidente que* = Tatsache → Indicativo: **estás**.' },
+        { type: 'gap', text: 'Me preocupa que mi abuela ___ sola.', hint: 'vivir, ella', answers: ['viva'], reason: 'Sorge → Subjuntivo: **viva**.' },
+        { type: 'gap', text: 'Te pido que me ___ el libro mañana.', hint: 'devolver, tú', answers: ['devuelvas'], reason: 'Bitte → Subjuntivo: **devuelvas** (*o → ue*).' },
+        { type: 'gap', text: 'Prefiero ___ en casa hoy.', hint: 'quedarse, yo', answers: ['quedarme'], reason: 'Gleiche Person → Infinitiv: **quedarme**.' },
+        { type: 'gap', text: 'Es necesario que ___ más verdura.', hint: 'comer, vosotros', answers: ['comáis'], reason: 'Bewertung → Subjuntivo: **comáis**.' },
+        { type: 'gap', text: 'Me sorprende que Lucas no ___ nadar.', hint: 'saber, él', answers: ['sepa'], reason: 'Überraschung → Subjuntivo: **sepa** („DISHES“).' },
+        { type: 'gap', text: 'Está claro que el equipo ___ ganar.', hint: 'querer, él', answers: ['quiere'], reason: '*Está claro que* = Tatsache → Indicativo: **quiere**.' },
+        { type: 'gap', text: 'Os recomiendo que ___ temprano.', hint: 'salir, vosotros', answers: ['salgáis'], reason: 'Empfehlung → Subjuntivo: **salgáis**.' },
+        { type: 'gap', text: 'Odio que la gente ___ basura en la calle.', hint: 'tirar, la gente', answers: ['tire'], reason: 'Gefühl → Subjuntivo: **tire** (*la gente* = Singular).' },
+        { type: 'gap', text: 'Mi entrenador dice que mañana ___ partido a las diez.', hint: 'haber', answers: ['hay', 'habrá'], reason: '*decir que* als Mitteilung → Indicativo: **hay**.' },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-m2',
+      level: 'medium',
+      instruction: 'Wähle die richtige Form.',
+      tasks: [
+        { type: 'choice', prompt: '(tú) Me alegro de que te ___ el regalo.', options: ['guste', 'gusta', 'gustar'], answer: 'guste', reason: 'Freude → Subjuntivo: **guste**.' },
+        { type: 'choice', prompt: '(tú) Es obvio que no ___ razón.', options: ['tienes', 'tengas', 'tener'], answer: 'tienes', reason: '*Es obvio que* = Tatsache → Indicativo: **tienes**.' },
+        { type: 'choice', prompt: '(Aufforderung) La profe nos dice que ___ el capítulo 3.', options: ['leamos', 'leemos', 'leer'], answer: 'leamos', reason: '*decir que* als Aufforderung → Subjuntivo: **leamos**.' },
+        { type: 'choice', prompt: '(Mitteilung) Ana dice que ___ un hermano gemelo.', options: ['tiene', 'tenga', 'tener'], answer: 'tiene', reason: '*decir que* als Mitteilung → Indicativo: **tiene**.' },
+        { type: 'choice', prompt: '(allgemein, für alle) Es mejor ___ antes de las diez.', options: ['acostarse', 'que se acueste', 'que se acuesta'], answer: 'acostarse', reason: 'Keine bestimmte Person → **Infinitiv**.' },
+        { type: 'choice', prompt: 'Mis padres no me dejan ___ un tatuaje.', options: ['hacerme', 'que me hago', 'me hago'], answer: 'hacerme', reason: '*dejar* + Pronomen + **Infinitiv**: *no me dejan hacerme …*' },
+        { type: 'choice', prompt: 'Me da pena que mi mejor amiga se ___ a Alemania.', options: ['mude', 'muda', 'mudar'], answer: 'mude', reason: 'Bedauern → Subjuntivo: **mude**.' },
+        { type: 'choice', prompt: 'Es probable que mañana ___ frío.', options: ['haga', 'hace', 'hacer'], answer: 'haga', reason: '*Es probable que* → Subjuntivo: **haga**.' },
+        { type: 'choice', prompt: '¿Quieres que te ___ con los deberes?', options: ['ayude', 'ayudo', 'ayudar'], answer: 'ayude', reason: 'Wunsch, zwei Personen → Subjuntivo: **ayude**.' },
+        { type: 'choice', prompt: '(vosotros) Es una lástima que no ___ venir.', options: ['podáis', 'podéis', 'poder'], answer: 'podáis', reason: 'Bedauern → Subjuntivo: **podáis**.' },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-m3',
+      level: 'medium',
+      instruction: 'Übersetze ins Spanische.',
+      tasks: [
+        {
+          type: 'translate',
+          de: 'Ich freue mich, dass du da bist.',
+          answers: ['Me alegra que estés aquí.', 'Me alegro de que estés aquí.'],
+          reason: 'Gefühl → *que* + Subjuntivo: **estés**.',
+        },
+        {
+          type: 'translate',
+          de: 'Es ist wichtig, dass ihr pünktlich seid.',
+          answers: ['Es importante que seáis puntuales.', 'Es importante que lleguéis puntuales.', 'Es importante que lleguéis a tiempo.'],
+          reason: '*Es importante que* + Subjuntivo: **seáis**.',
+        },
+        {
+          type: 'translate',
+          de: 'Ich empfehle dir, mehr zu schlafen.',
+          answers: ['Te recomiendo que duermas más.', 'Te recomiendo dormir más.'],
+          reason: 'Empfehlung → *que* + Subjuntivo: **duermas** (oder Infinitiv).',
+        },
+        {
+          type: 'translate',
+          de: 'Es stört mich, dass du nie zuhörst.',
+          answers: [
+            'Me molesta que nunca escuches.',
+            'Me molesta que no escuches nunca.',
+            'Me molesta que nunca me escuches.',
+            'Me molesta que no me escuches nunca.',
+          ],
+          reason: 'Gefühl → Subjuntivo: **escuches**.',
+        },
+        {
+          type: 'translate',
+          de: 'Es ist schade, dass du nicht kommen kannst.',
+          answers: [
+            'Es una pena que no puedas venir.',
+            'Es una lástima que no puedas venir.',
+            'Qué pena que no puedas venir.',
+            'Qué lástima que no puedas venir.',
+          ],
+          reason: 'Bedauern → Subjuntivo: **puedas**.',
+        },
+        {
+          type: 'translate',
+          de: 'Meine Mutter will, dass ich mein Zimmer aufräume.',
+          answers: [
+            'Mi madre quiere que ordene mi habitación.',
+            'Mi madre quiere que ordene mi cuarto.',
+            'Mi madre quiere que recoja mi habitación.',
+            'Mi madre quiere que recoja mi cuarto.',
+          ],
+          reason: 'Wunsch, zwei Personen → Subjuntivo: **ordene** / **recoja**.',
+        },
+        {
+          type: 'translate',
+          de: 'Der Trainer sagt, wir sollen mehr trainieren, und es ist normal, dass wir müde sind.',
+          answers: ['El entrenador dice que entrenemos más y es normal que estemos cansados.'],
+          free: true,
+          reason: '*decir que* als Aufforderung → **entrenemos**; *es normal que* → **estemos**.',
+        },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-h1',
+      level: 'hard',
+      instruction: 'Finde den Fehler und schreibe den Satz richtig.',
+      tasks: [
+        { type: 'fix', wrong: 'Me alegra que estás aquí.', answers: ['Me alegra que estés aquí.'], reason: 'Gefühl → Subjuntivo: **estés**.' },
+        { type: 'fix', wrong: 'Te recomiendo que vas al médico.', answers: ['Te recomiendo que vayas al médico.'], reason: 'Empfehlung → Subjuntivo: **vayas**.' },
+        { type: 'fix', wrong: 'Es importante que haces deporte.', answers: ['Es importante que hagas deporte.'], reason: 'Bewertung → Subjuntivo: **hagas**.' },
+        { type: 'fix', wrong: 'Me molestan que mis hermanos griten.', answers: ['Me molesta que mis hermanos griten.'], reason: 'Vor einem *que*-Satz steht das Gefühlsverb im **Singular**.' },
+        { type: 'fix', wrong: 'Es verdad que sea difícil.', answers: ['Es verdad que es difícil.'], reason: 'Tatsache → Indicativo: **es**.' },
+        { type: 'fix', wrong: 'Espero que yo apruebe el examen.', answers: ['Espero aprobar el examen.'], reason: 'Gleiche Person → **Infinitiv**.' },
+        {
+          type: 'fix',
+          wrong: 'Mis padres quieren que estudio Medicina.',
+          answers: ['Mis padres quieren que estudie Medicina.'],
+          reason: 'Wunsch, zwei Personen → Subjuntivo: **estudie**.',
+        },
+        { type: 'fix', wrong: 'Es necesario que sabéis nadar.', answers: ['Es necesario que sepáis nadar.'], reason: 'Bewertung → Subjuntivo: **sepáis**.' },
+        { type: 'fix', wrong: 'Os pido que no hacéis ruido.', answers: ['Os pido que no hagáis ruido.'], reason: 'Bitte → Subjuntivo: **hagáis**.' },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-h2',
+      level: 'hard',
+      instruction: 'Ergänze die Formen im Presente de subjuntivo.',
+      tasks: [
+        {
+          type: 'table',
+          verb: 'sentir',
+          tense: 'Presente de subjuntivo',
+          forms: ['sienta', 'sientas', 'sienta', 'sintamos', 'sintáis', 'sientan'],
+          given: [0],
+          reason: '*e → ie*, bei *nosotros/vosotros* aber *e → i*: **sintamos, sintáis**.',
+        },
+        {
+          type: 'table',
+          verb: 'pedir',
+          tense: 'Presente de subjuntivo',
+          forms: ['pida', 'pidas', 'pida', 'pidamos', 'pidáis', 'pidan'],
+          given: [0],
+          reason: '*e → i* in **allen** Personen: *pida … pidamos, pidáis*.',
+        },
+      ],
+    },
+    {
+      id: 'subjunctive-wishes-feelings-h3',
+      level: 'hard',
+      instruction: 'Wähle die richtige Form.',
+      tasks: [
+        { type: 'choice', prompt: '(yo) Me alegro de ___ en este equipo.', options: ['estar', 'que esté', 'que estoy'], answer: 'estar', reason: 'Gleiche Person → **Infinitiv**.' },
+        { type: 'choice', prompt: 'Os aconsejo que ___ el carné de conducir pronto.', options: ['os saquéis', 'os sacáis', 'sacaros'], answer: 'os saquéis', reason: 'Rat → Subjuntivo; Schreibung *c → qu*: **saquéis**.' },
+        { type: 'choice', prompt: 'Es lógico que tus padres ___ preocupados.', options: ['estén', 'están', 'estar'], answer: 'estén', reason: 'Bewertung (*es lógico que*) → Subjuntivo: **estén**.' },
+        { type: 'choice', prompt: 'Está demostrado que el deporte ___ bueno para la salud.', options: ['es', 'sea', 'ser'], answer: 'es', reason: '*Está demostrado que* = Tatsache → Indicativo: **es**.' },
+        { type: 'choice', prompt: 'Hace falta que alguien ___ la basura.', options: ['saque', 'saca', 'sacar'], answer: 'saque', reason: '*Hace falta que* (es ist nötig) → Subjuntivo: **saque**.' },
+        { type: 'choice', prompt: '(tú) Me fastidia que siempre ___ tarde.', options: ['llegues', 'llegas', 'llegar'], answer: 'llegues', reason: 'Ärger → Subjuntivo; Schreibung *g → gu*: **llegues**.' },
+        { type: 'choice', prompt: '(nosotros) ¿Te parece bien que ___ a las ocho?', options: ['quedemos', 'quedamos', 'quedar'], answer: 'quedemos', reason: 'Bewertung (*parecer bien que*) → Subjuntivo: **quedemos**.' },
+        { type: 'choice', prompt: '(tú) Prefiero que no me ___ durante el entrenamiento.', options: ['llames', 'llamas', 'llamar'], answer: 'llames', reason: 'Wunsch, zwei Personen → Subjuntivo: **llames**.' },
+      ],
+    },
+  ],
+
+  test: [
+    {
+      type: 'gap',
+      instruction: 'Setze das Verb im Presente de subjuntivo ein.',
+      text: 'Me alegra que ___ mejor.',
+      hint: 'estar, tú',
+      answers: ['estés'],
+      reason: 'Gefühl → Subjuntivo: **estés**.',
+    },
+    {
+      type: 'gap',
+      instruction: 'Setze das Verb im Presente de subjuntivo ein.',
+      text: 'Es importante que ___ la verdad.',
+      hint: 'decir, vosotros',
+      answers: ['digáis'],
+      reason: 'Bewertung → Subjuntivo: *digo* → **digáis**.',
+    },
+    {
+      type: 'gap',
+      instruction: 'Subjuntivo oder Indicativo? Setze die richtige Form ein.',
+      text: 'Es evidente que Marta ___ razón.',
+      hint: 'tener, ella',
+      answers: ['tiene'],
+      reason: 'Tatsache → Indicativo: **tiene**.',
+    },
+    {
+      type: 'choice',
+      instruction: 'Wähle die richtige Form.',
+      prompt: '(tú) Te recomiendo que ___ esta película.',
+      options: ['veas', 'ves', 'ver'],
+      answer: 'veas',
+      reason: 'Empfehlung → Subjuntivo: **veas**.',
+    },
+    {
+      type: 'choice',
+      instruction: 'Wähle die richtige Form.',
+      prompt: '(Ich selbst will gehen.) Quiero ___ a la fiesta.',
+      options: ['ir', 'que vaya', 'que voy'],
+      answer: 'ir',
+      reason: 'Gleiche Person → **Infinitiv**.',
+    },
+    {
+      type: 'choice',
+      instruction: 'Wähle die richtige Form.',
+      prompt: 'Me molesta que mis vecinos ___ tanto ruido.',
+      options: ['hagan', 'hacen', 'hacer'],
+      answer: 'hagan',
+      reason: 'Gefühl → Subjuntivo: **hagan**.',
+    },
+    {
+      type: 'fix',
+      instruction: 'Finde den Fehler und schreibe den Satz richtig.',
+      wrong: 'Es una pena que no vienes.',
+      answers: ['Es una pena que no vengas.'],
+      reason: 'Bedauern → Subjuntivo: **vengas**.',
+    },
+    {
+      type: 'fix',
+      instruction: 'Finde den Fehler und schreibe den Satz richtig.',
+      wrong: 'Me gustan que mis amigos me visiten.',
+      answers: ['Me gusta que mis amigos me visiten.'],
+      reason: 'Vor einem *que*-Satz → **Singular**: *me gusta que*.',
+    },
+    {
+      type: 'translate',
+      instruction: 'Übersetze ins Spanische.',
+      de: 'Ich hoffe, dass es dir gefällt.',
+      answers: ['Espero que te guste.'],
+      reason: 'Hoffnung → Subjuntivo: **guste**.',
+    },
+    {
+      type: 'match',
+      instruction: 'Ordne jedem Auslöser die passende Gruppe zu.',
+      pairs: [
+        ['me da miedo que', 'Gefühl'],
+        ['te aconsejo que', 'Empfehlung'],
+        ['prefiero que', 'Wunsch'],
+        ['es necesario que', 'Es ist … (Bewertung)'],
+      ],
+      reason: 'Merkwort **WEGE**: Wunsch, Empfehlung, Gefühl, Es ist …',
+    },
+  ],
+}
+
+export default unit
