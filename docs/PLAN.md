@@ -126,7 +126,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 6.6 | Komparativ & Superlativ (*más … que, tan … como, -ísimo*) | GR | A2 | A1 U7 | `comparison` | ✅ |
 | 6.7 | Adverbien (*-mente, bien/bueno, muy/mucho*) | GR | A2 | A2 U8 | `adverbs` | ✅ |
 | 6.8 | Indefinitbegleiter (*mucho, poco, otro, todo, demasiado, tanto, algo/nada*) | GR | A2 | A1 U8, U9 · A2 U9 | `indefinites` | ✅ |
-| 6.9 | Imperativo bejaht (+ angehängte Pronomen) | ZM | A2 | A2 U1, U6 · B1 U3 | `imperative-affirmative` | ☐ |
+| 6.9 | Imperativo bejaht (+ angehängte Pronomen) | ZM | A2 | A2 U1, U6 · B1 U3 | `imperative-affirmative` | ✅ |
 | 6.10 | Personal-„a" (*conozco a …*) | TF | A2 | A1 U4 | `mistake-personal-a` | ✅ |
 | 6.11 | Unregelmäßige Verbformen (Presente, Indefinido, Partizip) | TF | A2 | A2 U2, U3 | `mistake-irregular-forms` | ☐ |
 | 6.12 | „seit", „vor", „während" (*desde (hace), hace, durante, mientras*) | TF | A2 | A2 U3, U8 | `mistake-time-expressions` | ☐ |
@@ -148,7 +148,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (27 fertig, 20 offen).
+**Umfang:** 47 Einheiten (28 fertig, 19 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
