@@ -1606,6 +1606,9 @@ button.icard {
 .callout p:last-child {
   margin-bottom: 0;
 }
+.callout-icon {
+  flex-shrink: 0;
+}
 .callout-tip {
   background: var(--u1s);
   border-left: 4px solid var(--u1);

@@ -147,11 +147,11 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 7.10 | Subjuntivo nach Wunsch, Hoffnung, Gefühl, Empfehlung, unpersönlichen Ausdrücken | ZM | B1 | A2 U7, U8 · B1 U4, U5 | `subjunctive-wishes-feelings` | ✅ |
 | 7.11 | Subjuntivo in Nebensätzen (*cuando, mientras, hasta que* + Zukunft; Relativsatz) | ZM | B1 | A2 U9 · B1 U2, U4 | `subjunctive-clauses` | ✅ |
 | 8.1 | Indirekte Rede (*dice que … / dijo que …*) | GR | B1 | B1 U1 | `reported-speech` | ✅ |
-| 8.2 | „werden": *ponerse, volverse, hacerse, llegar a ser* | GR | B1 | B1 U5 | `become-verbs` | ☐ |
+| 8.2 | „werden": *ponerse, volverse, hacerse, llegar a ser* | GR | B1 | B1 U5 | `become-verbs` | ✅ |
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (44 fertig, 3 offen).
+**Umfang:** 47 Einheiten (45 fertig, 2 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
