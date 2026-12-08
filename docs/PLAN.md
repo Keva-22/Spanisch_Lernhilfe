@@ -149,9 +149,9 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.1 | Indirekte Rede (*dice que … / dijo que …*) | GR | B1 | B1 U1 | `reported-speech` | ✅ |
 | 8.2 | „werden": *ponerse, volverse, hacerse, llegar a ser* | GR | B1 | B1 U5 | `become-verbs` | ✅ |
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ✅ |
-| 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
+| 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ✅ |
 
-**Umfang:** 47 Einheiten (46 fertig, 1 offen).
+**Umfang:** 47 Einheiten (alle fertig).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 

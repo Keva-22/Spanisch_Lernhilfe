@@ -119,6 +119,16 @@ export const tenses: TenseInfo[] = [
     units: ['subjunctive-present', 'subjunctive-vs-indicative'],
   },
   {
+    id: 'imperfect-subjunctive',
+    name: 'Imperfecto de subjuntivo',
+    group: 'mood',
+    use: 'irreale Bedingung (si …), unerfüllbarer Wunsch (ojalá), als ob (como si), Subjuntivo nach Vergangenheit',
+    formation: 'ellos-Form im Indefinido ohne -ron + -ra, -ras, -ra, -ramos, -rais, -ran (tuvieron → tuviera)',
+    example: { es: 'Si tuviera tiempo, iría contigo.', de: 'Wenn ich Zeit hätte, würde ich mit dir gehen.' },
+    signals: 'si (irreal), ojalá, como si, quería que, me gustaría que',
+    units: ['imperfect-subjunctive'],
+  },
+  {
     id: 'imperative',
     name: 'Imperativo',
     group: 'mood',
