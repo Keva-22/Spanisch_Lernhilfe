@@ -101,6 +101,16 @@ export const tenses: TenseInfo[] = [
     units: ['future'],
   },
   {
+    id: 'future-perfect',
+    name: 'Futuro perfecto',
+    group: 'future',
+    use: 'was bis zu einem Zeitpunkt in der Zukunft abgeschlossen sein wird; Vermutung über Vergangenes',
+    formation: 'habré, habrás, habrá, habremos, habréis, habrán + Partizip',
+    example: { es: 'En julio ya habré terminado los exámenes.', de: 'Im Juli werde ich die Prüfungen schon abgeschlossen haben.' },
+    signals: 'ya, para + Zeitpunkt, dentro de …',
+    units: ['future'],
+  },
+  {
     id: 'conditional',
     name: 'Condicional',
     group: 'mood',

@@ -163,7 +163,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | T2 | Blogeintrag (eigener Beitrag und Kommentar) | A2+ ¡Prep! 1 | 130–170 | `blog-post` | ✅ |
 | T3 | Artikel | A2+ ¡Prep! 3 | 150–200 | `article` | ✅ |
 | T4 | Informe / Bericht (mit und ohne Statistik) | B1 ¡Prep! 1 | 180–220 | `report` | ✅ |
-| T5 | Kommentar (Meinung zu einem Text/Thema) | B1 (Phase 4) | 180–220 | `comment` | ☐ |
+| T5 | Kommentar (Meinung zu einem Text/Thema) | B1 (Phase 4) | 180–220 | `comment` | ✅ |
 
 Jede Textsorte: Aufbau (antippbare Teile → Redemittel), Mustertexte, Schreibtrainer mit Wortzahl und Checks.
 Wortzahlen nach den ¡Preparémonos!-Seiten der Bücher; der Schreibtrainer zählt Kopf, Anrede und Gruß mit, daher etwas Spielraum.
