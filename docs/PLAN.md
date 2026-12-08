@@ -139,7 +139,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 7.2 | Condicional (Höflichkeit, Wunsch, Rat, Vermutung) | ZM | B1 | A2 U7, U8 · B1 U3 | `conditional` | ✅ |
 | 7.3 | Pretérito pluscuamperfecto | ZM | B1 | B1 U1 | `pluperfect` | ✅ |
 | 7.4 | Presente de subjuntivo: Bildung + erste Auslöser | ZM | B1 | A2 U6 · B1 U2, U4 | `subjunctive-present` | ✅ |
-| 7.5 | Subjuntivo vs. Indicativo (*creo que / no creo que, aunque*; + Checkliste) | ZM | B1 | B1 U4 | `subjunctive-vs-indicative` | ☐ |
+| 7.5 | Subjuntivo vs. Indicativo (*creo que / no creo que, aunque*; + Checkliste) | ZM | B1 | B1 U4 | `subjunctive-vs-indicative` | ✅ |
 | 7.6 | Imperativo verneint (+ Pronomen) | ZM | B1 | A2 U6 · B1 U3 | `imperative-negative` | ✅ |
 | 7.7 | Verbalperiphrasen (*acabar de, soler, seguir/llevar* + Gerundio …) | ZM | A2/B1 | A2 U4, U6, U8 · B1 U3 | `verb-periphrases` | ✅ |
 | 7.8 | *por* vs. *para* (+ Checkliste) | GR | A2/B1 | A2 U7 | `por-para` | ✅ |
