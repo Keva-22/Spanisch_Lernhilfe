@@ -139,7 +139,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 7.5 | Subjuntivo vs. Indicativo (*creo que / no creo que, aunque*; + Checkliste) | ZM | B1 | B1 U4 | `subjunctive-vs-indicative` | ☐ |
 | 7.6 | Imperativo verneint (+ Pronomen) | ZM | B1 | A2 U6 · B1 U3 | `imperative-negative` | ✅ |
 | 7.7 | Verbalperiphrasen (*acabar de, soler, seguir/llevar* + Gerundio …) | ZM | A2/B1 | A2 U4, U6, U8 · B1 U3 | `verb-periphrases` | ✅ |
-| 7.8 | *por* vs. *para* (+ Checkliste) | GR | A2/B1 | A2 U7 | `por-para` | ☐ |
+| 7.8 | *por* vs. *para* (+ Checkliste) | GR | A2/B1 | A2 U7 | `por-para` | ✅ |
 | 7.9 | Relativpronomen (*que, donde, lo que, el que, quien*) | GR | B1 | A2 U2 | `relative-pronouns` | ☐ |
 | 7.10 | Subjuntivo nach Wunsch, Hoffnung, Gefühl, Empfehlung, unpersönlichen Ausdrücken | ZM | B1 | A2 U7, U8 · B1 U4, U5 | `subjunctive-wishes-feelings` | ☐ |
 | 7.11 | Subjuntivo in Nebensätzen (*cuando, mientras, hasta que* + Zukunft; Relativsatz) | ZM | B1 | A2 U9 · B1 U2, U4 | `subjunctive-clauses` | ☐ |
@@ -148,7 +148,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (37 fertig, 10 offen).
+**Umfang:** 47 Einheiten (38 fertig, 9 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
