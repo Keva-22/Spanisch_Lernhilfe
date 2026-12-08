@@ -50,12 +50,14 @@ export const itemsOfField = (f: VocabField): VocabItem[] =>
 export const ownItems = (own: OwnWord[]): VocabItem[] =>
   own.map((w) => ({ key: `own|${w.id}`, unit: 'own', label: 'Eigene', color: FIELD_COLOR, es: w.es, de: w.de }))
 
-const masc = (s: string) => s.replace(/\/-as?\b/g, '')
+const UNACCENT: Record<string, string> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' }
+const masc = (s: string) => s.replace(/\/-\p{L}+/gu, '')
+/** barato/-a → barata · cliente/-a → clienta · juguetón/-a → juguetona · alcalde/-sa → alcaldesa */
 const fem = (s: string) =>
   s
     .replace(/(\S+?)os\/-as\b/g, '$1as')
-    .replace(/(\S+?)o\/-a\b/g, '$1a')
-    .replace(/(\S+?)\/-a\b/g, '$1a')
+    .replace(/(\S+?)[oe]\/-a\b/g, '$1a')
+    .replace(/(\S+?)\/-(\p{L}+)/gu, (_, w: string, end: string) => w.replace(/[áéíóú](?=[ns]$)/, (v) => UNACCENT[v]) + end)
 
 /**
  * Richtige spanische Antworten: Buchform und Kurzformen.
@@ -64,6 +66,13 @@ const fem = (s: string) =>
  * „invitar a alg." → invitar a alguien, invitar
  */
 export function vocabAnswers(es: string, accept: string[] = []): string[] {
+  const out = new Set<string>([es, ...accept])
+  for (const form of [es, ...accept]) addVariants(form, out)
+  return [...out].filter((x) => normalize(x))
+}
+
+/** Kurzformen einer Buchangabe (auch einer `accept`-Variante wie „bonito/-a") in `out` sammeln */
+function addVariants(es: string, out: Set<string>) {
   const cleaned = es
     .replace(/\((adj|adv|conj|coloq|irr|LA|f|m|pl)\.?\)/g, '')
     .replace(/\([^)]*→[^)]*\)/g, '')
@@ -72,7 +81,6 @@ export function vocabAnswers(es: string, accept: string[] = []): string[] {
   const bases = /\balg\./.test(cleaned)
     ? [cleaned, cleaned.replace(/\balg\./g, 'alguien'), cleaned.replace(/\s*\b(a )?alg\./g, '')]
     : [cleaned]
-  const out = new Set<string>([es, ...accept])
   for (const alternative of bases.flatMap((c) => c.split(/\s\/\s/))) {
     const a = alternative.trim()
     for (let b of [a.replace(/\(([^)]*)\)/g, '$1'), a.replace(/\([^)]*\)/g, '')]) {
@@ -88,26 +96,27 @@ export function vocabAnswers(es: string, accept: string[] = []): string[] {
         out.add(masc(b))
         out.add(fem(b))
       }
-      if (/[^\s/-]\/[^\s/-]/.test(b)) {
+      if (!both && /[^\s/-]\/[^\s/-]/.test(b)) {
         out.add(b.replace(/(\S+)\/(\S+)/g, '$1'))
         out.add(b.replace(/(\S+)\/(\S+)/g, '$2'))
       }
     }
   }
-  return [...out].filter((x) => normalize(x))
 }
 
 /**
  * Richtige deutsche Antworten: ganze Angabe oder einzelne Bedeutungen, ohne Artikel/„jmd."/„sich" ·
- * „der/die Lehrer/-in" → der Lehrer, die Lehrerin (auch ohne Artikel)
+ * „der/die Lehrer/-in" → der Lehrer, die Lehrerin (auch ohne Artikel) · „der/die Kunde/in" → der Kunde, die Kundin
  */
+const femDe = (w: string) => (w.endsWith('e') ? w.slice(0, -1) : w) + 'in'
+
 export function germanAnswers(de: string): string[] {
-  const base = de.replace(/hier:\s*/g, '')
+  const base = de.replace(/\b(hier|auch):\s*/g, '')
   const noParens = base
     .replace(/\([^)]*\)/g, ' ')
-    .replace(/(^|\s)(der|die|das)\/(der|die|das)\s+(\p{L}+)\/-in\b/gu, '$1$2 $4 / $3 $4in')
+    .replace(/(^|\s)(der|die|das)\/(der|die|das)\s+(\p{Lu}\p{L}*)\/-?in\b/gu, (_, s, a, b, w) => `${s}${a} ${w} / ${b} ${femDe(w)}`)
     .replace(/(^|\s)(der|die|das)\/(der|die|das)\s+(\p{L}+)/gu, '$1$2 $4 / $3 $4')
-    .replace(/(\p{L}+)\/-in\b/gu, '$1 / $1in')
+    .replace(/(\p{Lu}\p{L}*)\/-?in\b/gu, (_, w) => `${w} / ${femDe(w)}`)
   const out = new Set<string>([base, noParens])
   noParens.split(/[,;/]| oder /).forEach((p) => out.add(p))
   ;[...out].forEach((p) => out.add(p.trim().replace(/^(der|die|das|ein|eine|jmd\.|jem\.|sich|etw\.)\s+/i, '')))

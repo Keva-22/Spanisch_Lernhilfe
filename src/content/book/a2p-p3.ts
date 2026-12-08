@@ -1,0 +1,53 @@
+import type { BookUnit } from '../types.ts'
+
+const unit: BookUnit = {
+  id: 'a2p-p3',
+  book: 'a2p',
+  label: '¡Preparémonos! 3',
+  short: 'P3',
+  order: 9.5,
+  title: 'Repaso de las Unidades 7–9',
+  color: '#94a4b0',
+  themes: ['Wiederholung Unidad 7–9', 'Aufgaben im SRDP-Format: Lesen, Hören, Sprachverwendung, Schreiben, Sprechen', 'Textsorte Artikel'],
+  goals: [
+    'die Inhalte der Unidades 7–9 anwenden',
+    'Aufgaben im Format der SRDP lösen (Lesen, Hören, Sprachverwendung im Kontext)',
+    'einen Artikel schreiben',
+    'monologisch und dialogisch sprechen (Prüfungsformat)',
+  ],
+  grammar: [
+    { label: 'Wiederholung Unidad 7–8: Condicional, Subjuntivo, *por/para*', units: ['conditional', 'subjunctive-wishes-feelings', 'por-para'] },
+    { label: 'Wiederholung Unidad 8: Adverbien, Vergangenheit', units: ['adverbs', 'past-tenses-contrast'] },
+    { label: 'Wiederholung Unidad 9: Futuro, Subjuntivo im Relativsatz, *muy/mucho*', units: ['future', 'subjunctive-clauses', 'indefinites'] },
+  ],
+  pages: 'S. 192',
+  words: [
+    { es: 'el avance tecnológico', de: 'der technische Fortschritt', part: 'L' },
+    { es: 'comentar', de: 'kommentieren', part: 'L' },
+    { es: 'evaluar', de: 'bewerten', part: 'L' },
+    { es: 'abusar de', de: 'missbrauchen', part: 'L' },
+    { es: 'Marruecos', de: 'Marokko', part: 'L' },
+    { es: 'orgulloso/-a (adj.)', de: 'stolz', part: 'L' },
+    { es: 'la pipa de agua', de: 'die Wasserpfeife', part: 'L', passive: true },
+    { es: 'republicano/-a (adj.)', de: 'republikanisch', part: 'L' },
+    { es: 'el guion', de: 'das Drehbuch', part: 'L', accept: ['el guión'] },
+    { es: 'discriminar', de: 'diskriminieren', part: 'L' },
+    { es: 'con cariño (adv.)', de: 'mit Liebe', part: 'L' },
+    { es: 'consolidar', de: 'festigen, verstärken', part: 'L', passive: true },
+    { es: 'el espacio', de: 'der Raum', part: 'L' },
+    { es: 'el/la analista', de: 'der/die Analytiker/in', part: 'L' },
+    { es: 'la cadena pública', de: 'der öffentliche Sender', part: 'L' },
+    { es: 'la audiencia', de: 'die Zuhörerschaft', part: 'L' },
+    { es: 'anglófono/-a (adj.)', de: 'anglophon, englischsprachig', part: 'L' },
+    { es: 'abonar a', de: 'abonnieren', part: 'L' },
+    { es: 'libanés/libanesa (adj.)', de: 'libanesisch', part: 'L' },
+    { es: 'conseguir', de: 'erreichen, erlangen', part: 'L' },
+    { es: 'la interpretación', de: 'die Darstellung', part: 'L' },
+    { es: 'interpretar', de: 'darstellen', part: 'L' },
+    { es: 'la realización', de: 'die Erfüllung', part: 'L' },
+    { es: 'la nominación', de: 'die Nominierung', part: 'L' },
+    { es: 'el maquillaje', de: 'das Make-up', part: 'L' },
+  ],
+}
+
+export default unit

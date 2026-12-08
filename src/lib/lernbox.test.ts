@@ -59,6 +59,25 @@ describe('Vokabel-Antworten aus dem Buch', () => {
     expect(checkAnswer('Autorin', b)).toBe('correct')
   })
 
+  it('Buchschreibweisen A2+: „Kunde/in", „auch:", „cliente/-a", „alcalde/-sa"', () => {
+    const kunde = germanAnswers('der/die Kunde/in')
+    expect(checkAnswer('die Kundin', kunde)).toBe('correct')
+    expect(checkAnswer('Kunde', kunde)).toBe('correct')
+    expect(checkAnswer('Kundein', kunde)).toBe('wrong')
+    expect(checkAnswer('Haut', germanAnswers('hier: das Leder, auch: die Haut'))).toBe('correct')
+    expect(checkAnswer('Fahrerin', germanAnswers('der/die Chauffeur/in, Fahrer/in'))).toBe('correct')
+    const cliente = vocabAnswers('el/la cliente/-a')
+    expect(checkAnswer('la clienta', cliente)).toBe('correct')
+    expect(checkAnswer('el cliente', cliente)).toBe('correct')
+    expect(cliente).not.toContain('la clientea')
+    expect(cliente).not.toContain('la -a')
+    expect(checkAnswer('la alcaldesa', vocabAnswers('el/la alcalde/-sa'))).toBe('correct')
+    expect(checkAnswer('juguetona', vocabAnswers('juguetón/-a (adj.)'))).toBe('correct')
+    expect(checkAnswer('la jefa de personal', vocabAnswers('el/la jefe/-a de personal'))).toBe('correct')
+    expect(checkAnswer('hermosa', vocabAnswers('bello/-a (adj.)', ['hermoso/-a']))).toBe('correct')
+    expect(checkAnswer('el latinoamericano', vocabAnswers('el/la latino/-a', ['el/la latinoamericano/-a']))).toBe('correct')
+  })
+
   it('Tippen DE → ES: fehlender Artikel und Akzent', () => {
     const w = item('la cabaña', 'die Hütte')
     expect(checkVocab('la cabaña', w, 'de')).toBe('correct')
