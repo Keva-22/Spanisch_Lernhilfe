@@ -1,10 +1,12 @@
-// Logik der Lernbox: Vokabel-Antworten, Kartenstapel, Lernplan, Schreibtrainer, Imperativ.
+// Logik der Lernbox: Vokabel-Antworten, Kartenstapel, Lernplan, Schreibtrainer, Imperativ, gespeicherte Daten.
 import { describe, expect, it } from 'vitest'
 import { getTextType } from '../content/index.ts'
 import { getVerb } from '../content/verbs.ts'
 import type { BookUnit } from '../content/types.ts'
 import { checkAnswer } from './answer.ts'
 import { buildPlan, daysUntil, selfGroups } from './plan.ts'
+import { cleanProgress } from './progress.ts'
+import { cleanSettings } from './settings.ts'
 import { imperativeForms, trainerAnswers } from './verbs.ts'
 import { buildDeck, checkVocab, germanAnswers, speakable, vocabAnswers, type VocabItem } from './vocab.ts'
 import { countWords, markPhrases, runChecks } from './writing.ts'
@@ -198,5 +200,50 @@ describe('Imperativ und Trainer', () => {
     expect(trainerAnswers(ir, 'imp_afirm', 2)).toContain('vayamos')
     expect(checkAnswer('tengas', trainerAnswers(getVerb('tener')!, 'imp_neg', 0))).toBe('correct')
     expect(checkAnswer('no tengas', trainerAnswers(getVerb('tener')!, 'imp_neg', 0))).toBe('correct')
+  })
+})
+
+describe('Gespeicherte Daten', () => {
+  it('beschädigter Fortschritt: Unpassendes fällt weg, Gültiges bleibt', () => {
+    const p = cleanProgress({
+      exercises: { a: { correct: 3, total: 8, best: 5, at: 1 }, b: 'x', c: null },
+      tests: [],
+      mix: { label: 1 },
+      words: { 'b1-u1|el móvil': 2, x: 3, y: '1' },
+      own: { id: 'x' },
+      exam: { date: '2026-12-18', units: ['b1-u4', 7] },
+      planDone: null,
+      self: { 'b1-u4': 1, z: 9 },
+      drafts: { report: 'Hola', x: {} },
+      best: { q: 4, r: 'viel' },
+      vocab: { alt: 2 },
+    })
+    expect(p.exercises).toEqual({ a: { correct: 3, total: 8, best: 5, at: 1 } })
+    expect(p.tests).toEqual({})
+    expect(p.mix).toBeUndefined()
+    expect(p.words).toEqual({ 'b1-u1|el móvil': 2 })
+    expect(p.own).toEqual([])
+    expect(p.exam).toEqual({ date: '2026-12-18', units: ['b1-u4'] })
+    expect(p.planDone).toEqual({})
+    expect(p.self).toEqual({ 'b1-u4': 1 })
+    expect(p.drafts).toEqual({ report: 'Hola' })
+    expect(p.best).toEqual({ q: 4 })
+    expect((p as unknown as Record<string, unknown>).vocab).toEqual({ alt: 2 })
+  })
+
+  it('Fortschritt: kein Objekt oder falsches Datum → leer', () => {
+    for (const raw of [null, 5, 'x', [1, 2]]) expect(cleanProgress(raw).words).toEqual({})
+    expect(cleanProgress({ exam: { date: 20261218, units: [] } }).exam).toBeUndefined()
+    expect(cleanProgress({ exam: { date: '18.12.2026', units: [] } }).exam).toBeUndefined()
+    expect(cleanProgress({ exam: { date: '2026-12-18', units: null } }).exam).toBeUndefined()
+  })
+
+  it('Ansicht: unbekannte Werte → Standard', () => {
+    expect(cleanSettings({ shelf: 'b2', unit: null, part: 'X', dir: 'en', open: 'ja', mode: 'quiz', textType: 3 })).toEqual(
+      cleanSettings({}),
+    )
+    const s = cleanSettings({ shelf: 'b1', unit: { b1: 'b1-u4', a2p: 5 }, part: 'E', dir: 'de', open: false, mode: 'type' })
+    expect(s).toMatchObject({ shelf: 'b1', unit: { b1: 'b1-u4' }, part: 'E', dir: 'de', open: false, mode: 'type' })
+    expect(cleanSettings([])).toEqual(cleanSettings(undefined))
   })
 })

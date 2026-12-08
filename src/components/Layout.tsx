@@ -6,6 +6,7 @@ import { longDate } from '../lib/plan.ts'
 import { useProgress } from '../lib/progress.ts'
 import { setSettings, useSettings, type Shelf } from '../lib/settings.ts'
 import Countdown from './Countdown.tsx'
+import ErrorBoundary from './ErrorBoundary.tsx'
 import Toast from './Toast.tsx'
 
 const TABS = [
@@ -92,7 +93,10 @@ export default function Layout() {
         </nav>
       </div>
       <main className="wrap view">
-        <Outlet />
+        {/* Absturz einer Seite: Meldung, Kopf und Tabs bleiben bedienbar; neuer Pfad = neuer Versuch */}
+        <ErrorBoundary key={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Toast />
     </>

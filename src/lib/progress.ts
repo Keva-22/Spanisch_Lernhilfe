@@ -1,6 +1,7 @@
 // Fortschritt im localStorage: Übungen, Tests, Vokabeln (gewusst/unsicher), eigene Wörter, Schularbeit,
 // Lernplan, Selbsteinschätzung, Entwürfe. Ein Eintrag, Version bleibt v1 (neue Felder werden ergänzt).
 import { useSyncExternalStore } from 'react'
+import { isNumber, isObject, pickEntries } from './stored.ts'
 
 export interface ExerciseResult {
   correct: number
@@ -65,10 +66,34 @@ const empty = (): ProgressData => ({
   best: {},
 })
 
+const isText = (x: unknown) => typeof x === 'string'
+
+/** gespeicherten Fortschritt prüfen: unpassende Einträge fallen weg, unbekannte Felder bleiben erhalten */
+export function cleanProgress(raw: unknown): ProgressData {
+  const p = isObject(raw) ? raw : {}
+  const { mix, exam } = p
+  return {
+    ...p,
+    exercises: pickEntries(p.exercises, (x) => isObject(x) && isNumber(x.correct) && isNumber(x.total) && isNumber(x.best)),
+    tests: pickEntries(p.tests, (x) => isObject(x) && isNumber(x.points) && isNumber(x.max) && isNumber(x.best)),
+    mix: isObject(mix) && isText(mix.label) && isNumber(mix.points) && isNumber(mix.max) ? (mix as ProgressData['mix']) : undefined,
+    words: pickEntries(p.words, (x) => x === 1 || x === 2),
+    own: Array.isArray(p.own) ? p.own.filter((w) => isObject(w) && isText(w.id) && isText(w.es) && isText(w.de)) : [],
+    exam:
+      isObject(exam) && isText(exam.date) && /^\d{4}-\d{2}-\d{2}$/.test(exam.date) && Array.isArray(exam.units)
+        ? { date: exam.date, units: exam.units.filter(isText) }
+        : undefined,
+    planDone: pickEntries(p.planDone, (x) => typeof x === 'boolean'),
+    self: pickEntries(p.self, (x) => x === 0 || x === 1 || x === 2),
+    drafts: pickEntries(p.drafts, isText),
+    best: pickEntries(p.best, isNumber),
+  }
+}
+
 function load(): ProgressData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? { ...empty(), ...(JSON.parse(raw) as Partial<ProgressData>) } : empty()
+    return raw ? cleanProgress(JSON.parse(raw)) : empty()
   } catch {
     return empty()
   }

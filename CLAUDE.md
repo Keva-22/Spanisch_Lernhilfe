@@ -47,7 +47,7 @@ src/content/           Inhalte (nur Daten, kein UI)
   tenses.ts            Zeitenübersicht
   content.test.ts      Inhaltsprüfung
 src/lib/               Logik: answer.ts (Antwortprüfung), vocab.ts (Karten, Varianten), progress.ts (Fortschritt),
-                       settings.ts (Ansicht), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
+                       settings.ts (Ansicht), stored.ts (gespeicherte Daten prüfen), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
                        writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ) …
 src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner …
 src/pages/             eine Datei pro Route (VocabPage = Tab Vokabeln auf „/")
@@ -169,6 +169,9 @@ Schlüssel `spanisch-lernhilfe:progress:v1` (nur ergänzen, nie umbenennen): Üb
 Vokabeln wie in der Vorlage `words[<unidad>|<es>] = 1 (unsicher) | 2 (gewusst)`, eigene Wörter (`own|<id>`),
 Schularbeit (`exam`: Datum + Unidades), abgehakter Lernplan, Selbsteinschätzung, Entwürfe, Bestwerte.
 Ansicht (Band, Unidad, Filter, Modus) separat unter `spanisch-lernhilfe:ui:v1`.
+Beim Laden prüfen `cleanProgress`/`cleanSettings` jeden Wert (Unpassendes fällt weg – ein falscher Wert darf die Seite
+nicht weiß lassen); **neue Felder dort mitprüfen.** Stürzt eine Seite trotzdem ab, zeigt `ErrorBoundary` Fehlertext und
+Reparatur-Knöpfe (Startseite, Ansicht zurücksetzen, alles zurücksetzen).
 Übungs-, Unidad- und Wortfeld-IDs **nie umbenennen**; das spanische Wort (`es`) ist Teil des Vokabel-Schlüssels –
 Tippfehler darin dürfen korrigiert werden, der Lernstand dieses einen Worts beginnt dann neu.
 
