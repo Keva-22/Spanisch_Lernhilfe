@@ -137,6 +137,83 @@ const unit: BookUnit = {
     { es: 'Si Dios quiere.', de: 'So Gott will.', part: 'E', passive: true },
     { es: 'superarse', de: 'sich selbst übertreffen', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'Razones para emigrar',
+      items: [
+        'buscar trabajo o un sueldo mejor',
+        'huir de la guerra, de la violencia o de la pobreza',
+        'estudiar o aprender un idioma',
+        'reunirse con la familia',
+        'por amor o por aventura',
+        'el cambio climático: sequías, inundaciones',
+      ],
+    },
+    {
+      title: 'Vivir en otro país',
+      proCon: {
+        pro: [
+          'aprender otro idioma',
+          'conocer otra cultura y otras costumbres',
+          'hacerse más independiente y abierto',
+          'tener más oportunidades de trabajo',
+        ],
+        con: [
+          'echar de menos a la familia y a los amigos',
+          'problemas con el idioma',
+          'sentirse solo/-a o extraño/-a',
+          'el racismo y los prejuicios',
+          'mucha burocracia: papeles y permisos',
+        ],
+      },
+    },
+    {
+      title: 'Sentimientos en un país nuevo',
+      items: [
+        'Al principio me sentía solo/-a y perdido/-a.',
+        'Echo de menos la comida de mi país.',
+        'Me da pena que mis abuelos estén tan lejos.',
+        'Me alegro de que mis compañeros me ayuden.',
+        'Poco a poco me fui acostumbrando.',
+      ],
+    },
+    {
+      title: 'Costumbres diferentes',
+      items: [
+        '**horarios**: en España se come a las dos y se cena a las nueve o a las diez',
+        '**saludos**: en España dos besos, en Austria se da la mano',
+        '**en la calle**: en España la gente sale más y habla más alto',
+        '**en casa**: en Austria muchos se quitan los zapatos',
+      ],
+    },
+    {
+      title: 'Los hispanos en EE. UU.',
+      items: [
+        'en EE. UU. viven más de 60 millones de hispanos',
+        'muchos vienen de México, Puerto Rico, Cuba y Centroamérica',
+        '**el espanglish**: mezcla de español e inglés',
+        'ejemplos: *parquear* (aparcar), *la troca* (el camión), *textear* (mandar mensajes)',
+        'cambiar de lengua en la misma frase: «Voy al mall con mis friends»',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Mi primer año en Viena',
+    lines: [
+      ['Me llamo Diego y soy de Colombia. Hace dos años mi familia', ''],
+      ['y yo nos mudamos a Viena, porque mi madre la encontró', 'la'],
+      ['allí un trabajo muy bueno en un hospital. Al principio', ''],
+      ['fue muy difícil para a mí, porque no hablaba nada de', 'a'],
+      ['alemán y echaba mucho de menos a mis amigos. Durante', ''],
+      ['las clases no entendía casi nada y me sentía muy solo.', ''],
+      ['Mientras los otros chicos estaban hablando y se riéndose,', 'se'],
+      ['yo estaba sentado solo en un rincón. Pero un día', ''],
+      ['una compañera, Lena, me invitó a jugar al fútbol con', ''],
+      ['sus amigos. Desde entonces, todo fue mucho de mejor.', 'de'],
+      ['Ahora ya hablo alemán bastante bien y tengo muchos de amigos,', 'de'],
+      ['pero me da pena de que mis abuelos estén tan lejos. ¡Ojalá vengan pronto!', 'de'],
+    ],
+  },
 }
 
 export default unit

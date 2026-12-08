@@ -159,6 +159,92 @@ const unit: BookUnit = {
     { es: 'el/la delincuente', de: 'der/die Verbrecher/in', part: 'E' },
     { es: 'adivinar', de: '(er)raten', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'La tele',
+      items: [
+        '**programas**: las noticias, un concurso, un reality, un documental, un programa de deportes',
+        '**ficción**: una serie, una telenovela, una película, los dibujos animados',
+        'encender / apagar la tele, cambiar de canal, ver series en una plataforma',
+        '¿Qué ponen esta noche en la tele? – Echan una película a las diez.',
+      ],
+    },
+    {
+      title: 'Las telenovelas',
+      items: [
+        'series latinoamericanas con muchos capítulos, a veces más de cien',
+        '**temas típicos**: amor, celos, traición, familias ricas y pobres',
+        '**personajes**: la chica pobre y buena, el chico rico, la mala',
+        'casi siempre hay un final feliz',
+        'son populares en todo el mundo y se exportan a muchos países',
+      ],
+    },
+    {
+      title: 'Ponerse de acuerdo',
+      items: [
+        '¿Qué te parece si vemos …?',
+        'Yo preferiría ver … / A mí me gustaría más …',
+        'No me apetece nada ver …',
+        'Vale, pero entonces mañana elijo yo.',
+        'De acuerdo: primero vemos … y después …',
+      ],
+    },
+    {
+      title: 'Internet y redes sociales',
+      proCon: {
+        pro: [
+          'estar en contacto con amigos de todo el mundo',
+          'buscar información rápidamente',
+          'aprender idiomas con vídeos y aplicaciones',
+          'compartir fotos y experiencias',
+        ],
+        con: [
+          'la adicción al móvil',
+          'el ciberacoso',
+          'las noticias falsas',
+          'problemas con la privacidad y los datos',
+          'menos contacto real y menos movimiento',
+        ],
+      },
+    },
+    {
+      title: 'Consejos para usar internet',
+      items: [
+        'No compartas tus datos personales.',
+        'Usa contraseñas seguras.',
+        'Piensa antes de publicar una foto.',
+        'Desactiva las notificaciones por la noche.',
+        'Habla con un adulto si alguien te molesta en la red.',
+      ],
+    },
+    {
+      title: 'Deseos',
+      items: [
+        'Me gustaría tener un móvil nuevo.',
+        'Sería genial poder ver series en versión original.',
+        'Quiero que mis padres me dejen usar el móvil más tiempo.',
+        'Espero que la conexión funcione mejor.',
+        'Ojalá los jóvenes pasen menos tiempo delante de la pantalla.',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Una tarde sin internet',
+    lines: [
+      ['El domingo pasado no hubo internet en nuestra casa', ''],
+      ['durante toda la tarde. Al principio estaba muy de nervioso,', 'de'],
+      ['porque tenía que ver un documental para el instituto.', ''],
+      ['Mi hermana pequeña también se quejaba: «¡Me aburro!', ''],
+      ['Me gustaría que ver mi serie favorita». Entonces mi', 'que'],
+      ['padre tuvo una idea: «¿Por qué no jugamos a algún juego', ''],
+      ['de mesa?». Sacó del armario un juego muy antiguo que', ''],
+      ['le regaló la abuela desde hace veinte años. Al principio', 'desde'],
+      ['nadie no quería jugar, pero después todos nos divertimos', 'no'],
+      ['mucho. Mi madre dijo: «Tendríamos que de hacer esto todos los domingos».', 'de'],
+      ['Cuando por fin volvió internet, ya nadie quería a encender', 'a'],
+      ['el ordenador. ¡Ojalá que tengamos más tardes así!', ''],
+    ],
+  },
 }
 
 export default unit

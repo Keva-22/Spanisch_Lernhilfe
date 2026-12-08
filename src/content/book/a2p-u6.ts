@@ -236,6 +236,84 @@ const unit: BookUnit = {
     { es: 'la calidad de vida', de: 'die Lebensqualität', part: 'E' },
     { es: 'la concentración', de: 'die Konzentration', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'En el médico',
+      items: [
+        '¿Qué le pasa? – Me duele la cabeza. / Me duelen los oídos.',
+        'Tengo fiebre, tos, gripe, un resfriado, dolor de estómago.',
+        'Estoy mareado/-a. / Me he roto la pierna.',
+        'Tómese estas pastillas tres veces al día.',
+        'Quédese en la cama y beba mucha agua.',
+      ],
+    },
+    {
+      title: 'En la farmacia',
+      items: [
+        '¿Tiene algo para el dolor de cabeza / para la tos?',
+        'unas pastillas, un jarabe, unas gotas, una crema, unas tiritas',
+        '¿Necesito receta?',
+        'Tome una pastilla después de cada comida.',
+      ],
+    },
+    {
+      title: 'Consejos para una vida sana',
+      items: [
+        'Come mucha fruta y verdura y bebe mucha agua.',
+        'Haz deporte por lo menos tres veces a la semana.',
+        'Duerme ocho horas y no uses el móvil antes de dormir.',
+        'No comas tanta comida rápida.',
+        'Es importante que desayunes bien.',
+      ],
+    },
+    {
+      title: 'La pirámide de la alimentación',
+      items: [
+        '**la base**: agua, cereales, pan, pasta, arroz, patatas',
+        '**cada día**: fruta, verdura, leche, yogur, queso',
+        '**varias veces a la semana**: pescado, carne, huevos, legumbres',
+        '**de vez en cuando**: dulces, embutidos, refrescos, comida rápida',
+        '**la dieta mediterránea**: aceite de oliva, pescado, verdura',
+      ],
+    },
+    {
+      title: 'Sentimientos y lenguaje del cuerpo',
+      items: [
+        'estar contento/-a, triste, nervioso/-a, enfadado/-a, preocupado/-a',
+        'tener miedo de …, tener vergüenza',
+        'Me pongo nervioso/-a cuando … / Me da miedo …',
+        'encogerse de hombros, cruzar los brazos, sonreír, fruncir el ceño',
+      ],
+    },
+    {
+      title: 'Estrés en el instituto',
+      table: {
+        head: ['Estrés', 'Ejemplos'],
+        rows: [
+          ['Causas', 'exámenes, muchos deberes, presión de los padres, poco sueño'],
+          ['Consecuencias', 'dolor de cabeza, problemas para dormir, nerviosismo, mal humor'],
+          ['Soluciones', 'organizarse bien, hacer pausas, hacer deporte, hablar con alguien'],
+        ],
+      },
+    },
+  ],
+  extraWord: {
+    title: 'Una semana con gripe',
+    lines: [
+      ['El lunes pasado me desperté con un dolor de cabeza horrible', ''],
+      ['y me dolía también la garganta. Mi madre me tomó la', ''],
+      ['temperatura y vio que tenía mucha la fiebre. Por eso', 'la'],
+      ['fuimos a al médico. El doctor me examinó y me dijo:', 'a'],
+      ['«Tienes una gripe muy fuerte. Quédate te en la cama', 'te'],
+      ['tres días y bebe mucha de agua. Y no vayas al instituto', 'de'],
+      ['esta semana». Luego me dio una receta para un jarabe', ''],
+      ['y unas pastillas. El farmacéutico me dijo: «Toma una', ''],
+      ['pastilla después de cada comida y no las tomes nunca', ''],
+      ['con el estómago vacío». Toda la semana me quedé en casa', ''],
+      ['y no pude a ir al entrenamiento. ¡Qué aburrido! Pero hoy', 'a'],
+      ['ya me encuentro mucho más mejor y mañana vuelvo a clase.', 'más'],
+    ],
+  },
 }
 
 export default unit

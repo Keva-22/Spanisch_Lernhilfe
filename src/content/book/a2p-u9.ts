@@ -127,6 +127,91 @@ const unit: BookUnit = {
     { es: 'registrar', de: 'registrieren, anzeigen', part: 'E' },
     { es: 'la fuerza laboral', de: 'die Arbeitskraft', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'Profesiones',
+      items: [
+        '**sanidad**: médico/-a, enfermero/-a, farmacéutico/-a',
+        '**educación**: profesor/a, maestro/-a, educador/a infantil',
+        '**técnica**: ingeniero/-a, informático/-a, mecánico/-a, electricista',
+        '**servicios**: camarero/-a, cocinero/-a, peluquero/-a, dependiente/-a',
+        '**otras**: abogado/-a, periodista, arquitecto/-a, policía, agricultor/a',
+      ],
+    },
+    {
+      title: 'Cualidades',
+      items: [
+        'ser responsable, puntual, organizado/-a, creativo/-a, paciente, flexible',
+        'saber trabajar en equipo, tratar bien a la gente',
+        'hablar idiomas, tener conocimientos de informática',
+        'tener experiencia, tener el carné de conducir',
+        'Busco a alguien que **sea** puntual y que **hable** inglés.',
+      ],
+    },
+    {
+      title: 'Mi trabajo ideal',
+      items: [
+        'En el futuro **trabajaré** como …',
+        'Quiero un trabajo en el que **pueda** viajar.',
+        'Lo más importante para mí es un buen sueldo / un buen ambiente / el tiempo libre.',
+        'No quiero un trabajo que **sea** demasiado estresante.',
+        'Trabajar desde casa: más libertad, pero menos contacto con los compañeros.',
+      ],
+    },
+    {
+      title: 'Hacer prácticas',
+      proCon: {
+        pro: [
+          'conocer el mundo laboral',
+          'descubrir qué te gusta de verdad',
+          'ganar experiencia para el currículum',
+          'conocer a gente y hacer contactos',
+        ],
+        con: [
+          'muchas veces no se cobra nada',
+          'a veces solo haces cafés y fotocopias',
+          'menos vacaciones en verano',
+          'mucha responsabilidad desde el principio',
+        ],
+      },
+    },
+    {
+      title: 'La entrevista de trabajo',
+      items: [
+        '¿Por qué quiere trabajar con nosotros? – Porque me interesa mucho …',
+        '¿Cuáles son sus puntos fuertes y débiles?',
+        '¿Tiene experiencia? – Sí, el verano pasado trabajé en …',
+        '¿Cuándo podría empezar?',
+        '**Consejos**: llega puntual, vístete bien, infórmate sobre la empresa',
+      ],
+    },
+    {
+      title: 'Los ninis',
+      items: [
+        'jóvenes que **ni** estudian **ni** trabajan',
+        '**causas**: paro juvenil, contratos cortos y mal pagados, falta de orientación',
+        '**consecuencias**: dependen de sus padres, pierden la motivación',
+        '**soluciones**: más prácticas, formación profesional dual, orientación en el instituto',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Mis prácticas',
+    lines: [
+      ['El verano pasado hice unas prácticas de tres semanas en', ''],
+      ['una pequeña agencia de publicidad. El primer día estaba', ''],
+      ['muy mucho nervioso, pero mis compañeros fueron muy', 'mucho'],
+      ['simpáticos conmigo. Tenía que contestar correos, hacer', ''],
+      ['fotos para las redes sociales y a preparar las reuniones.', 'a'],
+      ['El trabajo me gustó tanto mucho que ahora sé lo que', 'mucho'],
+      ['quiero estudiar: Diseño Gráfico. Después del bachillerato', ''],
+      ['me iré a Viena y buscaré un piso que esté cerca de', ''],
+      ['la universidad. Mis padres dicen de que es una profesión', 'de'],
+      ['con demasiado mucha competencia, pero a mí no me importa.', 'demasiado'],
+      ['Quiero un trabajo que sea creativo y en el que yo pueda', ''],
+      ['trabajar con gente muy diferente. ¡Seguro que lo será un trabajo fantástico!', 'lo'],
+    ],
+  },
 }
 
 export default unit

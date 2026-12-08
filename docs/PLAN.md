@@ -61,17 +61,17 @@ ab A2+ zusätzlich Themen-Baukasten und ein „Wort zu viel"-Text.
 | Unidad | Titel | Themen | Grammatik → Einheit | ID | Status |
 |---|---|---|---|---|---|
 | 0 | ¡Ya sabemos mucho! | Wiederholung Band 1 (im Buch ohne eigene Vokabelliste) | – | – | – |
-| 1 | De modas y marcas | Kleidung, Farben, Wetter, Online-Shopping | Imperativ bejaht + Pronomen (6.9) · Adjektive (5.4) · Objektpronomen (6.5) · Demonstrativ (5.9) | `a2p-u1` | 🧪 |
-| 2 | Conocer América Latina | Länder, Reisen | Indefinido (6.2) · Perfecto (6.1) · Perfecto/Indefinido (6.4) · Relativpronomen (7.9) · *-ito/-ita*, Herkunftsadjektive (6.13) | `a2p-u2` | 🧪 |
-| 3 | Placeres y deberes | Sport, Freizeit, Hausarbeit | Indefinido, Perfecto (6.2, 6.1, 6.11) · Präpositionen (5.18) · *desde, desde hace, hace* (6.12) | `a2p-u3` | 🧪 |
+| 1 | De modas y marcas | Kleidung, Farben, Wetter, Online-Shopping | Imperativ bejaht + Pronomen (6.9) · Adjektive (5.4) · Objektpronomen (6.5) · Demonstrativ (5.9) | `a2p-u1` | ✅ |
+| 2 | Conocer América Latina | Länder, Reisen | Indefinido (6.2) · Perfecto (6.1) · Perfecto/Indefinido (6.4) · Relativpronomen (7.9) · *-ito/-ita*, Herkunftsadjektive (6.13) | `a2p-u2` | ✅ |
+| 3 | Placeres y deberes | Sport, Freizeit, Hausarbeit | Indefinido, Perfecto (6.2, 6.1, 6.11) · Präpositionen (5.18) · *desde, desde hace, hace* (6.12) | `a2p-u3` | ✅ |
 | P1 | ¡Preparémonos! 1 | Wiederholung U1–3, SRDP-Aufgaben, Blog | Wiederholung | `a2p-p1` | ✅ |
-| 4 | Infancia y juventud | Kindheit, Jugend, früher/heute | Imperfecto, *cuando* (6.3) · *no … ni … ni* (5.10) · *soler* (7.7) | `a2p-u4` | 🧪 |
-| 5 | Las fiestas | Feste, Traditionen, Einladungen | Imperfecto/Indefinido (6.4) · *ir/venir, llevar/traer* (6.14) | `a2p-u5` | 🧪 |
-| 6 | El cuerpo y la salud | Körper, Krankheit, Gefühle, Ernährung | Imperativ bejaht (6.9) · verneint + Pronomen (7.6) · *acabar de* (7.7) · *doler* (5.8) · Presente de subjuntivo (7.4) | `a2p-u6` | 🧪 |
+| 4 | Infancia y juventud | Kindheit, Jugend, früher/heute | Imperfecto, *cuando* (6.3) · *no … ni … ni* (5.10) · *soler* (7.7) | `a2p-u4` | ✅ |
+| 5 | Las fiestas | Feste, Traditionen, Einladungen | Imperfecto/Indefinido (6.4) · *ir/venir, llevar/traer* (6.14) | `a2p-u5` | ✅ |
+| 6 | El cuerpo y la salud | Körper, Krankheit, Gefühle, Ernährung | Imperativ bejaht (6.9) · verneint + Pronomen (7.6) · *acabar de* (7.7) · *doler* (5.8) · Presente de subjuntivo (7.4) | `a2p-u6` | ✅ |
 | P2 | ¡Preparémonos! 2 | Wiederholung U4–6, SRDP-Aufgaben, E-Mail | Wiederholung | `a2p-p2` | ✅ |
-| 7 | Conectarse con el mundo | Fernsehen, neue Medien | Condicional (7.2) · Subjuntivo (7.10) · *por/para* (7.8) | `a2p-u7` | 🧪 |
-| 8 | Descubrir un mundo nuevo | Migration, *espanglish* | Adverbien (6.7) · Subjuntivo (7.10) · *durante/mientras* (6.12) · Gerundio (7.7) · Vergangenheit (6.4) · Condicional (7.2) | `a2p-u8` | 🧪 |
-| 9 | El mundo del trabajo | Berufe, Bewerbung, Praktikum | Futuro (7.1) · Subjuntivo im Relativsatz (7.11) · *muy, demasiado, tanto* (6.8) | `a2p-u9` | 🧪 |
+| 7 | Conectarse con el mundo | Fernsehen, neue Medien | Condicional (7.2) · Subjuntivo (7.10) · *por/para* (7.8) | `a2p-u7` | ✅ |
+| 8 | Descubrir un mundo nuevo | Migration, *espanglish* | Adverbien (6.7) · Subjuntivo (7.10) · *durante/mientras* (6.12) · Gerundio (7.7) · Vergangenheit (6.4) · Condicional (7.2) | `a2p-u8` | ✅ |
+| 9 | El mundo del trabajo | Berufe, Bewerbung, Praktikum | Futuro (7.1) · Subjuntivo im Relativsatz (7.11) · *muy, demasiado, tanto* (6.8) | `a2p-u9` | ✅ |
 | P3 | ¡Preparémonos! 3 | Wiederholung U7–9, SRDP-Aufgaben, Artikel | Wiederholung | `a2p-p3` | ✅ |
 
 ### Band 3 – B1
@@ -89,7 +89,7 @@ ab A2+ zusätzlich Themen-Baukasten und ein „Wort zu viel"-Text.
 | O2 | Un viaje por América Latina | Länder, Bräuche, Feste | – | `b1-o2` | ☐ |
 | O3 | Un paseo por la historia | Geschichte Spaniens | – | `b1-o3` | ☐ |
 
-A2+: Unidad 1–9 = 🧪, solange Themen-Baukasten und „Wort zu viel" fehlen. Die Vokabeln der drei *¡Preparémonos!*-Teile
+A2+: Unidad 1–9 mit Vokabeln, Themen-Baukasten und „Wort zu viel" (✅). Die Vokabeln der drei *¡Preparémonos!*-Teile
 bekommen eigene Chips (P1–P3, grau). Test final und Maturateil: keine eigenen Seiten – dafür Mix-Test über beliebige Unidades.
 
 ## 3. Grammatik-Einheiten
@@ -249,10 +249,10 @@ Konjugations-Trainer). Leitner-Fächer entfallen zugunsten von gewusst/unsicher 
 1. ✅ **Gerüst + B1 Unidad 1–3:** Lernbox-Design, Tabs, Band-/Unidad-Filter, alle Vokabel-Modi, Grammatik-Tab mit Trainer
    und Verbtabelle, Schreiben-Tab, Plan-Tab; Daten aus der Vorlage (607 Vokabeln, Report, Themen, „Wort zu viel").
 2. ✅ **A1–A2 komplett:** Vokabeln Unidad 1–9 (1042 Wörter); Einheiten 5.17, 5.18, 6.5, 6.6, 6.8, 6.10.
-3. **A2+ komplett:** ✅ Vokabeln Unidad 1–9 + *¡Preparémonos!* 1–3 (1323 Wörter); Einheiten 6.1, 6.3, 6.4, 6.7, 6.9, 6.11–6.14, 7.1, 7.2, 7.4, 7.6–7.11;
-   Textsorten E-Mail formell, Artikel, Blog, Kommentar; Themen-Baukasten + „Wort zu viel".
+3. ✅ **A2+ komplett:** Vokabeln Unidad 1–9 + *¡Preparémonos!* 1–3 (1323 Wörter); Einheiten 6.1, 6.3, 6.4, 6.7, 6.9, 6.11–6.14, 7.1, 7.2, 7.4, 7.6–7.11;
+   Textsorten E-Mail (informell + formell), Blog, Artikel; Themen-Baukasten + „Wort zu viel" für Unidad 1–9.
 4. **B1 komplett:** Vokabeln ¡Ya sabemos!, Unidad 4–6, Opción 1–3; Einheiten 7.3, 7.5, 8.1–8.4;
-   Themen-Baukasten + „Wort zu viel" für Unidad 4–6.
+   Textsorte Kommentar; Themen-Baukasten + „Wort zu viel" für Unidad 4–6.
 
 Je Unidad bzw. Einheit: Gegenlesen, `npm test` + `npm run build`, Commit, Häkchen hier. Push nur bei privatem Repo.
 

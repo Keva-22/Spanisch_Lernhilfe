@@ -204,6 +204,94 @@ const unit: BookUnit = {
     { es: 'producir (c → zc)', de: 'herstellen, produzieren', part: 'E' },
     { es: 'principalmente (adv.)', de: 'hauptsächlich', part: 'E', accept: ['sobre todo'] },
   ],
+  topics: [
+    {
+      title: 'La ropa y el estilo',
+      items: [
+        '**ropa de diario**: vaqueros, camiseta, sudadera, zapatillas de deporte',
+        '**ropa elegante**: traje, camisa, vestido, falda, zapatos de tacón',
+        '**ropa de invierno**: abrigo, anorak, bufanda, gorro, guantes, botas',
+        '**materiales**: de algodón, de lana, de cuero, de seda, de poliéster',
+        '**estilo**: ir a la moda, llevar ropa de marca, tener un estilo propio',
+      ],
+    },
+    {
+      title: 'De compras en la tienda',
+      items: [
+        '¿Me lo puedo probar? – Sí, claro, los probadores están al fondo.',
+        '¿Qué talla tienes? – La 38. / ¿Qué número calzas? – El 41.',
+        'Me queda grande / pequeño / estrecho.',
+        'Este jersey me queda muy bien, me lo llevo.',
+        '¿Cuánto cuesta? / ¿Está rebajado?',
+        'Quería cambiar estos pantalones.',
+      ],
+    },
+    {
+      title: 'Comprar por internet',
+      proCon: {
+        pro: [
+          'se puede comprar a cualquier hora',
+          'hay mucha más oferta',
+          'es fácil comparar precios',
+          'no hay colas ni estrés',
+          'te lo traen a casa',
+        ],
+        con: [
+          'no te puedes probar la ropa',
+          'muchas devoluciones: malo para el medio ambiente',
+          'hay que esperar el paquete',
+          'riesgo con los datos de la tarjeta',
+          'las tiendas pequeñas cierran',
+        ],
+      },
+    },
+    {
+      title: 'El tiempo y las estaciones',
+      items: [
+        'hace sol / calor / frío / viento / buen tiempo / mal tiempo',
+        'llueve, nieva, está nublado, hay niebla, hay tormenta',
+        'estamos a 30 grados / a 5 grados bajo cero',
+        'en primavera … / en verano … / en otoño … / en invierno …',
+        'Cuando hace frío, me pongo el abrigo y una bufanda.',
+      ],
+    },
+    {
+      title: 'Marcas y moda rápida',
+      items: [
+        'Zara, Mango y Desigual son marcas españolas conocidas en todo el mundo.',
+        '**la moda rápida**: ropa barata, colecciones nuevas cada pocas semanas',
+        '**problemas**: mucha basura, malas condiciones de trabajo, mucha agua y química',
+        '**alternativas**: ropa de segunda mano, intercambiar ropa, reparar',
+      ],
+    },
+    {
+      title: 'Consejos (Imperativ)',
+      items: [
+        'Pruébatelo antes de comprarlo.',
+        'Ponte algo cómodo. / Llévate un paraguas.',
+        'Compra menos, pero mejor.',
+        'Devuelve lo que no te queda bien.',
+        'Comprad ropa de segunda mano.',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'De compras',
+    lines: [
+      ['El sábado pasado fui con mi amiga Carla al centro', ''],
+      ['para comprarle un regalo a mi hermana. Primero', ''],
+      ['entramos en una tienda de la ropa muy grande. Carla', 'la'],
+      ['me lo enseñó un jersey de lana azul y me dijo:', 'lo'],
+      ['«Pruébatelo, seguro que te queda muy bien». Pero', ''],
+      ['el jersey era para mi hermana, no para mí. Después', ''],
+      ['fuimos a otra tienda y allí me vi unos guantes', 'me'],
+      ['de cuero y una bufanda roja. Como eran muy baratos,', ''],
+      ['los compré para mi hermana. Cuando que llegué a casa,', 'que'],
+      ['se los di y ella se puso muy contenta. Ahora', ''],
+      ['quiere ir de compras conmigo en el próximo sábado.', 'en'],
+      ['Dicen que va a hacer el frío, así que me pondré un abrigo.', 'el'],
+    ],
+  },
 }
 
 export default unit

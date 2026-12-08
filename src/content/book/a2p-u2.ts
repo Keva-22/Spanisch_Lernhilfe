@@ -173,6 +173,98 @@ const unit: BookUnit = {
     { es: 'el/la latino/-a', de: 'der Latino/die Latina', part: 'E', accept: ['el/la latinoamericano/-a'] },
     { es: 'la salchicha', de: 'die Wurst', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'Un país en pocas palabras',
+      items: [
+        '**situación**: está en el norte / sur de …, limita con …, tiene costa en el Pacífico / el Caribe',
+        '**capital y habitantes**: la capital es …, tiene unos … millones de habitantes',
+        '**lenguas**: se habla español, pero también lenguas indígenas como el quechua o el maya',
+        '**paisajes**: selva, volcanes, desierto, playas, los Andes',
+        '**cultura**: comida típica, música, fiestas, monumentos',
+      ],
+    },
+    {
+      title: 'Algunos países',
+      table: {
+        head: ['País', 'Capital', 'Típico'],
+        rows: [
+          ['México', 'Ciudad de México', 'pirámides, tacos, el Día de Muertos'],
+          ['Guatemala', 'Ciudad de Guatemala', 'cultura maya, volcanes, el lago Atitlán'],
+          ['Costa Rica', 'San José', 'parques nacionales, selva, «pura vida»'],
+          ['Perú', 'Lima', 'Machu Picchu, los Andes, el ceviche'],
+          ['Argentina', 'Buenos Aires', 'el tango, la Patagonia, el mate'],
+        ],
+      },
+    },
+    {
+      title: 'De viaje',
+      items: [
+        'hacer la maleta, reservar un vuelo / un hotel / un albergue',
+        'viajar en avión, en autobús, en barco',
+        'alojarse en un hotel, en un albergue, con una familia',
+        'hacer una excursión, visitar un museo, subir a un volcán',
+        'probar la comida típica, comprar recuerdos',
+      ],
+    },
+    {
+      title: 'Contar un viaje',
+      items: [
+        'El año pasado / En agosto viajé a …',
+        'Primero …, después …, al final …',
+        'Lo que más me gustó fue …',
+        'Lo peor fue que …',
+        'Fue una experiencia inolvidable.',
+        'Este año ya he estado en … / Todavía no he visitado …',
+      ],
+    },
+    {
+      title: 'Viajar a otro continente',
+      proCon: {
+        pro: [
+          'conocer otras culturas y formas de vida',
+          'practicar el español',
+          'ver paisajes increíbles',
+          'hacerse más independiente',
+        ],
+        con: [
+          'los vuelos largos contaminan mucho',
+          'es caro',
+          'el cansancio por el cambio de hora',
+          'problemas de seguridad en algunas zonas',
+          'ponerse enfermo por la comida o el agua',
+        ],
+      },
+    },
+    {
+      title: 'Gentilicios',
+      items: [
+        'México → **mexicano/-a**',
+        'Guatemala → **guatemalteco/-a**',
+        'Costa Rica → **costarricense**',
+        'Perú → **peruano/-a**',
+        'Argentina → **argentino/-a**',
+        'Estados Unidos → **estadounidense**',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Un viaje a Costa Rica',
+    lines: [
+      ['El verano pasado viajé con mi familia a Costa Rica,', ''],
+      ['un país pequeño que está en la Centroamérica. El vuelo', 'la'],
+      ['desde Viena se duró catorce horas y llegamos muy', 'se'],
+      ['cansados a San José, la capital. Al día siguiente', ''],
+      ['fuimos con en autobús al Parque Nacional Manuel Antonio,', 'con'],
+      ['donde vimos monos, perezosos y playas preciosas.', ''],
+      ['Lo que más me gustó fue una excursión por la selva', ''],
+      ['en la que nos vimos un tucán. También probamos', 'nos'],
+      ['el gallo pinto, un plato típico de arroz y de los frijoles.', 'los'],
+      ['Los costarricenses son muy simpáticos y siempre dicen', ''],
+      ['«pura vida», que significa algo así como «todo bien».', ''],
+      ['Este año todavía no he viajado a ninguna parte, pero quiero que volver.', 'que'],
+    ],
+  },
 }
 
 export default unit

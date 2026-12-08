@@ -179,6 +179,92 @@ const unit: BookUnit = {
     { es: 'antiguo/-a (adj.)', de: 'alt, antik', part: 'E' },
     { es: 'la criminalidad', de: 'die Kriminalität', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'Fiestas en España y Latinoamérica',
+      items: [
+        '**San Fermín** (Pamplona, julio): los encierros con toros por las calles',
+        '**La Tomatina** (Buñol, agosto): una batalla con tomates',
+        '**Las Fallas** (Valencia, marzo): figuras enormes que se queman',
+        '**La Semana Santa**: procesiones en Sevilla y en muchas otras ciudades',
+        '**La quinceañera** (Latinoamérica): gran fiesta cuando una chica cumple quince años',
+        '**El Día de Muertos** (México, 1 y 2 de noviembre): se recuerda a los familiares muertos',
+      ],
+    },
+    {
+      title: 'Fiestas en Austria',
+      items: [
+        '**Navidad**: el árbol, los mercadillos de Navidad, la Nochebuena (24 de diciembre)',
+        '**Nochevieja**: fuegos artificiales y el vals «El Danubio azul» a medianoche',
+        '**San Nicolás y los Krampus** (5 y 6 de diciembre)',
+        '**Pascua**: pintar huevos, buscar huevos de chocolate',
+        '**el carnaval**: disfraces y bailes',
+      ],
+    },
+    {
+      title: 'Felicitar',
+      items: [
+        '¡Feliz cumpleaños! / ¡Felicidades!',
+        '¡Feliz Navidad y próspero Año Nuevo!',
+        '¡Que cumplas muchos más!',
+        '¡Que lo pases muy bien!',
+        '¡Enhorabuena por el examen!',
+      ],
+    },
+    {
+      title: 'Invitar, aceptar, rechazar',
+      items: [
+        '¿Quieres venir a mi fiesta el sábado?',
+        'Te invito a mi cumpleaños. – ¡Qué bien! Claro que voy.',
+        '¿Qué llevo? – Trae algo de beber o una ensalada.',
+        'Lo siento, no puedo porque … / ¡Qué pena! Ese día tengo …',
+        'Gracias por la invitación, pero …',
+      ],
+    },
+    {
+      title: 'Organizar una fiesta',
+      items: [
+        'elegir la fecha y el lugar',
+        'mandar las invitaciones por WhatsApp',
+        'hacer la compra: bebidas, comida, platos de papel',
+        'decorar la casa con globos y velas',
+        'preparar la música y avisar a los vecinos',
+      ],
+    },
+    {
+      title: 'Grandes fiestas',
+      proCon: {
+        pro: [
+          'mantienen vivas las tradiciones',
+          'unen a la gente',
+          'atraen a turistas y traen dinero',
+        ],
+        con: [
+          'mucha gente, ruido y basura',
+          'demasiado alcohol',
+          'en algunas fiestas sufren los animales',
+          'se desperdicia comida',
+        ],
+      },
+    },
+  ],
+  extraWord: {
+    title: 'Mi fiesta de cumpleaños',
+    lines: [
+      ['El mes pasado cumplí dieciséis años y organicé una', ''],
+      ['fiesta en mi casa. Mis padres se fueron al cine,', ''],
+      ['así que teníamos toda la casa para nosotros. Invité a', ''],
+      ['unos veinte amigos y cada uno tenía que de traer algo', 'de'],
+      ['para comer o beber. Mi mejor amiga, Laura, me la trajo', 'la'],
+      ['una tarta de chocolate con dieciséis velas. Mientras', ''],
+      ['todos cantaban «Cumpleaños feliz», yo me soplé las velas.', 'me'],
+      ['Luego bailamos hasta las dos de la mañana. Era muy', 'muy'],
+      ['una noche fantástica. Sin embargo, a la una alguien llamó', ''],
+      ['a la puerta: era nuestra vecina, que se quejaba del ruido.', ''],
+      ['Le prometimos de bajar la música y ella se fue tranquila.', 'de'],
+      ['Al día siguiente, cuando volvieron mis padres, la casa ya se estaba limpia.', 'se'],
+    ],
+  },
 }
 
 export default unit

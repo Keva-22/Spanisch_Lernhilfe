@@ -150,6 +150,94 @@ const unit: BookUnit = {
     { es: '¡Es el colmo!', de: 'Das ist der Gipfel!', part: 'E' },
     { es: 'ser una vergüenza', de: 'eine Schande sein', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'Cuando era pequeño/-a …',
+      items: [
+        'Cuando era pequeño/-a, vivía en … / jugaba con …',
+        '**Solía** pasar los veranos en casa de mis abuelos.',
+        'Mi juguete favorito era … / Me encantaba …',
+        'Tenía miedo de … / Me ponía nervioso/-a cuando …',
+        'Un día, cuando tenía seis años, … (Imperfecto + Indefinido)',
+      ],
+    },
+    {
+      title: 'Describir a una persona',
+      items: [
+        '**físico**: es alto/-a, bajo/-a, delgado/-a; tiene el pelo largo, rizado, rubio; lleva gafas',
+        '**carácter**: es simpático/-a, tímido/-a, abierto/-a, divertido/-a, cariñoso/-a, egoísta',
+        '**edad**: es joven / mayor, tiene unos cuarenta años',
+        'Se parece a su padre. / Se lleva bien con su hermana.',
+      ],
+    },
+    {
+      title: 'Antes y ahora',
+      table: {
+        head: ['Tema', 'Antes', 'Ahora'],
+        rows: [
+          ['Juegos', 'los niños jugaban en la calle', 'muchos juegan con la consola o el móvil'],
+          ['Comunicación', 'se llamaba por teléfono fijo, se escribían cartas', 'se mandan mensajes y se hacen videollamadas'],
+          ['Familia', 'las familias eran más grandes', 'hay más hijos únicos'],
+          ['Libertad', 'los niños iban solos al colegio', 'muchos padres los llevan en coche'],
+        ],
+      },
+    },
+    {
+      title: 'Los jóvenes de hoy',
+      items: [
+        'pasan mucho tiempo con el móvil y las redes sociales',
+        'les interesan la música, el deporte, la moda y los videojuegos',
+        'muchos se preocupan por el medio ambiente',
+        'tienen más libertad, pero también más presión en el instituto',
+        '**el botellón**: jóvenes que beben alcohol en la calle o en un parque',
+        '**los campamentos de verano**: actividades, deporte y amigos nuevos',
+      ],
+    },
+    {
+      title: 'Crecer hoy',
+      proCon: {
+        pro: [
+          'más información y más posibilidades',
+          'más libertad para elegir',
+          'se puede viajar más',
+          'más tolerancia',
+        ],
+        con: [
+          'mucha presión: notas, redes sociales, aspecto físico',
+          'menos tiempo al aire libre',
+          'el ciberacoso',
+          'menos contacto real con los amigos',
+        ],
+      },
+    },
+    {
+      title: 'Describir una estadística',
+      items: [
+        'La estadística muestra … / Según la encuesta, …',
+        'El 45 % de los jóvenes … / La mayoría de … / Solo el 10 % …',
+        'En primer lugar está …, seguido de …',
+        'Más chicas que chicos …',
+        'Lo que más me sorprende es …',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Los veranos en el pueblo',
+    lines: [
+      ['Cuando era pequeña, solía pasar los veranos en el pueblo', ''],
+      ['de mis abuelos, en la Galicia. Mi abuela era una mujer', 'la'],
+      ['muy alegre que siempre llevaba un delantal de azul.', 'de'],
+      ['Por las mañanas yo la ayudaba en el huerto y por', ''],
+      ['las tardes jugaba con mis primos en el río. No había', ''],
+      ['ni la tele ni internet, pero nunca nos aburríamos.', 'la'],
+      ['Un día, cuando tenía ocho años, me caí de un árbol', ''],
+      ['y me rompí el brazo. Mi abuelo me llevó al hospital,', ''],
+      ['que estaba a muy lejos del pueblo. Todos estábamos', 'a'],
+      ['muy preocupados, pero el médico dijo que no era grave.', ''],
+      ['Hoy mi abuela tiene ya noventa años y todavía se vive', 'se'],
+      ['en el mismo pueblo. ¡Me encanta de visitarla siempre que puedo!', 'de'],
+    ],
+  },
 }
 
 export default unit

@@ -127,6 +127,93 @@ const unit: BookUnit = {
     { es: 'la temática', de: 'die Thematik', part: 'E' },
     { es: 'personalmente (adv.)', de: 'persönlich', part: 'E' },
   ],
+  topics: [
+    {
+      title: 'Tiempo libre',
+      items: [
+        'quedar con amigos, salir de fiesta, ir al cine',
+        'navegar por internet, jugar a videojuegos, ver series',
+        'leer, tocar la guitarra, pintar, hacer fotos',
+        'hacer voluntariado, ir a clases de baile',
+        'no hacer nada, descansar, dormir mucho',
+      ],
+    },
+    {
+      title: 'Deportes',
+      items: [
+        '**jugar al** fútbol / baloncesto / tenis / hockey',
+        '**hacer** deporte / yoga / escalada / senderismo',
+        'montar en bici, nadar, correr, esquiar, patinar',
+        'entrenar dos veces a la semana, ganar / perder un partido',
+        'Juego al tenis **desde hace** tres años. / Empecé a esquiar **hace** diez años.',
+      ],
+    },
+    {
+      title: 'Hacer deporte',
+      proCon: {
+        pro: [
+          'es bueno para la salud y el corazón',
+          'ayuda contra el estrés',
+          'se hacen amigos',
+          'se aprende a trabajar en equipo',
+          'se duerme mejor',
+        ],
+        con: [
+          'riesgo de lesiones',
+          'algunos deportes son muy caros',
+          'mucha presión en las competiciones',
+          'quita tiempo para estudiar',
+        ],
+      },
+    },
+    {
+      title: 'Las tareas de casa',
+      items: [
+        'hacer la cama, poner / quitar la mesa, fregar los platos',
+        'poner la lavadora, tender la ropa, planchar',
+        'pasar la aspiradora, limpiar el baño, sacar la basura',
+        'hacer la compra, cocinar, cuidar a los hermanos pequeños',
+        'Hoy **me toca** sacar la basura. – Mañana **te toca** a ti.',
+      ],
+    },
+    {
+      title: '¿Quién hace qué en casa?',
+      items: [
+        'En mi casa todos ayudan. / Casi todo lo hace mi madre.',
+        'Las tareas se deben repartir de forma justa.',
+        'Un plan de limpieza ayuda a evitar discusiones.',
+        'Los jóvenes también tienen que ayudar en casa porque …',
+        'Lo que menos me gusta es planchar.',
+      ],
+    },
+    {
+      title: 'Dar tu opinión',
+      items: [
+        'Para mí, lo más importante es …',
+        'En mi opinión, … / Creo que …',
+        'Estoy de acuerdo / No estoy de acuerdo con …',
+        'Prefiero … a …',
+        'Me parece bien / mal porque …',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Un sábado diferente',
+    lines: [
+      ['Juego al hockey desde hace seis años y casi todos', ''],
+      ['los sábados tengo un partido. Pero el sábado pasado', ''],
+      ['fue diferente: mi madre me dijo que tenía que', ''],
+      ['de ayudar en casa porque por la tarde venían mis abuelos.', 'de'],
+      ['Primero pasé la aspiradora y después me limpié el baño,', 'me'],
+      ['mientras mi hermano fregaba los platos y sacaba', ''],
+      ['la basura. A las doce sonó mi móvil: era mi entrenador.', ''],
+      ['Me preguntó si podía a jugar por la tarde, porque', 'a'],
+      ['faltaban dos jugadores. Mi madre no le estaba muy contenta,', 'le'],
+      ['pero al final me dejó ir. Jugamos muy mucho bien y', 'mucho'],
+      ['ganamos por cuatro a dos. Cuando volví a casa, mis abuelos', ''],
+      ['ya se estaban allí y celebramos la victoria con una tarta.', 'se'],
+    ],
+  },
 }
 
 export default unit
