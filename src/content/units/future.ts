@@ -120,7 +120,7 @@ const unit: Unit = {
           items: [
             '**Zukunft, Vorhersagen:** *En 2050 los coches serán eléctricos. Mañana lloverá en Salzburgo.*',
             '**Versprechen, Vorsätze:** *Te llamaré mañana. El año que viene haré más deporte.*',
-            '**Vermutung** über die Gegenwart (= „wohl"): *¿Qué hora es? – Serán las diez.* · *Ana no contesta. Estará en el entrenamiento.*',
+            '**Vermutung** über die Gegenwart (= „wohl“): *¿Qué hora es? – Serán las diez.* · *Ana no contesta. Estará en el entrenamiento.*',
             '**Bedingung:** *si* + Presente → Futuro: *Si entrenas mucho, ganarás el partido.*',
           ],
         },
@@ -188,10 +188,10 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch: „werden" + Infinitiv (zwei Wörter). Spanisch: **ein** Wort: *viajaré* = ich werde reisen.',
-            'Deutsch nimmt für die Zukunft oft das Präsens: „Morgen regnet es." Vorhersagen stehen im Spanischen typisch im Futuro: *Mañana lloverá.*',
-            'Vermutung: „Sie ist **wohl** zu Hause." → *Estará en casa.* Das Futuro allein drückt das „wohl" aus.',
-            '„Wenn" im Sinn von „sobald" heißt *cuando* + Subjuntivo, nicht Futuro: *Cuando tenga 18 años, …* (→ 7.11).',
+            'Deutsch: „werden“ + Infinitiv (zwei Wörter). Spanisch: **ein** Wort: *viajaré* = ich werde reisen.',
+            'Deutsch nimmt für die Zukunft oft das Präsens: „Morgen regnet es.“ Vorhersagen stehen im Spanischen typisch im Futuro: *Mañana lloverá.*',
+            'Vermutung: „Sie ist **wohl** zu Hause.“ → *Estará en casa.* Das Futuro allein drückt das „wohl“ aus.',
+            '„Wenn“ im Sinn von „sobald“ heißt *cuando* + Subjuntivo, nicht Futuro: *Cuando tenga 18 años, …* (→ 7.11).',
           ],
         },
       ],
@@ -674,7 +674,7 @@ const unit: Unit = {
     {
       id: 'future-h1',
       level: 'hard',
-      instruction: 'Vermutung („wohl"): Setze das Verb im Futuro simple ein.',
+      instruction: 'Vermutung („wohl“): Setze das Verb im Futuro simple ein.',
       tasks: [
         {
           type: 'gap',
@@ -765,7 +765,7 @@ const unit: Unit = {
             'Viajaremos a España el año que viene.',
             'Viajaremos a España el próximo año.',
           ],
-          reason: '„nächstes Jahr" → *el año que viene*; „werden fahren" → *iremos / viajaremos*.',
+          reason: '„nächstes Jahr“ → *el año que viene*; „werden fahren“ → *iremos / viajaremos*.',
         },
         {
           type: 'translate',
@@ -782,7 +782,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Sie wird wohl im Fitnessstudio sein.',
           answers: ['Estará en el gimnasio.'],
-          reason: 'Vermutung → Futuro: *estará* (ohne extra Wort für „wohl").',
+          reason: 'Vermutung → Futuro: *estará* (ohne extra Wort für „wohl“).',
         },
         {
           type: 'translate',

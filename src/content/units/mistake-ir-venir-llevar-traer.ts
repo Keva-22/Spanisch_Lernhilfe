@@ -41,7 +41,7 @@ const unit: Unit = {
       blocks: [
         {
           type: 'text',
-          text: 'Im Deutschen sagst du „kommen" auch, wenn du **zu jemand anderem** gehst: „Ich komme zu dir", „Ich komme schon!". Und „bringen/mitbringen" passt für beide Richtungen. Im Spanischen entscheidet der **Standpunkt des Sprechers**: Geht es **hierher** (wo ich bin) oder **dorthin** (wo ich nicht bin)?',
+          text: 'Im Deutschen sagst du „kommen“ auch, wenn du **zu jemand anderem** gehst: „Ich komme zu dir“, „Ich komme schon!“. Und „bringen/mitbringen“ passt für beide Richtungen. Im Spanischen entscheidet der **Standpunkt des Sprechers**: Geht es **hierher** (wo ich bin) oder **dorthin** (wo ich nicht bin)?',
         },
         {
           type: 'table',
@@ -67,11 +67,11 @@ const unit: Unit = {
         },
         {
           type: 'warning',
-          text: '„Ich komme schon!" heißt nicht ~~¡Ya vengo!~~ → *¡Ya voy!* Du gehst ja zu der Person, die dich ruft.',
+          text: '„Ich komme schon!“ heißt nicht ~~¡Ya vengo!~~ → *¡Ya voy!* Du gehst ja zu der Person, die dich ruft.',
         },
         {
           type: 'warning',
-          text: '„Ich komme morgen zu dir." → ~~Mañana vengo a tu casa.~~ → *Mañana voy a tu casa.*',
+          text: '„Ich komme morgen zu dir.“ → ~~Mañana vengo a tu casa.~~ → *Mañana voy a tu casa.*',
         },
       ],
     },
@@ -89,7 +89,7 @@ const unit: Unit = {
         },
         {
           type: 'warning',
-          text: '„Was soll ich zu deiner Party mitbringen?" → ~~¿Qué traigo a tu fiesta?~~ → *¿Qué llevo a tu fiesta?* Die Gastgeberin sagt aber: *Trae algo de beber.*',
+          text: '„Was soll ich zu deiner Party mitbringen?“ → ~~¿Qué traigo a tu fiesta?~~ → *¿Qué llevo a tu fiesta?* Die Gastgeberin sagt aber: *Trae algo de beber.*',
         },
         {
           type: 'tip',
@@ -136,7 +136,7 @@ const unit: Unit = {
 
   examples: [
     { es: '¡Ven aquí, Toby!', de: 'Komm her, Toby!' },
-    { es: '—¡A cenar! —¡Ya voy!', de: '„Essen!" – „Ich komme schon!"' },
+    { es: '—¡A cenar! —¡Ya voy!', de: '„Essen!“ – „Ich komme schon!“' },
     { es: 'Esta tarde voy a tu casa.', de: 'Heute Nachmittag komme ich zu dir.' },
     { es: '¿Vienes a mi casa el sábado? Hago una fiesta.', de: 'Kommst du am Samstag zu mir? Ich mache eine Party.' },
     { es: '¿Qué llevo a la fiesta?', de: 'Was soll ich zur Party mitbringen?' },
@@ -191,7 +191,7 @@ const unit: Unit = {
         },
         {
           type: 'choice',
-          prompt: '(Dein Freund fragt: „¿Vienes a mi casa esta tarde?") Sí, ___ a las cinco.',
+          prompt: '(Dein Freund fragt: „¿Vienes a mi casa esta tarde?“) Sí, ___ a las cinco.',
           options: ['voy', 'vengo'],
           answer: 'voy',
           reason: 'Du gehst zu ihm (dorthin) → *ir*.',

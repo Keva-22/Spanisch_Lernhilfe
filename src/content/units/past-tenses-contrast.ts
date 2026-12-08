@@ -39,7 +39,7 @@ const unit: Unit = {
       items: [
         '**Imperfecto = Kulisse** (Wie war es? Was lief gerade?) · **Indefinido = Handlung** (Was ist dann passiert?).',
         '**Unterbrechung:** *Me duchaba* (lief gerade) *cuando sonó el timbre* (passierte).',
-        '**Perfecto oder Indefinido?** Gehört der Zeitraum zu „jetzt" (*hoy, este año*) → Perfecto. Ist er vorbei (*ayer, el lunes*) → Indefinido.',
+        '**Perfecto oder Indefinido?** Gehört der Zeitraum zu „jetzt“ (*hoy, este año*) → Perfecto. Ist er vorbei (*ayer, el lunes*) → Indefinido.',
       ],
     },
   ],
@@ -136,7 +136,7 @@ const unit: Unit = {
         },
         {
           type: 'tip',
-          text: 'Probe: Passt „gerade" oder „immer" dazu? → Imperfecto. Passt „und dann" davor? → Indefinido.',
+          text: 'Probe: Passt „gerade“ oder „immer“ dazu? → Imperfecto. Passt „und dann“ davor? → Indefinido.',
         },
       ],
     },
@@ -158,7 +158,7 @@ const unit: Unit = {
         },
         {
           type: 'text',
-          text: 'Auch „war" hat drei Gesichter: *Hacía buen tiempo.* (Beschreibung) · *Estuvimos dos horas allí.* (begrenzte Dauer) · *Hoy ha sido un día largo.* (Zeitraum noch offen)',
+          text: 'Auch „war“ hat drei Gesichter: *Hacía buen tiempo.* (Beschreibung) · *Estuvimos dos horas allí.* (begrenzte Dauer) · *Hoy ha sido un día largo.* (Zeitraum noch offen)',
         },
       ],
     },
@@ -586,7 +586,7 @@ const unit: Unit = {
           prompt: 'Ya ___ a Pablo antes del viaje. (conocer, yo)',
           options: ['conocía', 'conocí', 'conozco'],
           answer: 'conocía',
-          reason: '„Ich kannte ihn schon" = Zustand → **Imperfecto**.',
+          reason: '„Ich kannte ihn schon“ = Zustand → **Imperfecto**.',
         },
       ],
     },
@@ -772,7 +772,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Warst du schon einmal in Spanien?',
           answers: ['¿Has estado alguna vez en España?', '¿Alguna vez has estado en España?', '¿Has estado en España alguna vez?'],
-          reason: '„schon einmal" = *alguna vez* → Perfecto.',
+          reason: '„schon einmal“ = *alguna vez* → Perfecto.',
         },
         {
           type: 'translate',

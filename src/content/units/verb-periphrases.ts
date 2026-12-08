@@ -142,9 +142,9 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch nimmt oft ein **Adverb**: „gerade, normalerweise, wieder, immer noch, nicht mehr". Spanisch nimmt ein **Hilfsverb**: *acabar de, soler, volver a, seguir, dejar de*.',
-            '„Ich habe gerade gegessen" steht im Perfekt – *acabar de* aber im **Presente**: *Acabo de comer.*',
-            '„seit drei Jahren": *Llevo tres años jugando.* = *Juego desde hace tres años.* (→ 6.12)',
+            'Deutsch nimmt oft ein **Adverb**: „gerade, normalerweise, wieder, immer noch, nicht mehr“. Spanisch nimmt ein **Hilfsverb**: *acabar de, soler, volver a, seguir, dejar de*.',
+            '„Ich habe gerade gegessen“ steht im Perfekt – *acabar de* aber im **Presente**: *Acabo de comer.*',
+            '„seit drei Jahren“: *Llevo tres años jugando.* = *Juego desde hace tres años.* (→ 6.12)',
           ],
         },
       ],
@@ -158,7 +158,7 @@ const unit: Unit = {
         },
         {
           type: 'warning',
-          text: '„Ich habe gerade gegessen": ~~He acabado de comer~~ (= ich bin mit dem Essen fertig) → *Acabo de comer.*',
+          text: '„Ich habe gerade gegessen“: ~~He acabado de comer~~ (= ich bin mit dem Essen fertig) → *Acabo de comer.*',
         },
         {
           type: 'warning',

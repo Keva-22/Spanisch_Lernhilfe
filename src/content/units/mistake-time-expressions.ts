@@ -2,7 +2,7 @@ import type { Unit } from '../types.ts'
 
 const unit: Unit = {
   id: 'mistake-time-expressions',
-  title: '„seit", „vor", „während"',
+  title: '„seit“, „vor“, „während“',
   subtitle: 'desde oder desde hace? hace oder antes? durante oder mientras?',
   grade: 6,
   area: 'mistakes',
@@ -19,7 +19,7 @@ const unit: Unit = {
       rows: [
         ['~~desde tres años~~', '*desde hace tres años*', 'Zeitspanne (seit wie lange?) → *desde hace*'],
         ['~~desde hace 2019~~', '*desde 2019*', 'Zeitpunkt (seit wann?) → *desde*'],
-        ['~~antes de dos años~~', '*hace dos años*', '„vor" + Zeitspanne → *hace*'],
+        ['~~antes de dos años~~', '*hace dos años*', '„vor“ + Zeitspanne → *hace*'],
         ['~~mientras las vacaciones~~', '*durante las vacaciones*', '*durante* + Nomen'],
         ['~~durante cocinaba~~', '*mientras cocinaba*', '*mientras* + Verb'],
         ['~~He vivido aquí desde hace un año.~~', '*Vivo aquí desde hace un año.*', 'dauert noch an → Presente'],
@@ -33,7 +33,7 @@ const unit: Unit = {
       blocks: [
         {
           type: 'text',
-          text: 'Im Deutschen sagst du „seit" vor einem Zeitpunkt (*seit 2019*) **und** vor einer Zeitspanne (*seit drei Jahren*). Das Spanische unterscheidet: *desde* – *desde hace*. Auch „vor" und „während" haben je zwei spanische Entsprechungen.',
+          text: 'Im Deutschen sagst du „seit“ vor einem Zeitpunkt (*seit 2019*) **und** vor einer Zeitspanne (*seit drei Jahren*). Das Spanische unterscheidet: *desde* – *desde hace*. Auch „vor“ und „während“ haben je zwei spanische Entsprechungen.',
         },
       ],
     },
@@ -50,7 +50,7 @@ const unit: Unit = {
         },
         {
           type: 'text',
-          text: 'Wenn etwas **noch andauert**, steht das Verb wie im Deutschen im **Presente**: *Vivo aquí desde hace tres años.* = „Ich wohne seit drei Jahren hier."',
+          text: 'Wenn etwas **noch andauert**, steht das Verb wie im Deutschen im **Presente**: *Vivo aquí desde hace tres años.* = „Ich wohne seit drei Jahren hier.“',
         },
         {
           type: 'list',
@@ -89,7 +89,7 @@ const unit: Unit = {
           items: [
             '**durante** + Nomen oder Zeitspanne: *durante el partido, durante las vacaciones, durante dos horas*.',
             '**mientras** + konjugiertes Verb: *mientras comíamos, mientras estudio*.',
-            '*mientras que* = „wohingegen": *Yo soy alta, mientras que mi hermano es bajo.*',
+            '*mientras que* = „wohingegen“: *Yo soy alta, mientras que mi hermano es bajo.*',
           ],
         },
       ],
@@ -99,7 +99,7 @@ const unit: Unit = {
       blocks: [
         {
           type: 'tip',
-          text: '**desde** + Punkt (•) · **desde hace** + Strecke (•—•). Kannst du „seit wann?" fragen → *desde*. Passt „seit wie lange?" → *desde hace*.',
+          text: '**desde** + Punkt (•) · **desde hace** + Strecke (•—•). Kannst du „seit wann?“ fragen → *desde*. Passt „seit wie lange?“ → *desde hace*.',
         },
         {
           type: 'tip',
@@ -213,14 +213,14 @@ const unit: Unit = {
           prompt: 'Llegamos a Madrid ___ tres días.',
           options: ['antes', 'hace', 'desde'],
           answer: 'hace',
-          reason: '„vor drei Tagen" → **hace** tres días.',
+          reason: '„vor drei Tagen“ → **hace** tres días.',
         },
         {
           type: 'choice',
           prompt: 'Lávate las manos ___ comer.',
           options: ['antes de', 'hace', 'durante'],
           answer: 'antes de',
-          reason: '„vor dem Essen" → **antes de** + Infinitiv.',
+          reason: '„vor dem Essen“ → **antes de** + Infinitiv.',
         },
         {
           type: 'choice',
@@ -241,7 +241,7 @@ const unit: Unit = {
           prompt: 'Vi a Pablo ___ una semana.',
           options: ['hace', 'antes de', 'durante'],
           answer: 'hace',
-          reason: '„vor einer Woche" → **hace** una semana.',
+          reason: '„vor einer Woche“ → **hace** una semana.',
         },
         {
           type: 'choice',
@@ -262,14 +262,14 @@ const unit: Unit = {
           prompt: '___ de la clase, hablé con la profesora.',
           options: ['Hace', 'Antes', 'Durante'],
           answer: 'Antes',
-          reason: '„vor der Stunde" → **antes de** la clase.',
+          reason: '„vor der Stunde“ → **antes de** la clase.',
         },
         {
           type: 'choice',
           prompt: 'Mi abuela nació ___ ochenta años.',
           options: ['desde hace', 'antes', 'hace'],
           answer: 'hace',
-          reason: '„vor achtzig Jahren" → **hace** ochenta años.',
+          reason: '„vor achtzig Jahren“ → **hace** ochenta años.',
         },
         {
           type: 'choice',
@@ -321,7 +321,7 @@ const unit: Unit = {
           type: 'fix',
           wrong: 'Llegué a Austria antes de dos años.',
           answers: ['Llegué a Austria hace dos años.'],
-          reason: '„vor zwei Jahren" → **hace** dos años.',
+          reason: '„vor zwei Jahren“ → **hace** dos años.',
         },
         {
           type: 'fix',
@@ -339,25 +339,25 @@ const unit: Unit = {
           type: 'fix',
           wrong: 'He vivido aquí desde hace un año.',
           answers: ['Vivo aquí desde hace un año.'],
-          reason: 'dauert noch an → **Presente** (wie „ich wohne").',
+          reason: 'dauert noch an → **Presente** (wie „ich wohne“).',
         },
         {
           type: 'fix',
           wrong: 'Vi esa película desde hace dos semanas.',
           answers: ['Vi esa película hace dos semanas.'],
-          reason: 'abgeschlossen, „vor zwei Wochen" → **hace**.',
+          reason: 'abgeschlossen, „vor zwei Wochen“ → **hace**.',
         },
         {
           type: 'fix',
           wrong: 'Mi hermana estudia en Viena hace octubre.',
           answers: ['Mi hermana estudia en Viena desde octubre.'],
-          reason: '„seit Oktober" (Zeitpunkt) → **desde**.',
+          reason: '„seit Oktober“ (Zeitpunkt) → **desde**.',
         },
         {
           type: 'fix',
           wrong: '¿Desde hace cuándo tocas la guitarra?',
           answers: ['¿Desde cuándo tocas la guitarra?'],
-          reason: '„Seit wann?" → **¿Desde cuándo?**',
+          reason: '„Seit wann?“ → **¿Desde cuándo?**',
         },
         {
           type: 'fix',
@@ -398,7 +398,7 @@ const unit: Unit = {
             'Hace dos semanas fui a Madrid.',
             'Fui a Madrid hace dos semanas.',
           ],
-          reason: '„vor" + Zeitspanne → *hace*, dazu Indefinido.',
+          reason: '„vor“ + Zeitspanne → *hace*, dazu Indefinido.',
         },
         {
           type: 'translate',
@@ -416,7 +416,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Seit wann wohnst du hier?',
           answers: ['¿Desde cuándo vives aquí?'],
-          reason: '„Seit wann?" → *¿Desde cuándo?* + Presente.',
+          reason: '„Seit wann?“ → *¿Desde cuándo?* + Presente.',
         },
         {
           type: 'translate',

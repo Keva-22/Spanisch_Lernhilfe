@@ -153,11 +153,11 @@ const unit: Unit = {
         },
         {
           type: 'text',
-          text: '**cuando + Imperfecto** bedeutet „als (in der Zeit, als …)" oder „immer wenn": *Cuando era pequeña, vivía en Graz.* · *Cuando llovía, nos quedábamos en casa.* Geht es um **einen Moment**, steht das Indefinido: *Cuando llegué, todos dormían.*',
+          text: '**cuando + Imperfecto** bedeutet „als (in der Zeit, als …)“ oder „immer wenn“: *Cuando era pequeña, vivía en Graz.* · *Cuando llovía, nos quedábamos en casa.* Geht es um **einen Moment**, steht das Indefinido: *Cuando llegué, todos dormían.*',
         },
         {
           type: 'text',
-          text: '**soler** im Imperfecto + Infinitiv heißt „normalerweise, früher immer": *Solía ir al instituto en bici.* (mehr dazu in Einheit 7.7)',
+          text: '**soler** im Imperfecto + Infinitiv heißt „normalerweise, früher immer“: *Solía ir al instituto en bici.* (mehr dazu in Einheit 7.7)',
         },
       ],
     },
@@ -166,7 +166,7 @@ const unit: Unit = {
       blocks: [
         {
           type: 'text',
-          text: 'Im Deutschen erzählst du meistens im Perfekt („ich habe gespielt") oder im Präteritum („ich spielte") – egal, ob etwas einmal oder immer wieder passiert ist. Im Spanischen musst du dich entscheiden:',
+          text: 'Im Deutschen erzählst du meistens im Perfekt („ich habe gespielt“) oder im Präteritum („ich spielte“) – egal, ob etwas einmal oder immer wieder passiert ist. Im Spanischen musst du dich entscheiden:',
         },
         {
           type: 'table',
@@ -180,7 +180,7 @@ const unit: Unit = {
         },
         {
           type: 'tip',
-          text: 'Achtung bei „war": *era* (Eigenschaft), *estaba* (Zustand, Ort), *había* (es gab) – alle drei im Imperfecto. Ein abgeschlossenes „war" (*fue, estuvo*) übst du in Einheit 6.4.',
+          text: 'Achtung bei „war“: *era* (Eigenschaft), *estaba* (Zustand, Ort), *había* (es gab) – alle drei im Imperfecto. Ein abgeschlossenes „war“ (*fue, estuvo*) übst du in Einheit 6.4.',
         },
       ],
     },
@@ -209,7 +209,7 @@ const unit: Unit = {
         },
         {
           type: 'warning',
-          text: '„Als ich klein war" heißt *cuando era pequeño/-a*, nicht ~~cuando fui pequeño~~.',
+          text: '„Als ich klein war“ heißt *cuando era pequeño/-a*, nicht ~~cuando fui pequeño~~.',
         },
       ],
     },
@@ -564,7 +564,7 @@ const unit: Unit = {
           prompt: 'Cuando ___ pequeña, vivía en Viena. (ser, yo)',
           options: ['fui', 'soy', 'era', 'sería'],
           answer: 'era',
-          reason: '„Als ich klein war" → **era**.',
+          reason: '„Als ich klein war“ → **era**.',
         },
         {
           type: 'choice',
@@ -655,7 +655,7 @@ const unit: Unit = {
           words: ['en', 'mi', 'pueblo', 'no', 'había', 'cine'],
           answers: ['no había cine en mi pueblo'],
           de: 'In meinem Dorf gab es kein Kino.',
-          reason: '„es gab" → *había*; *no* steht davor.',
+          reason: '„es gab“ → *había*; *no* steht davor.',
         },
         {
           type: 'order',
@@ -696,7 +696,7 @@ const unit: Unit = {
           type: 'fix',
           wrong: 'Cuando fui pequeño, vivía en Innsbruck.',
           answers: ['Cuando era pequeño, vivía en Innsbruck.'],
-          reason: '„Als ich klein war" = Beschreibung → **era**.',
+          reason: '„Als ich klein war“ = Beschreibung → **era**.',
         },
         {
           type: 'fix',
@@ -782,7 +782,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Es gab viele Leute.',
           answers: ['Había mucha gente.', 'Había muchas personas.'],
-          reason: '„es gab" → **había**; *la gente* ist Singular: *mucha gente*.',
+          reason: '„es gab“ → **había**; *la gente* ist Singular: *mucha gente*.',
         },
         {
           type: 'translate',
@@ -841,7 +841,7 @@ const unit: Unit = {
           text: 'Cuando ___ pequeña, Lucía tenía miedo de la oscuridad.',
           hint: 'ser',
           answers: ['era'],
-          reason: '„Als sie klein war" → Beschreibung → **era**.',
+          reason: '„Als sie klein war“ → Beschreibung → **era**.',
         },
         {
           type: 'gap',
@@ -965,7 +965,7 @@ const unit: Unit = {
       instruction: 'Finde den Fehler und korrigiere den Satz.',
       wrong: 'Cuando fui pequeña, tenía un gato.',
       answers: ['Cuando era pequeña, tenía un gato.'],
-      reason: '„Als ich klein war" → **era**.',
+      reason: '„Als ich klein war“ → **era**.',
     },
     {
       type: 'fix',

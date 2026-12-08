@@ -145,8 +145,8 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch verkleinert mit „-chen/-lein" und macht daraus ein Neutrum: *das* Häuschen. Im Spanischen **bleibt das Genus**: *la casa → la casita*.',
-            'Deutsch: „Ich bin **Österreicher**" (Nomen, groß). Spanisch: *Soy austriaco.* – ein Adjektiv, klein geschrieben.',
+            'Deutsch verkleinert mit „-chen/-lein“ und macht daraus ein Neutrum: *das* Häuschen. Im Spanischen **bleibt das Genus**: *la casa → la casita*.',
+            'Deutsch: „Ich bin **Österreicher**“ (Nomen, groß). Spanisch: *Soy austriaco.* – ein Adjektiv, klein geschrieben.',
             'Deutsch hat oft keine Wörter für Stadtbewohner – Spanisch schon: *madrileño, porteño, limeño*.',
           ],
         },
@@ -196,7 +196,7 @@ const unit: Unit = {
     { es: 'El perrito de Lucía es muy juguetón.', de: 'Lucías Hündchen ist sehr verspielt.' },
     { es: 'Frida Kahlo fue una pintora mexicana.', de: 'Frida Kahlo war eine mexikanische Malerin.' },
     { es: 'Mis vecinos son costarricenses.', de: 'Meine Nachbarn sind Costa-Ricaner.' },
-    { es: 'Los porteños son los habitantes de Buenos Aires.', de: 'Die „Porteños" sind die Einwohner von Buenos Aires.' },
+    { es: 'Los porteños son los habitantes de Buenos Aires.', de: 'Die „Porteños“ sind die Einwohner von Buenos Aires.' },
     { es: 'Me encanta la comida peruana.', de: 'Ich liebe das peruanische Essen.' },
     { es: 'Mi profesora de francés es francesa.', de: 'Meine Französischlehrerin ist Französin.' },
     { es: 'Somos austriacos, pero vivimos en Madrid.', de: 'Wir sind Österreicher, aber wir wohnen in Madrid.' },
@@ -650,7 +650,7 @@ const unit: Unit = {
             'Mis abuelos tienen una casa pequeña en el campo.',
             'Mis abuelos tienen una pequeña casa en el campo.',
           ],
-          reason: '„Häuschen" → *casita*; „auf dem Land" → *en el campo*.',
+          reason: '„Häuschen“ → *casita*; „auf dem Land“ → *en el campo*.',
         },
         {
           type: 'translate',
@@ -663,7 +663,7 @@ const unit: Unit = {
             'Quisiera un poco de agua.',
             'Me gustaría un poco de agua.',
           ],
-          reason: '„Ich hätte gern" → *quería / me gustaría*; „ein bisschen" → *un poquito* (höflich) oder *un poco*.',
+          reason: '„Ich hätte gern“ → *quería / me gustaría*; „ein bisschen“ → *un poquito* (höflich) oder *un poco*.',
         },
         {
           type: 'translate',
@@ -687,7 +687,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Mein kleiner Bruder hat ein Hündchen.',
           answers: ['Mi hermanito tiene un perrito.', 'Mi hermano pequeño tiene un perrito.', 'Mi hermano menor tiene un perrito.'],
-          reason: '„kleiner Bruder" → *hermanito* (oder *hermano pequeño*), „Hündchen" → *perrito*.',
+          reason: '„kleiner Bruder“ → *hermanito* (oder *hermano pequeño*), „Hündchen“ → *perrito*.',
         },
         {
           type: 'translate',

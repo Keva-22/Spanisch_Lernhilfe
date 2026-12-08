@@ -157,9 +157,9 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch: Die Verbform bleibt gleich: „Sprich!" – „Sprich nicht!". Spanisch: **andere Form**: *¡Habla!* – *¡No hables!*',
-            'Deutsch: „nicht" steht hinten. Spanisch: *no* steht ganz vorne, noch vor den Pronomen: *¡No me lo digas!*',
-            '„kein/keine": „Trink keinen Kaffee!" → *¡No bebas café!*',
+            'Deutsch: Die Verbform bleibt gleich: „Sprich!“ – „Sprich nicht!“. Spanisch: **andere Form**: *¡Habla!* – *¡No hables!*',
+            'Deutsch: „nicht“ steht hinten. Spanisch: *no* steht ganz vorne, noch vor den Pronomen: *¡No me lo digas!*',
+            '„kein/keine“: „Trink keinen Kaffee!“ → *¡No bebas café!*',
           ],
         },
       ],

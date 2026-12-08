@@ -109,7 +109,7 @@ const unit: Unit = {
             '**Ratschlag:** *Deberías dormir más.* · *Yo que tú / Yo en tu lugar, hablaría con ella.*',
             '**Vorschlag:** *Podríamos ir al cine.*',
             '**Vorstellung** (nur gedacht): *Con más dinero, viajaría por el mundo.* · *Sería genial.*',
-            '**Vermutung über die Vergangenheit** (= „wohl"): *¿Qué hora era? – Serían las dos.*',
+            '**Vermutung über die Vergangenheit** (= „wohl“): *¿Qué hora era? – Serían las dos.*',
             '**Zukunft aus Sicht der Vergangenheit:** *Dijo que vendría.* (→ indirekte Rede, 8.1)',
           ],
         },
@@ -134,9 +134,9 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch: „würde" + Infinitiv oder Konjunktiv II („hätte, wäre, könnte, sollte"). Spanisch: **ein** Wort: *tendría, sería, podría, debería*.',
-            '„Ich hätte gern einen Kaffee." → *Me gustaría un café.* Im Lokal hörst du auch oft *Quería un café.*',
-            '„Wenn ich Zeit hätte, …" braucht nach *si* den Subjuntivo: *Si tuviera tiempo, …* (→ 8.4). Der Condicional steht nur im Hauptsatz: *…, iría contigo.*',
+            'Deutsch: „würde“ + Infinitiv oder Konjunktiv II („hätte, wäre, könnte, sollte“). Spanisch: **ein** Wort: *tendría, sería, podría, debería*.',
+            '„Ich hätte gern einen Kaffee.“ → *Me gustaría un café.* Im Lokal hörst du auch oft *Quería un café.*',
+            '„Wenn ich Zeit hätte, …“ braucht nach *si* den Subjuntivo: *Si tuviera tiempo, …* (→ 8.4). Der Condicional steht nur im Hauptsatz: *…, iría contigo.*',
           ],
         },
       ],
@@ -150,7 +150,7 @@ const unit: Unit = {
         },
         {
           type: 'warning',
-          text: '„Ich würde gern" heißt nicht ~~Yo gustaría~~ → *Me gustaría* (wie *me gusta*).',
+          text: '„Ich würde gern“ heißt nicht ~~Yo gustaría~~ → *Me gustaría* (wie *me gusta*).',
         },
         {
           type: 'warning',
@@ -158,7 +158,7 @@ const unit: Unit = {
         },
         {
           type: 'warning',
-          text: '„Ich würde gern nach Mexiko fahren": ~~Me gustaba ir a México.~~ (= Früher bin ich gern nach Mexiko gefahren.) → *Me gustaría ir a México.*',
+          text: '„Ich würde gern nach Mexiko fahren“: ~~Me gustaba ir a México.~~ (= Früher bin ich gern nach Mexiko gefahren.) → *Me gustaría ir a México.*',
         },
         {
           type: 'warning',
@@ -342,7 +342,7 @@ const unit: Unit = {
           prompt: '___ genial ir juntos al concierto.',
           options: ['Sería', 'Seríamos', 'Serían', 'Seríais'],
           answer: 'Sería',
-          reason: '„Es wäre …" → **sería** (3. Person Singular).',
+          reason: '„Es wäre …“ → **sería** (3. Person Singular).',
         },
       ],
     },
@@ -530,7 +530,7 @@ const unit: Unit = {
           type: 'fix',
           wrong: 'Yo gustaría ir contigo.',
           answers: ['Me gustaría ir contigo.'],
-          reason: '„Ich würde gern" → **Me gustaría** (wie *me gusta*).',
+          reason: '„Ich würde gern“ → **Me gustaría** (wie *me gusta*).',
         },
         {
           type: 'fix',
@@ -688,7 +688,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Ich würde gern nach Mexiko fahren.',
           answers: ['Me gustaría ir a México.', 'Me gustaría viajar a México.'],
-          reason: '„würde gern" → *me gustaría* + Infinitiv.',
+          reason: '„würde gern“ → *me gustaría* + Infinitiv.',
         },
         {
           type: 'translate',
@@ -724,7 +724,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Es wäre genial, zusammen zu reisen.',
           answers: ['Sería genial viajar juntos.', 'Sería genial viajar juntas.', 'Estaría genial viajar juntos.', 'Estaría genial viajar juntas.'],
-          reason: '„es wäre" → *sería*.',
+          reason: '„es wäre“ → *sería*.',
         },
         {
           type: 'translate',

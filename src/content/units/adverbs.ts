@@ -41,7 +41,7 @@ const unit: Unit = {
       blocks: [
         {
           type: 'text',
-          text: 'Ein Adverb sagt, **wie** etwas passiert. Du bildest es aus der **weiblichen Form** des Adjektivs + **-mente** (wie das deutsche „-weise"):',
+          text: 'Ein Adverb sagt, **wie** etwas passiert. Du bildest es aus der **weiblichen Form** des Adjektivs + **-mente** (wie das deutsche „-weise“):',
         },
         {
           type: 'table',
@@ -135,14 +135,14 @@ const unit: Unit = {
       blocks: [
         {
           type: 'text',
-          text: 'Im Deutschen sehen Adjektiv und Adverb gleich aus: „Er ist **gut**." – „Er spielt **gut**." Im Spanischen musst du unterscheiden: *Es bueno.* – *Juega bien.*',
+          text: 'Im Deutschen sehen Adjektiv und Adverb gleich aus: „Er ist **gut**.“ – „Er spielt **gut**.“ Im Spanischen musst du unterscheiden: *Es bueno.* – *Juega bien.*',
         },
         {
           type: 'list',
           items: [
-            '„schnell" → *rápido* (Adjektiv) oder *rápidamente / rápido* (Adverb).',
-            '„sehr" → *muy* vor Adjektiven, aber *mucho* beim Verb: „Ich mag es sehr." → *Me gusta mucho.*',
-            '„Mir geht es gut." → *Estoy bien.* – nicht ~~Estoy bueno~~ (das heißt umgangssprachlich „Ich sehe gut aus").',
+            '„schnell“ → *rápido* (Adjektiv) oder *rápidamente / rápido* (Adverb).',
+            '„sehr“ → *muy* vor Adjektiven, aber *mucho* beim Verb: „Ich mag es sehr.“ → *Me gusta mucho.*',
+            '„Mir geht es gut.“ → *Estoy bien.* – nicht ~~Estoy bueno~~ (das heißt umgangssprachlich „Ich sehe gut aus“).',
           ],
         },
       ],
@@ -699,7 +699,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Ich mag Musik sehr.',
           answers: ['Me gusta mucho la música.', 'La música me gusta mucho.'],
-          reason: '„sehr" beim Verb → **mucho**.',
+          reason: '„sehr“ beim Verb → **mucho**.',
         },
         {
           type: 'translate',
@@ -718,7 +718,7 @@ const unit: Unit = {
             '¡Habla más lento, por favor!',
             '¡Por favor, habla más lento!',
           ],
-          reason: '„langsamer" = *más despacio* (oder *más lentamente*).',
+          reason: '„langsamer“ = *más despacio* (oder *más lentamente*).',
         },
         {
           type: 'translate',
@@ -733,7 +733,7 @@ const unit: Unit = {
             'Desafortunadamente perdí el autobús.',
             'Por desgracia perdí el autobús.',
           ],
-          reason: '„leider" = *desgraciadamente, lamentablemente, por desgracia*; den Bus verpassen = *perder el autobús*.',
+          reason: '„leider“ = *desgraciadamente, lamentablemente, por desgracia*; den Bus verpassen = *perder el autobús*.',
         },
         {
           type: 'translate',
@@ -746,7 +746,7 @@ const unit: Unit = {
             'Hoy me siento mucho mejor.',
             'Me siento mucho mejor hoy.',
           ],
-          reason: 'Befinden mit *estar*; „viel besser" = **mucho** *mejor*.',
+          reason: 'Befinden mit *estar*; „viel besser“ = **mucho** *mejor*.',
         },
         {
           type: 'translate',

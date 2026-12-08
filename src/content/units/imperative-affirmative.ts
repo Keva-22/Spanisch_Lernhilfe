@@ -93,7 +93,7 @@ const unit: Unit = {
         },
         {
           type: 'tip',
-          text: 'Eselsbrücke: **„Vin Diesel has ten weapons"** → *ven, di, sal, haz, ten, ve, pon, sé*.',
+          text: 'Eselsbrücke: **„Vin Diesel has ten weapons“** → *ven, di, sal, haz, ten, ve, pon, sé*.',
         },
       ],
     },
@@ -121,7 +121,7 @@ const unit: Unit = {
           items: [
             'Rechtschreibung beachten: *busco → busque*, *llego → llegue*, *empiezo → empiece*.',
             'Unregelmäßig: *ser → sea*, *ir → vaya*, *estar → esté*, *dar → dé*, *saber → sepa*.',
-            '**nosotros** („Lass uns …"): *hablemos, comamos, escribamos* – aber *ir → vamos*.',
+            '**nosotros** („Lass uns …“): *hablemos, comamos, escribamos* – aber *ir → vamos*.',
           ],
         },
         {
@@ -185,8 +185,8 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch: „Gib **es mir**!" – drei Wörter. Spanisch: **dámelo** – ein Wort, Pronomen hinten angehängt.',
-            '„Kommen **Sie**!" → *Venga.* Das *usted* lässt du meistens weg; die Form zeigt schon die Höflichkeit.',
+            'Deutsch: „Gib **es mir**!“ – drei Wörter. Spanisch: **dámelo** – ein Wort, Pronomen hinten angehängt.',
+            '„Kommen **Sie**!“ → *Venga.* Das *usted* lässt du meistens weg; die Form zeigt schon die Höflichkeit.',
             'Für eine Gruppe von Freund:innen nimmst du in Spanien *vosotros* (*venid*), für eine formelle Gruppe *ustedes* (*vengan*).',
             'Der **verneinte** Imperativ hat andere Formen: *¡Habla!* – *¡No hables!* (Einheit 7.6).',
           ],
@@ -231,7 +231,7 @@ const unit: Unit = {
         },
         {
           type: 'tip',
-          text: '**Vokaltausch** bei *usted*: *-ar*-Verben bekommen ein *e* (*tome*), *-er/-ir*-Verben ein *a* (*beba, abra*) – „verkehrte Welt".',
+          text: '**Vokaltausch** bei *usted*: *-ar*-Verben bekommen ein *e* (*tome*), *-er/-ir*-Verben ein *a* (*beba, abra*) – „verkehrte Welt“.',
         },
       ],
     },

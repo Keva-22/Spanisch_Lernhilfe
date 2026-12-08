@@ -28,7 +28,7 @@ const unit: Unit = {
     {
       type: 'table',
       caption: 'Unregelmäßig',
-      head: ['yo-Form → Subjuntivo', '„DISHES"'],
+      head: ['yo-Form → Subjuntivo', '„DISHES“'],
       rows: [
         ['*tengo → tenga, hago → haga*', '*dar → dé, ir → vaya*'],
         ['*digo → diga, salgo → salga*', '*ser → sea, haber → haya*'],
@@ -51,7 +51,7 @@ const unit: Unit = {
       blocks: [
         {
           type: 'text',
-          text: 'Der Subjuntivo ist keine neue Zeit, sondern ein **Modus** (eine „Art zu sprechen"). Er zeigt: Das ist (noch) keine Tatsache, sondern etwas Gewünschtes, Erhofftes oder Beabsichtigtes. Meist steht er im Nebensatz nach *que*.',
+          text: 'Der Subjuntivo ist keine neue Zeit, sondern ein **Modus** (eine „Art zu sprechen“). Er zeigt: Das ist (noch) keine Tatsache, sondern etwas Gewünschtes, Erhofftes oder Beabsichtigtes. Meist steht er im Nebensatz nach *que*.',
         },
         {
           type: 'list',
@@ -83,7 +83,7 @@ const unit: Unit = {
         },
         {
           type: 'tip',
-          text: 'Gegenvokal = „verkehrt": *-ar*-Verben bekommen ein *e*, *-er/-ir*-Verben ein *a*.',
+          text: 'Gegenvokal = „verkehrt“: *-ar*-Verben bekommen ein *e*, *-er/-ir*-Verben ein *a*.',
         },
       ],
     },
@@ -217,10 +217,10 @@ const unit: Unit = {
         {
           type: 'list',
           items: [
-            'Deutsch: „Ich will, dass du **kommst**" – ganz normales Verb. Spanisch: *Quiero que vengas* – nach *que* steht der Subjuntivo.',
-            '„hoffentlich" ist ein Adverb. Spanisch: *ojalá* + Subjuntivo: *Ojalá llueva.*',
-            '„damit" → *para que* + Subjuntivo; „um … zu" → *para* + Infinitiv.',
-            '„Soll ich dir helfen?" sagt man auf Spanisch oft mit Subjuntivo: *¿Quieres que te ayude?*',
+            'Deutsch: „Ich will, dass du **kommst**“ – ganz normales Verb. Spanisch: *Quiero que vengas* – nach *que* steht der Subjuntivo.',
+            '„hoffentlich“ ist ein Adverb. Spanisch: *ojalá* + Subjuntivo: *Ojalá llueva.*',
+            '„damit“ → *para que* + Subjuntivo; „um … zu“ → *para* + Infinitiv.',
+            '„Soll ich dir helfen?“ sagt man auf Spanisch oft mit Subjuntivo: *¿Quieres que te ayude?*',
           ],
         },
       ],
@@ -259,11 +259,11 @@ const unit: Unit = {
         },
         {
           type: 'tip',
-          text: '„**DISHES**" sind ganz unregelmäßig: *dar, ir, ser, haber, estar, saber* → *dé, vaya, sea, haya, esté, sepa*.',
+          text: '„**DISHES**“ sind ganz unregelmäßig: *dar, ir, ser, haber, estar, saber* → *dé, vaya, sea, haya, esté, sepa*.',
         },
         {
           type: 'tip',
-          text: '*Ojalá* kommt aus dem Arabischen („so Gott will") – danach steht immer Subjuntivo.',
+          text: '*Ojalá* kommt aus dem Arabischen („so Gott will“) – danach steht immer Subjuntivo.',
         },
       ],
     },
@@ -335,7 +335,7 @@ const unit: Unit = {
           verb: 'ser',
           tense: 'Presente de subjuntivo',
           forms: ['sea', 'seas', 'sea', 'seamos', 'seáis', 'sean'],
-          reason: '„DISHES": *ser* → **sea**.',
+          reason: '„DISHES“: *ser* → **sea**.',
         },
         {
           type: 'table',
@@ -343,7 +343,7 @@ const unit: Unit = {
           tense: 'Presente de subjuntivo',
           forms: ['vaya', 'vayas', 'vaya', 'vayamos', 'vayáis', 'vayan'],
           given: [2],
-          reason: '„DISHES": *ir* → **vaya**.',
+          reason: '„DISHES“: *ir* → **vaya**.',
         },
         {
           type: 'table',
@@ -421,7 +421,7 @@ const unit: Unit = {
           prompt: 'Espero que (vosotros) ___ bien.',
           options: ['estéis', 'estáis', 'seáis', 'estén'],
           answer: 'estéis',
-          reason: '„DISHES": *estar* → *esté*; *vosotros*: **estéis**.',
+          reason: '„DISHES“: *estar* → *esté*; *vosotros*: **estéis**.',
         },
         {
           type: 'choice',
@@ -452,7 +452,7 @@ const unit: Unit = {
         },
         {
           type: 'match',
-          instruction: 'Ordne die „DISHES"-Verben ihrer Subjuntivo-Form (yo) zu.',
+          instruction: 'Ordne die „DISHES“-Verben ihrer Subjuntivo-Form (yo) zu.',
           pairs: [
             ['dar', 'dé'],
             ['ir', 'vaya'],
@@ -505,7 +505,7 @@ const unit: Unit = {
           text: 'Te lo digo para que lo ___.',
           hint: 'saber, tú',
           answers: ['sepas'],
-          reason: '„DISHES": *saber* → **sepas**.',
+          reason: '„DISHES“: *saber* → **sepas**.',
         },
         {
           type: 'gap',
@@ -589,14 +589,14 @@ const unit: Unit = {
           text: 'Estudio mucho para ___ buenas notas.',
           hint: 'sacar, yo',
           answers: ['sacar'],
-          reason: '„um … zu" → *para* + Infinitiv **sacar**.',
+          reason: '„um … zu“ → *para* + Infinitiv **sacar**.',
         },
         {
           type: 'gap',
           text: 'Te ayudo para que ___ buenas notas.',
           hint: 'sacar, tú',
           answers: ['saques'],
-          reason: '„damit" → *para que* + Subjuntivo, *c → qu*: **saques**.',
+          reason: '„damit“ → *para que* + Subjuntivo, *c → qu*: **saques**.',
         },
         {
           type: 'gap',
@@ -624,7 +624,7 @@ const unit: Unit = {
           text: 'Ahorramos dinero para ___ el viaje.',
           hint: 'pagar, nosotros',
           answers: ['pagar'],
-          reason: '„um … zu" → *para* + Infinitiv **pagar**.',
+          reason: '„um … zu“ → *para* + Infinitiv **pagar**.',
         },
       ],
     },
@@ -673,7 +673,7 @@ const unit: Unit = {
           type: 'fix',
           wrong: 'Ojalá sabe la respuesta.',
           answers: ['Ojalá sepa la respuesta.'],
-          reason: '„DISHES": *saber* → **sepa**.',
+          reason: '„DISHES“: *saber* → **sepa**.',
         },
         {
           type: 'fix',
@@ -789,7 +789,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Hoffentlich regnet es nicht.',
           answers: ['Ojalá no llueva.', 'Ojalá que no llueva.'],
-          reason: '„hoffentlich" → *ojalá* + Subjuntivo.',
+          reason: '„hoffentlich“ → *ojalá* + Subjuntivo.',
         },
         {
           type: 'translate',
@@ -807,7 +807,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Soll ich dir helfen?',
           answers: ['¿Quieres que te ayude?'],
-          reason: 'Wörtlich: „Willst du, dass ich dir helfe?" → *¿Quieres que te ayude?*',
+          reason: 'Wörtlich: „Willst du, dass ich dir helfe?“ → *¿Quieres que te ayude?*',
         },
         {
           type: 'translate',
@@ -819,7 +819,7 @@ const unit: Unit = {
           type: 'translate',
           de: 'Ich sage es dir, damit du es weißt.',
           answers: ['Te lo digo para que lo sepas.'],
-          reason: '„damit" → *para que* + Subjuntivo: *sepas*.',
+          reason: '„damit“ → *para que* + Subjuntivo: *sepas*.',
         },
         {
           type: 'translate',
