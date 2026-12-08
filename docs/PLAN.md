@@ -148,10 +148,10 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 7.11 | Subjuntivo in Nebensätzen (*cuando, mientras, hasta que* + Zukunft; Relativsatz) | ZM | B1 | A2 U9 · B1 U2, U4 | `subjunctive-clauses` | ✅ |
 | 8.1 | Indirekte Rede (*dice que … / dijo que …*) | GR | B1 | B1 U1 | `reported-speech` | ✅ |
 | 8.2 | „werden": *ponerse, volverse, hacerse, llegar a ser* | GR | B1 | B1 U5 | `become-verbs` | ✅ |
-| 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
+| 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ✅ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (45 fertig, 2 offen).
+**Umfang:** 47 Einheiten (46 fertig, 1 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
