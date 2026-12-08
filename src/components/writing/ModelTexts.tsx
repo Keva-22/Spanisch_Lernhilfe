@@ -70,6 +70,7 @@ export default function ModelTexts({ t }: { t: TextType }) {
   const color = unit?.color ?? '#2f6f8f'
   const style = { '--uc': color, '--uc-ink': textOn(color) } as CSSProperties
   const words = countWords(m.body.map((b) => b[1]).join(' '))
+  const charts = models.some((x) => x.chart)
 
   return (
     <div className="sec">
@@ -121,7 +122,9 @@ export default function ModelTexts({ t }: { t: TextType }) {
           {m.chart ? (
             <Chart chart={m.chart} />
           ) : (
-            <p className="lead">Ohne Statistik: Absatz 2 erklärt die Begriffe, statt eine Grafik zu beschreiben.</p>
+            charts && (
+              <p className="lead">Ohne Statistik: Absatz 2 erklärt die Begriffe, statt eine Grafik zu beschreiben.</p>
+            )
           )}
         </div>
         <div className="paper" lang="es">

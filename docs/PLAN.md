@@ -156,14 +156,15 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 
 | Nr. | Textsorte | Buch | Wörter | ID | Status |
 |---|---|---|---|---|---|
-| T1 | E-Mail (informell und formell) | A2 ¡Prep! 2 | 180–220 | `email` | ✅ |
-| T2 | Blogeintrag | – | 180–220 | `blog-post` | ☐ |
-| T3 | Artikel | A2 ¡Prep! 3 | 180–220 | `article` | ☐ |
+| T1 | E-Mail (informell und formell) | A2+ ¡Prep! 2 | 125–175 | `email` | ✅ |
+| T2 | Blogeintrag (eigener Beitrag und Kommentar) | A2+ ¡Prep! 1 | 130–170 | `blog-post` | ✅ |
+| T3 | Artikel | A2+ ¡Prep! 3 | 150–200 | `article` | ✅ |
 | T4 | Informe / Bericht (mit und ohne Statistik) | B1 ¡Prep! 1 | 180–220 | `report` | ✅ |
-| T5 | Kommentar (Meinung zu einem Text/Thema) | – | 180–220 | `comment` | ☐ |
+| T5 | Kommentar (Meinung zu einem Text/Thema) | B1 (Phase 4) | 180–220 | `comment` | ☐ |
 
 Jede Textsorte: Aufbau (antippbare Teile → Redemittel), Mustertexte, Schreibtrainer mit Wortzahl und Checks.
-T1 wird um die formelle E-Mail ergänzt; T4 übernimmt Aufbau, Mustertexte und Checks aus der Vorlage.
+Wortzahlen nach den ¡Preparémonos!-Seiten der Bücher; der Schreibtrainer zählt Kopf, Anrede und Gruß mit, daher etwas Spielraum.
+T4 übernimmt Aufbau, Mustertexte und Checks aus der Vorlage; T5 kommt mit dem B1-Band (Phase 4).
 
 ### Wortfelder (eigene Themenlisten, Band-Umschalter „Wortfelder")
 

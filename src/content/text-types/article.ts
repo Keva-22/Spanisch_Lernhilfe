@@ -1,0 +1,232 @@
+import type { TextType } from '../types.ts'
+
+// Aufbau nach ¡Preparémonos! 3 (A2+): Titel, Einstieg, Punkt 1–3, Resumen. Mustertexte selbst geschrieben.
+const textType: TextType = {
+  id: 'article',
+  title: 'Artikel',
+  grade: 7,
+  cefr: 'A2/B1',
+  order: 3,
+  description:
+    'Artikel für eine Schüler- oder Jugendzeitschrift: mit Titel, einem Einstieg, der neugierig macht, drei Absätzen zu den Punkten der Aufgabe und einer Zusammenfassung. Sachlicher als ein Blog, aber lebendig. Umfang 150–200 Wörter.',
+  structure: [
+    {
+      part: 'Titel',
+      goal: 'kurz, macht neugierig',
+      tip: 'Eine Frage, ein Ausruf oder ein Wortspiel – kein ganzer Satz mit Punkt. Den Titel nie vergessen: Die Aufgabe verlangt ihn.',
+      phrases: [
+        { es: '¿Podemos vivir sin el móvil?', de: 'Können wir ohne Handy leben?' },
+        { es: '¿Hablas espanglish?', de: 'Sprichst du Spanglish?' },
+        { es: 'Ni estudio ni trabajo… ¿y ahora qué?', de: 'Weder Schule noch Arbeit … und jetzt?' },
+      ],
+    },
+    {
+      part: 'Einleitung',
+      goal: 'Interesse wecken',
+      tip: 'Drei Möglichkeiten: **rhetorische Frage**, **auffälliges Beispiel** oder **Behauptung**. Danach sagen, worum es geht.',
+      phrases: [
+        { es: '¿Os habéis preguntado alguna vez …?', de: 'Habt ihr euch schon einmal gefragt …?' },
+        { es: '¿Cómo sería nuestra vida sin …?', de: 'Wie wäre unser Leben ohne …?' },
+        { es: 'Javier tiene 22 años y …', de: 'Javier ist 22 Jahre alt und … (Beispiel)' },
+        { es: 'Mucha gente dice que …', de: 'Viele Leute sagen, dass …' },
+        { es: 'En este artículo os presento …', de: 'In diesem Artikel stelle ich euch … vor.' },
+      ],
+    },
+    {
+      part: 'Punkt 1 der Aufgabe',
+      goal: 'z. B. erklären, informieren',
+      tip: 'Ideen ordnen: *en primer lugar*, *antes – ahora*. Begriffe erklären mit *es decir*.',
+      phrases: [
+        { es: 'En primer lugar, …', de: 'Erstens / Zuerst …' },
+        { es: 'Antes … Ahora, en cambio, …', de: 'Früher … Heute hingegen …' },
+        { es: 'Hoy en día …', de: 'Heutzutage …' },
+        { es: 'A estos jóvenes se les llama …', de: 'Diese Jugendlichen nennt man …' },
+        { es: '…, es decir, …', de: '…, das heißt …' },
+      ],
+    },
+    {
+      part: 'Punkt 2 der Aufgabe',
+      goal: 'z. B. beschreiben, Beispiele',
+      tip: 'Ideen hinzufügen: *además*, *no solo … sino también*, *otro aspecto es …*',
+      phrases: [
+        { es: 'No solo …, sino también …', de: 'Nicht nur …, sondern auch …' },
+        { es: 'Además, …', de: 'Außerdem …' },
+        { es: 'Otro aspecto importante es …', de: 'Ein weiterer wichtiger Aspekt ist …' },
+        { es: 'En segundo lugar, …', de: 'Zweitens …' },
+        { es: 'Un ejemplo famoso es …', de: 'Ein bekanntes Beispiel ist …' },
+      ],
+    },
+    {
+      part: 'Punkt 3 der Aufgabe',
+      goal: 'z. B. Probleme, Vor- und Nachteile',
+      tip: 'Gegensätze zeigen: *por una parte … por otra parte*, *mientras que*. Umformulieren: *en otras palabras*, *mejor dicho*.',
+      phrases: [
+        { es: 'Por una parte …, por otra parte …', de: 'Einerseits …, andererseits …' },
+        { es: 'Otro problema es que …', de: 'Ein anderes Problem ist, dass …' },
+        { es: '…, mientras que …', de: '…, während …' },
+        { es: 'En otras palabras, … / Mejor dicho, …', de: 'Mit anderen Worten … / Besser gesagt …' },
+        { es: '¿Qué se puede hacer?', de: 'Was kann man tun?' },
+      ],
+    },
+    {
+      part: 'Zusammenfassung',
+      goal: 'Resumen · Fazit',
+      tip: 'Das Wichtigste in ein, zwei Sätzen, dazu deine Meinung oder eine Frage an die Leser:innen. Keine neuen Argumente.',
+      phrases: [
+        { es: 'En resumen, se puede decir que …', de: 'Zusammenfassend kann man sagen, dass …' },
+        { es: 'En conclusión, …', de: 'Abschließend …' },
+        { es: 'Por eso, tenemos que + Infinitiv', de: 'Deshalb müssen wir …' },
+        { es: '¿Y vosotros? ¿Qué pensáis?', de: 'Und ihr? Was denkt ihr?' },
+      ],
+    },
+  ],
+  phrases: [
+    {
+      title: 'Ideen ordnen',
+      items: [
+        { es: 'primero', de: 'zuerst' },
+        { es: 'en primer lugar / en segundo lugar', de: 'erstens / zweitens' },
+        { es: 'por último', de: 'zuletzt, schließlich' },
+        { es: 'antes … ahora …', de: 'früher … heute …' },
+      ],
+    },
+    {
+      title: 'Ideen hinzufügen',
+      items: [
+        { es: 'no solo …, sino también …', de: 'nicht nur …, sondern auch …' },
+        { es: 'además', de: 'außerdem' },
+        { es: 'otro aspecto es …', de: 'ein weiterer Aspekt ist …' },
+        { es: 'otro problema es …', de: 'ein anderes Problem ist …' },
+      ],
+    },
+    {
+      title: 'Gegensätze zeigen',
+      items: [
+        { es: 'pero', de: 'aber' },
+        { es: 'por una parte … por otra parte …', de: 'einerseits … andererseits …' },
+        { es: 'mientras (que)', de: 'während' },
+        { es: 'en cambio', de: 'hingegen' },
+        { es: 'sin embargo', de: 'jedoch' },
+      ],
+    },
+    {
+      title: 'Umformulieren & zusammenfassen',
+      items: [
+        { es: 'en otras palabras', de: 'mit anderen Worten' },
+        { es: 'mejor dicho', de: 'besser gesagt' },
+        { es: 'es decir', de: 'das heißt' },
+        { es: 'en resumen, se puede decir que …', de: 'zusammenfassend kann man sagen, dass …' },
+      ],
+    },
+  ],
+  models: [
+    {
+      title: '¿Quién ve todavía la tele?',
+      unit: 'a2p-u7',
+      task: 'La revista de tu instituto prepara un número sobre los medios. Escribe un artículo y ponle un título.',
+      points: [
+        'explicar cómo ven la tele los jóvenes hoy en día',
+        'describir una serie o un programa popular',
+        'comentar las ventajas y los peligros de las plataformas',
+      ],
+      body: [
+        ['¿Quién ve todavía la tele?', '¿Os acordáis de cuando toda la familia veía la tele junta por la noche? Para muchos jóvenes, esa imagen ya es historia.'],
+        ['', 'Antes había pocos canales y todos veían los mismos programas a la misma hora. Ahora, en cambio, la mayoría de los jóvenes ve series en el móvil o en el portátil, cuando quiere y donde quiere.'],
+        ['', 'Entre mis compañeros, una de las series más populares es «Clase 4B», sobre un grupo de amigos en un instituto de Madrid. No solo cuenta historias de amor, sino también problemas reales, como el acoso escolar. Muchos la ven en versión original para aprender español.'],
+        ['', 'Por una parte, las plataformas son muy cómodas y tienen una oferta enorme. Por otra parte, es fácil perder el control: muchos ven tres o cuatro capítulos seguidos y se acuestan muy tarde. Otro problema es que pasamos menos tiempo con la familia. En otras palabras, la tele nos unía y las pantallas nos separan.'],
+        ['', 'En resumen, se puede decir que las series son una forma estupenda de entretenimiento, pero tenemos que usarlas con cabeza. ¿Por qué no volver a ver una película juntos el domingo?'],
+      ],
+      grammar: 'Imperfecto – Presente (antes había … ahora ve) · Objektpronomen (la ven, usarlas) · rhetorische Frage als Einstieg',
+    },
+    {
+      title: '¿Hablas espanglish?',
+      unit: 'a2p-u8',
+      task: 'Una revista juvenil en español busca artículos sobre lenguas y culturas. Escribe un artículo sobre el espanglish y ponle un título.',
+      points: [
+        'explicar qué es el espanglish',
+        'dar ejemplos de palabras en espanglish',
+        'comentar si el espanglish es un peligro para el español',
+      ],
+      body: [
+        ['¿Hablas espanglish?', '«Voy a parquear la troca y te llamo para atrás.» ¿Entendéis esta frase? Millones de personas en Estados Unidos hablan así todos los días.'],
+        ['', 'El espanglish es una mezcla de español e inglés. Lo hablan sobre todo los hijos de inmigrantes latinoamericanos, que crecen con dos lenguas. En casa hablan español, mientras que en el instituto usan el inglés. Por eso, muchas veces cambian de lengua en la misma frase.'],
+        ['', 'Además, crean palabras nuevas a partir del inglés: «parquear» (aparcar), «la troca» (el camión) o «textear» (mandar mensajes). Otro ejemplo famoso es «te llamo para atrás», del inglés «I’ll call you back», en lugar de «te devuelvo la llamada».'],
+        ['', 'Para algunos expertos, el espanglish es un peligro para el español, porque los jóvenes olvidan muchas palabras. Para otros, en cambio, es una lengua viva y creativa que muestra la identidad de dos culturas. En mi opinión, no es un problema si también se aprende bien el español en el colegio.'],
+        ['', 'En resumen, se puede decir que el espanglish es una consecuencia natural de la migración. ¿Y vosotros? ¿Mezcláis también alemán e inglés cuando habláis con vuestros amigos?'],
+      ],
+      grammar: 'Beispiel als Einstieg · mientras que / en cambio (Gegensatz) · Relativsatz (que crecen, que muestra)',
+    },
+    {
+      title: 'Ni estudian ni trabajan',
+      unit: 'a2p-u9',
+      task: 'Tu revista escolar publica una serie de artículos sobre el futuro profesional de los jóvenes. Escribe un artículo y ponle un título.',
+      points: [
+        'explicar quiénes son los «ninis»',
+        'describir por qué hay tantos jóvenes en esta situación',
+        'proponer soluciones',
+      ],
+      body: [
+        ['Ni estudio ni trabajo… ¿y ahora qué?', 'Javier tiene 22 años, vive con sus padres y pasa el día en casa con el móvil. No estudia y tampoco tiene trabajo. Como él hay muchos jóvenes en España.'],
+        ['', 'A estos jóvenes se les llama «ninis», porque ni estudian ni trabajan. Muchos terminaron el instituto, pero no encontraron un empleo. Otros dejaron los estudios y ahora no saben qué hacer.'],
+        ['', 'Hay varias razones. En primer lugar, en España hay mucho paro juvenil y muchas empresas solo ofrecen contratos cortos y mal pagados. En segundo lugar, muchos jóvenes no tienen experiencia, y sin experiencia es difícil conseguir un trabajo. Otro problema es que algunos pierden la motivación después de muchas entrevistas sin éxito.'],
+        ['', '¿Qué se puede hacer? Por una parte, las empresas deberían ofrecer más prácticas para jóvenes. Por otra parte, los institutos tienen que informar mejor sobre las profesiones, por ejemplo con visitas a empresas. Además, en Austria y en Alemania la formación profesional dual funciona muy bien: los aprendices estudian y trabajan al mismo tiempo.'],
+        ['', 'En resumen, se puede decir que los ninis no son vagos: muchos simplemente no tienen oportunidades. En otras palabras, necesitan ayuda, no críticas.'],
+      ],
+      grammar: 'Beispiel als Einstieg · se les llama · en primer lugar / en segundo lugar · Condicional (deberían)',
+    },
+  ],
+  highlight: [
+    '¿Os acordáis de',
+    'Antes',
+    'Ahora, en cambio,',
+    'en cambio',
+    'No solo',
+    'sino también',
+    'Por una parte',
+    'Por otra parte',
+    'Otro problema es que',
+    'En otras palabras',
+    'En resumen, se puede decir que',
+    '¿Por qué no',
+    '¿Entendéis',
+    'sobre todo',
+    'mientras que',
+    'Por eso',
+    'Además',
+    'Otro ejemplo famoso es',
+    'En mi opinión',
+    'Para algunos expertos',
+    'Para otros',
+    '¿Y vosotros?',
+    'se les llama',
+    'Hay varias razones',
+    'En primer lugar',
+    'En segundo lugar',
+    '¿Qué se puede hacer?',
+    'por ejemplo',
+  ],
+  checklist: [
+    'Titel: kurz und neugierig machend (Frage, Ausruf oder Wortspiel)',
+    'Einstieg, der Interesse weckt: rhetorische Frage, auffälliges Beispiel oder Behauptung',
+    'Alle drei Punkte der Aufgabe bearbeitet, jeden in einem eigenen Absatz',
+    'Ideen geordnet und verbunden: *en primer lugar, además, no solo … sino también, por una parte … por otra parte*',
+    'Zusammenfassung am Schluss (*En resumen, se puede decir que …*) – keine neuen Argumente',
+    'Sachlich, aber lebendig: Beispiele und Fragen an die Leser:innen statt Umgangssprache',
+    '150–200 Wörter',
+  ],
+  words: [150, 200],
+  template:
+    'Título\n\n¿…? (pregunta retórica, ejemplo o afirmación) …\n\n(Punto 1) En primer lugar, … Antes … Ahora, en cambio, …\n\n(Punto 2) No solo …, sino también … Además, …\n\n(Punto 3) Por una parte, … Por otra parte, … Otro problema es que …\n\nEn resumen, se puede decir que …',
+  checks: [
+    { type: 'words' },
+    {
+      type: 'phrases',
+      label: 'Konnektoren',
+      min: 4,
+      items: ['primero', 'en primer lugar', 'en segundo lugar', 'por último', 'antes', 'ahora', 'además', 'no solo', 'sino también', 'otro aspecto', 'otro problema', 'por una parte', 'por otra parte', 'mientras', 'en cambio', 'en otras palabras', 'mejor dicho', 'es decir', 'sin embargo', 'por eso'],
+    },
+    { type: 'phrases', label: 'Zusammenfassung (en resumen …)', min: 1, items: ['en resumen', 'en conclusión', 'para terminar', 'para concluir', 'en definitiva'] },
+  ],
+}
+
+export default textType

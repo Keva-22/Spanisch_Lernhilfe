@@ -10,7 +10,7 @@ export default function TextSheet({ t }: { t: TextType }) {
   const [index, setIndex] = useState(Math.min(2, parts.length - 1))
   const i = Math.min(index, parts.length - 1)
   const part = parts[i]
-  const hasHead = parts[0]?.part === 'Kopf'
+  const hasHead = ['Kopf', 'Titel'].includes(parts[0]?.part)
   const number = (k: number) => (hasHead ? k : k + 1)
   const header = t.checks?.find((c) => c.type === 'header')
   const headings = t.checks?.some((c) => c.type === 'headings')
@@ -63,7 +63,7 @@ export default function TextSheet({ t }: { t: TextType }) {
         </div>
       </div>
       <div className="box partbox" aria-live="polite">
-        <span className={`tag p${i % 6}`}>{number(i) > 0 ? `Absatz ${number(i)}` : 'Kopf'}</span>
+        <span className={`tag p${i % 6}`}>{number(i) > 0 ? `Absatz ${number(i)}` : parts[0].part}</span>
         <h3>{part.part}</h3>
         <p>
           <Rich text={part.tip} />

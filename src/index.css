@@ -1278,6 +1278,9 @@ button.icard {
   font-size: 15px;
   margin: 0;
 }
+.paper .meta + div {
+  margin-top: 12px;
+}
 .gram {
   color: var(--mute);
   font-size: 15px;
