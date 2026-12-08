@@ -204,6 +204,108 @@ const unit: BookUnit = {
     { es: 'el contrato temporal', de: 'der befristete Vertrag', part: 'A' },
     { es: 'el trabajo a domicilio', de: 'die Heimarbeit', part: 'A' },
   ],
+  topics: [
+    {
+      title: 'Sistemas escolares: España y Austria',
+      table: {
+        head: ['', 'España', 'Austria'],
+        rows: [
+          ['Infantil', 'la educación infantil (0–6)', 'la guardería (0–3), el Kindergarten (3–6)'],
+          ['Primaria', 'la primaria (6–12)', 'la Volksschule (6–10)'],
+          ['Secundaria', 'la ESO (12–16), obligatoria', 'la Mittelschule o la AHS-Unterstufe (10–14)'],
+          ['Después', 'el bachillerato (16–18) o un ciclo formativo de Grado Medio', 'la AHS-Oberstufe (14–18), una BHS (14–19) o un aprendizaje (Lehre)'],
+          ['Examen final', 'la selectividad (para entrar en la universidad)', 'la Matura (el examen de madurez escolar)'],
+        ],
+      },
+    },
+    {
+      title: 'Asignaturas y notas',
+      items: [
+        '**Asignaturas:** Lengua, Matemáticas, Inglés, Historia, Geografía, Biología, Física, Química, Filosofía, Educación Física, Música, Dibujo, Informática',
+        '**Opinar:** Mi asignatura favorita es … porque … · Se me da bien/mal … · … es una maría (muy fácil)',
+        '**Notas en España (0–10):** sobresaliente (9–10), notable (7–8), bien (6), suficiente (5), insuficiente (0–4)',
+        'sacar buenas/malas notas · aprobar · suspender · repetir curso · copiar con una chuleta',
+        '**Coloquial:** ser un/a empollón/-ona, tener manía a alguien, no entender ni jota, aburrirse como una ostra, estar hasta las narices',
+        '**Tipos de centro:** público (gratis), concertado (privado, pero pagado en parte por el Estado), privado',
+      ],
+    },
+    {
+      title: '¿Y después de la Matura?',
+      items: [
+        'estudiar en la universidad: hacer una carrera (Medicina, Derecho, Periodismo, Ingeniería …)',
+        'hacer una formación profesional, p. ej. un ciclo formativo de Grado Superior',
+        'empezar a trabajar o hacer unas prácticas en una empresa',
+        'en Austria: el servicio militar o el servicio civil (Zivildienst)',
+        'tomarse un año sabático: viajar, trabajar en el extranjero, hacer un voluntariado',
+      ],
+    },
+    {
+      title: 'El año sabático',
+      proCon: {
+        pro: [
+          'conocer otras culturas y aprender idiomas',
+          'descubrir qué quieres estudiar',
+          'ganar experiencia laboral y madurar',
+          'descansar después de la Matura',
+        ],
+        con: [
+          'cuesta mucho dinero',
+          'se pierde el ritmo de estudio',
+          'empiezas la carrera un año más tarde',
+          'sin un plan claro, es tiempo perdido',
+        ],
+      },
+    },
+    {
+      title: 'El paro juvenil',
+      items: [
+        '**Situación:** en España el paro juvenil es uno de los más altos de la UE; en Austria es mucho más bajo, entre otras cosas gracias al aprendizaje (Lehre)',
+        '**Causas:** falta de experiencia, contratos temporales, crisis económicas, una formación que no corresponde a lo que buscan las empresas, la robotización',
+        '**Consecuencias:** sueldos bajos, vivir con los padres hasta los 30, emigrar al extranjero (la «fuga de cerebros»), inseguridad y frustración',
+        '**Soluciones:** formación profesional dual, prácticas en empresas, formación continua, ayudas para jóvenes emprendedores',
+      ],
+    },
+    {
+      title: 'La entrevista de trabajo',
+      items: [
+        '**Antes:** preparar el currículum y la carta de presentación, informarse sobre la empresa, pedir una carta de recomendación',
+        '**Durante:** llegar con puntualidad, ir bien vestido/-a, sonreír, mirar a los ojos, controlarse y no echar pestes del jefe anterior',
+        '**Preguntas típicas:** ¿Por qué quiere trabajar con nosotros? ¿Cuáles son sus fortalezas y sus debilidades? ¿Dónde se ve dentro de cinco años?',
+        '**Cualidades:** proactivo/-a, responsable, flexible, saber trabajar en equipo, tener ojo para los detalles, dominio de idiomas',
+        '**El contrato:** indefinido o temporal, la jornada, la remuneración, el trabajo a domicilio',
+      ],
+    },
+    {
+      title: 'Planes, deseos y consejos',
+      items: [
+        'Dentro de cinco años ya habré terminado la carrera.',
+        'Espero que me acepten en la universidad.',
+        'Mis padres quieren que estudie algo seguro.',
+        'Te recomiendo que hagas unas prácticas antes de decidir.',
+        'Es una lástima que tantos jóvenes no encuentren trabajo.',
+        'Antes de los exámenes siempre me pongo nervioso/-a.',
+        'Se busca camarero/-a con experiencia.',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Después de la Matura',
+    lines: [
+      ['Dentro de seis meses ya habré terminado la Matura y', ''],
+      ['por fin tendré tiempo libre. Mis padres me quieren que', 'me'],
+      ['empiece a estudiar enseguida, pero yo prefiero que hacer', 'que'],
+      ['primero unas prácticas. En internet se ofrecen muchas', ''],
+      ['de plazas, sobre todo en el sector del turismo. La', 'de'],
+      ['semana pasada he tuve mi primera entrevista de trabajo', 'he'],
+      ['en un hotel de Salzburgo. Me puse tan nervioso que', ''],
+      ['no pude a desayunar, aunque me había preparado bien. La', 'a'],
+      ['jefa de la personal me preguntó cuáles eran mis fortalezas', 'la'],
+      ['y por qué quería trabajar en allí. Le dije que soy', 'en'],
+      ['puntual, que hablo tres idiomas y que yo me gusta', 'yo'],
+      ['tratar con la gente. Ahora espero que me llamen pronto.', ''],
+      ['Si no me dan el puesto, buscaré un otro en Viena.', 'un'],
+    ],
+  },
 }
 
 export default unit

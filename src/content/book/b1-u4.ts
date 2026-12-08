@@ -219,6 +219,149 @@ const unit: BookUnit = {
     { es: 'la Cruz Roja', de: 'das Rote Kreuz', part: 'A' },
     { es: 'Médicos sin Fronteras', de: 'Ärzte ohne Grenzen', part: 'A' },
   ],
+  topics: [
+    {
+      title: 'Problemas del medio ambiente',
+      items: [
+        '**Problemas:** el cambio climático, el calentamiento global, el efecto invernadero, la contaminación del aire y del agua, la deforestación, la extinción de especies',
+        '**Causas:** las emisiones de CO₂ (coches, aviones, fábricas), los gases invernadero, el derroche de energía y de agua, los pesticidas y fertilizantes químicos, el plástico',
+        '**Consecuencias:** la Tierra se calienta; más sequías, inundaciones e incendios forestales; especies en peligro de extinción; hábitats destruidos',
+        '**Tu huella ecológica:** cuánto consumes, cómo te desplazas, qué comes, cuánta basura produces',
+      ],
+    },
+    {
+      title: 'Catástrofes naturales',
+      table: {
+        head: ['Fenómeno', '¿Qué pasa?'],
+        rows: [
+          ['el terremoto', 'la tierra se mueve; los edificios pueden caerse'],
+          ['el maremoto / el tsunami', 'olas gigantes llegan a la costa'],
+          ['el huracán / el tornado', 'un viento muy fuerte gira y destruye casas, árboles y postes'],
+          ['la inundación', 'después de lluvias fuertes el agua cubre calles y campos'],
+          ['la sequía', 'no llueve durante meses; falta agua para las personas y los campos'],
+          ['el incendio forestal', 'el fuego destruye el bosque; a menudo es provocado'],
+          ['la avalancha', 'una gran masa de nieve se desliza montaña abajo'],
+        ],
+      },
+    },
+    {
+      title: 'Energías alternativas',
+      items: [
+        '**Renovables:** la energía solar, la eólica (molinos de viento), la hidroeléctrica (agua), la geotérmica (calor subterráneo)',
+        '**No renovables:** el petróleo, el carbón, el gas natural, la energía nuclear',
+        '**En Austria:** gran parte de la electricidad viene de centrales hidroeléctricas',
+      ],
+      proCon: {
+        pro: [
+          'son inagotables',
+          'producen pocas emisiones de CO₂',
+          'energía local: menos dependencia del petróleo y del gas',
+          'crean nuevos puestos de trabajo',
+        ],
+        con: [
+          'dependen del tiempo (sol, viento, lluvia)',
+          'las instalaciones son caras al principio',
+          'los molinos de viento cambian el paisaje y hacen ruido',
+          'las centrales hidroeléctricas cambian el hábitat de los peces',
+        ],
+      },
+    },
+    {
+      title: 'Transporte y movilidad',
+      items: [
+        '**Sostenible:** ir a pie, montar en bicicleta, el transporte público (tranvía, metro, autobús, tren), compartir el coche',
+        '**Problemas del tráfico:** los atascos, la contaminación del aire, el ruido, la falta de aparcamiento',
+        '**Medidas:** carriles bici, zonas peatonales, billetes más baratos (en Austria: el KlimaTicket), trenes nocturnos en vez de vuelos cortos',
+        '**El coche eléctrico:** no contamina en la ciudad, pero la producción de las baterías también deja huella',
+      ],
+    },
+    {
+      title: 'Proteger a los animales',
+      items: [
+        '**Amenazas:** la caza, la deforestación, la destrucción de su hábitat, el plástico en el mar, el cambio climático',
+        '**Especies amenazadas:** el lince ibérico, el oso pardo, el águila imperial, el cóndor andino, algunas ballenas, el elefante',
+        '**Temas polémicos:** la experimentación con animales, la corrida de toros, la explotación de animales en granjas industriales',
+        '**Qué hacer:** apoyar a organizaciones protectoras de animales, participar en campañas informativas y manifestaciones',
+      ],
+    },
+    {
+      title: '¿Zoológicos sí o no?',
+      proCon: {
+        pro: [
+          'protegen especies amenazadas y ayudan a que se reproduzcan',
+          'investigación científica',
+          'los niños conocen animales de otros continentes',
+          'buena atención veterinaria',
+        ],
+        con: [
+          'los animales no viven libremente',
+          'poco espacio: estrés y aburrimiento',
+          'sirven sobre todo para entretener al público',
+          'mejor proteger los hábitats naturales',
+        ],
+      },
+    },
+    {
+      title: 'Parques nacionales',
+      items: [
+        '**España:** Doñana (Andalucía; aves y humedales), el Teide (Tenerife; un volcán), Ordesa y Monte Perdido (Pirineos)',
+        '**Ecuador:** las Islas Galápagos – especies únicas, Charles Darwin y la teoría de la evolución',
+        '**Austria:** Hohe Tauern (el parque nacional más grande de los Alpes), Neusiedler See-Seewinkel, Gesäuse',
+        '**Reglas:** no salir del camino, no dejar basura, no dar de comer a los animales, no hacer fuego',
+      ],
+    },
+    {
+      title: 'Reciclar y consumir mejor',
+      items: [
+        'separar la basura · reutilizar envases · imprimir en ambas caras',
+        'llevar una bolsa de tela o de yute · comprar productos locales y sin embalaje',
+        'beber agua del grifo · no dejar correr el agua · ducharse en vez de bañarse',
+        'apagar la luz y los aparatos · no usar el coche innecesariamente',
+      ],
+      table: {
+        head: ['Contenedor (España)', '¿Qué se deposita?'],
+        rows: [
+          ['amarillo', 'envases de plástico, latas, briks'],
+          ['azul', 'papel y cartón'],
+          ['verde', 'vidrio: botellas y tarros'],
+          ['marrón', 'residuos orgánicos: restos de comida'],
+          ['gris', 'el resto de la basura'],
+          ['punto limpio', 'pilas, aparatos eléctricos, aceite usado'],
+        ],
+      },
+    },
+    {
+      title: 'Opinar y reaccionar (Subjuntivo)',
+      items: [
+        'Es importante que todos separemos la basura.',
+        'Es preocupante que cada año desaparezcan tantas especies.',
+        'Me da miedo que haya cada vez más sequías.',
+        'Es necesario que el gobierno invierta en energías renovables.',
+        'Ojalá menos gente viaje en avión.',
+        'Cuando tenga mi propio piso, solo compraré electricidad verde.',
+        'Aunque el tren sea más caro, prefiero no volar.',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Un instituto más verde',
+    lines: [
+      ['El año pasado nuestro instituto de Salzburgo empezó a', 'a'],
+      ['un proyecto para proteger el medio ambiente. Primero,', ''],
+      ['los alumnos se colocaron contenedores para el papel, el', 'se'],
+      ['plástico y los residuos orgánicos en todas las aulas.', ''],
+      ['Después, la directora ha decidió instalar paneles solares', 'ha'],
+      ['en el tejado. Gracias a ellos, el instituto lo produce', 'lo'],
+      ['ahora casi la mitad de la energía que necesita. Además,', ''],
+      ['muchos alumnos ya no vienen en coche, sino que en', 'que'],
+      ['bicicleta o en autobús. Es importante de que todos', 'de'],
+      ['participemos, porque cada pequeño gesto ayuda muy mucho.', 'muy'],
+      ['Nuestra profesora de Biología siempre nos dice que cada', ''],
+      ['uno de nosotros es solo un grano de la arena, pero que', 'la'],
+      ['juntos podemos salvar el planeta. Ojalá otros institutos', ''],
+      ['de Austria sigan a nuestro ejemplo.', 'a'],
+    ],
+  },
 }
 
 export default unit

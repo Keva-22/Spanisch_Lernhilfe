@@ -190,6 +190,115 @@ const unit: BookUnit = {
     { es: 'el talento', de: 'das Talent', part: 'P' },
     { es: 'excéntrico/-a (adj.)', de: 'exzentrisch', part: 'P' },
   ],
+  topics: [
+    {
+      title: 'Describir un cuadro',
+      items: [
+        '**¿Dónde?** en primer plano, al fondo, en el centro, en la parte superior/inferior, a la izquierda/derecha',
+        '**Describir:** En el cuadro se ve/n … · El pintor / La pintora representa … · Los colores son vivos/oscuros/fríos.',
+        '**Interpretar:** El cuadro transmite tristeza/alegría/miedo. · Creo que el artista quería mostrar … · Me recuerda a …',
+        '**Tipos:** el retrato, el autorretrato, el paisaje, la naturaleza muerta, el mural, el óleo, el grabado',
+        '**Estilos:** el impresionismo, el expresionismo, el cubismo, el surrealismo, el arte moderno',
+      ],
+    },
+    {
+      title: 'Pintores y pintoras famosos',
+      table: {
+        head: ['Artista', 'Obra famosa', 'Datos'],
+        rows: [
+          ['Diego Velázquez (1599–1660)', '*Las Meninas*', 'pintor de la corte; Museo del Prado (Madrid)'],
+          ['Francisco de Goya (1746–1828)', '*El 3 de mayo de 1808*', 'pinta los horrores de la guerra; Museo del Prado'],
+          ['Pablo Picasso (1881–1973)', '*Guernica* (1937)', 'cubismo; denuncia un bombardeo de la guerra civil; Museo Reina Sofía (Madrid)'],
+          ['Salvador Dalí (1904–1989)', '*La persistencia de la memoria*', 'surrealismo; relojes blandos; muy excéntrico'],
+          ['Frida Kahlo (1907–1954)', '*Las dos Fridas*', 'mexicana; autorretratos sobre su dolor; casada con el muralista Diego Rivera'],
+        ],
+      },
+    },
+    {
+      title: 'Arquitectura',
+      items: [
+        '**Antoni Gaudí** (Barcelona, modernismo): la Sagrada Familia, el Park Güell, la Casa Batlló',
+        '**Santiago Calatrava** (arquitecto e ingeniero): la Ciudad de las Artes y las Ciencias (Valencia)',
+        '**Otros edificios:** la Alhambra (Granada), el Museo Guggenheim (Bilbao), la Hundertwasserhaus (Viena), el Kunsthaus (Graz)',
+        '**Describir un edificio:** moderno/antiguo, de cristal/piedra/madera, colorido, extravagante, con formas redondas o líneas rectas',
+      ],
+    },
+    {
+      title: 'El cine',
+      items: [
+        '**Géneros:** la comedia, el drama, el thriller, la película de acción / de terror / de ciencia ficción / de animación, el documental, el cortometraje',
+        '**Quién es quién:** el/la director/a, el/la guionista, el/la protagonista, el reparto, el/la intérprete',
+        '**La película:** el argumento / la trama, la banda sonora, el vestuario, los efectos especiales, el montaje',
+        '**Hablar de una película:** Está ambientada en … · Trata de … · La dirige … · La protagoniza … · Se estrenó en … · Fue un éxito de taquilla.',
+        '**Ver películas:** en versión original con subtítulos o doblada · en el cine (la sesión de noche) o en streaming',
+      ],
+    },
+    {
+      title: 'Leer hoy',
+      items: [
+        '**Géneros:** la novela (policíaca, histórica, fantástica), la novela corta, el relato, la biografía, el cómic, la novela gráfica, el libro de autoayuda, la poesía',
+        '**Formas de leer:** el libro impreso, el libro electrónico, el audiolibro, en el móvil, blogs y foros',
+        '**Expresiones:** devorar un libro · un libro que engancha · no poder dejar de leer · leer en voz alta',
+        '**Hablar de un libro:** El autor / La autora narra … · La historia transcurre en … · El personaje principal es …',
+      ],
+    },
+    {
+      title: 'El libro electrónico',
+      proCon: {
+        pro: [
+          'una biblioteca entera en un solo aparato',
+          'pesa poco: ideal para viajar',
+          'se compra al instante',
+          'se puede cambiar el tamaño de la letra',
+          'a menudo es más barato',
+        ],
+        con: [
+          'falta el aroma y el tacto del papel',
+          'necesita batería',
+          'no se puede prestar ni regalar fácilmente',
+          'en la tableta o el móvil cansa la vista y distrae',
+        ],
+      },
+    },
+    {
+      title: 'El 23 de abril: Día del Libro',
+      items: [
+        'fecha simbólica: en 1616 murieron Cervantes y Shakespeare',
+        '**Sant Jordi (Cataluña):** se regalan libros y rosas; en la calle hay casetas de libreros y los autores firman ejemplares',
+        'el **Premio Cervantes**, el premio más importante de la literatura en español, se entrega tradicionalmente ese día',
+      ],
+    },
+    {
+      title: 'Hipótesis y pasiva',
+      items: [
+        'Si pudiera conocer a un artista, elegiría a Frida Kahlo.',
+        'Si fuera director/a de cine, rodaría una película sobre mi pueblo.',
+        'Si tuviera más tiempo, leería más novelas.',
+        'Ojalá mi libro favorito tuviera una secuela.',
+        'El *Guernica* fue pintado por Picasso en 1937.',
+        'El Park Güell fue diseñado por Gaudí.',
+        'En Sant Jordi se venden muchísimos libros y rosas.',
+      ],
+    },
+  ],
+  extraWord: {
+    title: 'Una exposición sobre Frida Kahlo',
+    lines: [
+      ['El sábado pasado fui con mi clase a ver una exposición', ''],
+      ['sobre a Frida Kahlo en Viena. Al principio no tenía muchas', 'a'],
+      ['ganas, porque el arte nunca me había interesado mucho.', ''],
+      ['Pero la guía nos contó la vida de la pintora de una forma', ''],
+      ['tan más interesante que el tiempo pasó volando. Cuando', 'más'],
+      ['Frida tenía dieciocho años, sufrió de un accidente muy grave', 'de'],
+      ['y tuvo que pasar meses en la cama. Su madre lo colocó', 'lo'],
+      ['un espejo encima de la cama para que Frida se pudiera verse.', 'se'],
+      ['Así empezó a pintar autorretratos: el primero fue sido pintado', 'sido'],
+      ['en 1926. Lo que más me impresionó fue de que nunca', 'de'],
+      ['dejó de pintar, aunque estaba sufría mucho. Si tuviera', 'estaba'],
+      ['dinero, me viajaría a México para visitar la Casa Azul,', 'me'],
+      ['donde se conservan muchos de sus objetos personales.', ''],
+    ],
+  },
 }
 
 export default unit

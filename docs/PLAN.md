@@ -82,16 +82,16 @@ ab A2+ zusätzlich Themen-Baukasten und ein „Wort zu viel"-Text.
 | 1 | Un viaje por España | Madrid, Comunidades, Canarias, Bilbao, Tourismus | Vergangenheit (6.4) · Futuro (7.1) · Pluscuamperfecto (7.3) · *conmigo/contigo* (6.5) · indirekte Rede (8.1) | `b1-u1` | ✅ |
 | 2 | Convivencia | Wohnformen, WG, Familie, *hijos eternos*, Haustiere | Adjektive (5.4) · Subjuntivo-Formen (7.4) · Subjuntivo im Relativsatz (7.11) | `b1-u2` | ✅ |
 | 3 | Salud y bienestar | Gesundheit, Ernährung, Sucht | Imperativ (6.9, 7.6) · Condicional (7.2) · Periphrasen mit Gerundio (7.7) | `b1-u3` | ✅ |
-| 4 | ¡Cuidemos nuestro planeta! | Umwelt, Tiere, Energie, Verkehr, Recycling | Subjuntivo (7.4) · *cuando/mientras* + Subj. (7.11) · unpersönliche Ausdrücke, Gefühl (7.10) · *aunque* (7.5) | `b1-u4` | 🧪 |
-| 5 | Escuela de la vida | Schulsystem, Ausbildung, Jugendarbeitslosigkeit, Bewerbung | Subjuntivo: Hoffnung, Wille, Gefühl, Empfehlung (7.10) · *ponerse, volverse, hacerse* (8.2) · unpersönliche Formen (8.3) · Futuro perfecto (7.1) | `b1-u5` | 🧪 |
-| 6 | Arte y cultura | Kunst, Lesen, Kino, Architektur, Malerei | Passiv, *pasiva refleja* (8.3) · Imperfecto de subjuntivo + Bedingungssätze (8.4) | `b1-u6` | 🧪 |
+| 4 | ¡Cuidemos nuestro planeta! | Umwelt, Tiere, Energie, Verkehr, Recycling | Subjuntivo (7.4) · *cuando/mientras* + Subj. (7.11) · unpersönliche Ausdrücke, Gefühl (7.10) · *aunque* (7.5) | `b1-u4` | ✅ |
+| 5 | Escuela de la vida | Schulsystem, Ausbildung, Jugendarbeitslosigkeit, Bewerbung | Subjuntivo: Hoffnung, Wille, Gefühl, Empfehlung (7.10) · *ponerse, volverse, hacerse* (8.2) · unpersönliche Formen (8.3) · Futuro perfecto (7.1) | `b1-u5` | ✅ |
+| 6 | Arte y cultura | Kunst, Lesen, Kino, Architektur, Malerei | Passiv, *pasiva refleja* (8.3) · Imperfecto de subjuntivo + Bedingungssätze (8.4) | `b1-u6` | ✅ |
 | O1 | Somos diferentes pero aún iguales | Stereotype, Klischees, Sprachen | keine neue Grammatik (Wiederholung: 7.5, 6.6) | `b1-o1` | ✅ |
 | O2 | Un viaje por América Latina | Flaggen, Kuba, Feste in Panamá | keine neue Grammatik (Wiederholung: 6.2, 6.4, 8.3) | `b1-o2` | ✅ |
 | O3 | Un paseo por la historia | Geschichte Spaniens und der Inka | keine neue Grammatik (Wiederholung: 6.2, 6.3, 7.3, 8.3, 5.17) | `b1-o3` | ✅ |
 
 A2+: Unidad 1–9 mit Vokabeln, Themen-Baukasten und „Wort zu viel" (✅). Die Vokabeln der drei *¡Preparémonos!*-Teile
 bekommen eigene Chips (P1–P3, grau).
-B1: Unidad 0, 4–6 und Opción 1–3 mit Vokabeln (Unidad 4–6 🧪, bis Themen-Baukasten und „Wort zu viel" fertig sind).
+B1: Unidad 0–6 und Opción 1–3 mit Vokabeln; Unidad 1–6 zusätzlich mit Themen-Baukasten und „Wort zu viel" (✅).
 Die *¡Preparémonos!*-Teile von B1 haben keine eigenen Vokabeln. Opciones bringen keine neue Grammatik – der Grammatik-Tab
 verweist dort auf passende Einheiten zum Wiederholen. Test final und Maturateil: keine eigenen Seiten – dafür Mix-Test über beliebige Unidades.
 
