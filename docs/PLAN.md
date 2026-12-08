@@ -123,7 +123,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 6.7 | Adverbien (*-mente, bien/bueno, muy/mucho*) | GR | A2 | A2 U8 | `adverbs` | ☐ |
 | 6.8 | Indefinitbegleiter (*mucho, poco, otro, todo, demasiado, tanto, algo/nada*) | GR | A2 | A1 U8, U9 · A2 U9 | `indefinites` | ✅ |
 | 6.9 | Imperativo bejaht (+ angehängte Pronomen) | ZM | A2 | A2 U1, U6 · B1 U3 | `imperative-affirmative` | ☐ |
-| 6.10 | Personal-„a" (*conozco a …*) | TF | A2 | A1 U4 | `mistake-personal-a` | ☐ |
+| 6.10 | Personal-„a" (*conozco a …*) | TF | A2 | A1 U4 | `mistake-personal-a` | ✅ |
 | 6.11 | Unregelmäßige Verbformen (Presente, Indefinido, Partizip) | TF | A2 | A2 U2, U3 | `mistake-irregular-forms` | ☐ |
 | 6.12 | „seit", „vor", „während" (*desde (hace), hace, durante, mientras*) | TF | A2 | A2 U3, U8 | `mistake-time-expressions` | ☐ |
 | 6.13 | Wortbildung: *-ito/-ita*, Herkunftsadjektive (*mexicano, porteño*) | GR | A2 | A2 U2 | `word-formation` | ☐ |
@@ -144,7 +144,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (22 fertig, 25 offen).
+**Umfang:** 47 Einheiten (23 fertig, 24 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
@@ -243,7 +243,7 @@ Konjugations-Trainer). Leitner-Fächer entfallen zugunsten von gewusst/unsicher 
 
 1. ✅ **Gerüst + B1 Unidad 1–3:** Lernbox-Design, Tabs, Band-/Unidad-Filter, alle Vokabel-Modi, Grammatik-Tab mit Trainer
    und Verbtabelle, Schreiben-Tab, Plan-Tab; Daten aus der Vorlage (607 Vokabeln, Report, Themen, „Wort zu viel").
-2. **A1–A2 komplett:** Vokabeln Unidad 1–9; Einheiten 5.17, 5.18, 6.5, 6.6, 6.8, 6.10.
+2. ✅ **A1–A2 komplett:** Vokabeln Unidad 1–9 (1042 Wörter); Einheiten 5.17, 5.18, 6.5, 6.6, 6.8, 6.10.
 3. **A2+ komplett:** Vokabeln Unidad 0–9; Einheiten 6.1, 6.3, 6.4, 6.7, 6.9, 6.11–6.14, 7.1, 7.2, 7.4, 7.6–7.11;
    Textsorten E-Mail formell, Artikel, Blog, Kommentar; Themen-Baukasten + „Wort zu viel".
 4. **B1 komplett:** Vokabeln ¡Ya sabemos!, Unidad 4–6, Opción 1–3; Einheiten 7.3, 7.5, 8.1–8.4;
