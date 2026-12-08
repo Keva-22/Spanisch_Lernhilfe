@@ -17,7 +17,7 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
 - **Vorher fragen:** Dateien löschen, Datenmodell (`src/content/types.ts`) ändern.
   Push nach jeder Phase/Einheit ist freigegeben – **aber nur, solange das GitHub-Repo privat ist** (Buchinhalte!).
 - **Nichts veröffentlichen:** Die Seite enthält Inhalte aus *Nuevas Perspectivas* (Veritas, Prüfexemplare). Kein Deploy,
-  keine GitHub Pages, keine öffentlichen Links. Nutzung nur lokal (`npm run dev`).
+  keine GitHub Pages, keine öffentlichen Links. Nutzung nur lokal (`npm run dev` oder die Datei aus `npm run build:file`).
 - Fehler nach 2 Versuchen nicht gelöst → stoppen und Problem beschreiben.
 - Commit nach jeder Einheit; Commit-Nachrichten auf Deutsch, kurz.
 
@@ -28,6 +28,7 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
 | `npm run dev` | Entwicklungsserver (http://localhost:5173) |
 | `npm test` | Vitest: Inhalte + Antwortprüfung (muss grün sein) |
 | `npm run build` | Typecheck + Build nach `dist/` (muss fehlerfrei sein) |
+| `npm run build:file` | ganze Lernbox als **eine Datei** `dist/Spanisch-Lernbox.html` (Doppelklick, offline; nur privat, nicht weitergeben) |
 | `npm run lint` | oxlint |
 
 ## Struktur

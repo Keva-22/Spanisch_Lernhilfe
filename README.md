@@ -17,12 +17,14 @@ Dann die angezeigte Adresse (meist http://localhost:5173) im Browser öffnen.
 ```bash
 npm test        # prüft alle Inhalte und die Antwortprüfung
 npm run build   # erzeugt dist/
+npm run build:file # ganze Lernbox als eine Datei: dist/Spanisch-Lernbox.html
 npm run preview # gebaute Seite lokal ansehen
 ```
 
 ## Nur privat nutzen
 
 Die Seite enthält Inhalte aus den Schulbüchern *Nuevas Perspectivas* (VERITAS) und ist nur für den privaten
-Gebrauch gedacht: lokal mit `npm run dev` starten, **nicht veröffentlichen**.
+Gebrauch gedacht: lokal mit `npm run dev` starten oder `dist/Spanisch-Lernbox.html` per Doppelklick öffnen,
+**nicht veröffentlichen** und die Datei nicht weitergeben.
 
 Mehr Details (Datenmodell, Regeln für neue Inhalte): siehe [CLAUDE.md](CLAUDE.md) und [docs/PLAN.md](docs/PLAN.md).
