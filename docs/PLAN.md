@@ -132,7 +132,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 6.12 | „seit", „vor", „während" (*desde (hace), hace, durante, mientras*) | TF | A2 | A2 U3, U8 | `mistake-time-expressions` | ✅ |
 | 6.13 | Wortbildung: *-ito/-ita*, Herkunftsadjektive (*mexicano, porteño*) | GR | A2 | A2 U2 | `word-formation` | ✅ |
 | 6.14 | *ir/venir*, *llevar/traer* | TF | A2 | A2 U5 | `mistake-ir-venir-llevar-traer` | ✅ |
-| 7.1 | Futuro simple (+ *si* + Presente; Ausblick Futuro perfecto) | ZM | A2/B1 | A2 U9 · B1 U1, U5 | `future` | ☐ |
+| 7.1 | Futuro simple (+ *si* + Presente; Ausblick Futuro perfecto) | ZM | A2/B1 | A2 U9 · B1 U1, U5 | `future` | ✅ |
 | 7.2 | Condicional (Höflichkeit, Wunsch, Rat, Vermutung) | ZM | B1 | A2 U7, U8 · B1 U3 | `conditional` | ☐ |
 | 7.3 | Pretérito pluscuamperfecto | ZM | B1 | B1 U1 | `pluperfect` | ☐ |
 | 7.4 | Presente de subjuntivo: Bildung + erste Auslöser | ZM | B1 | A2 U6 · B1 U2, U4 | `subjunctive-present` | ☐ |
@@ -148,7 +148,7 @@ Nr. = interne Reihenfolge (Klasse.Nummer), bleibt für fertige Einheiten unverä
 | 8.3 | Passiv, *pasiva refleja*, unpersönliches *se* | GR | B1 | B1 U5, U6 | `passive-impersonal` | ☐ |
 | 8.4 | Imperfecto de subjuntivo + irreale Bedingungssätze | ZM | B1 | B1 U6 | `imperfect-subjunctive` | ☐ |
 
-**Umfang:** 47 Einheiten (32 fertig, 15 offen).
+**Umfang:** 47 Einheiten (33 fertig, 14 offen).
 
 ## 4. Schreiben, Wortfelder, Übersichten
 
