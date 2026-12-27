@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { TextType } from '../../content/types.ts'
-import { copyText } from '../../lib/toast.ts'
 import { Rich } from '../Rich.tsx'
+import Phrases from './Phrases.tsx'
 
 /** Aufbau der Textsorte: antippbare Teile, daneben Tipp und Redemittel zum Kopieren */
 export default function TextSheet({ t }: { t: TextType }) {
@@ -12,7 +12,6 @@ export default function TextSheet({ t }: { t: TextType }) {
   const part = parts[i]
   const hasHead = ['Kopf', 'Titel'].includes(parts[0]?.part)
   const number = (k: number) => (hasHead ? k : k + 1)
-  const header = t.checks?.find((c) => c.type === 'header')
   const headings = t.checks?.some((c) => c.type === 'headings')
 
   return (
@@ -28,57 +27,35 @@ export default function TextSheet({ t }: { t: TextType }) {
           einen Teil für die passenden Redemittel.
         </p>
         {t.variant && (
-          <div className="seg" role="group" aria-label={`Art: ${t.title}`}>
-            <button type="button" className="chip" aria-pressed={!variant} onClick={() => setVariant(false)}>
+          <div className="segmented variant" role="group" aria-label={`Art: ${t.title}`}>
+            <button type="button" aria-pressed={!variant} onClick={() => setVariant(false)}>
               {t.variant.mainLabel}
             </button>
-            <button type="button" className="chip" aria-pressed={variant} onClick={() => setVariant(true)}>
+            <button type="button" aria-pressed={variant} onClick={() => setVariant(true)}>
               {t.variant.label}
             </button>
           </div>
         )}
-        <div className="sheet">
-          {header?.type === 'header' && (
-            <div className="hdr" lang="es">
-              {header.fields.map((f) => (
-                <span key={f}>{f === 'Autor' ? 'Autor/-a' : f}: …</span>
-              ))}
-            </div>
-          )}
+        <ol className="ruled sheet">
           {parts.map((p, k) => (
-            <button
-              key={p.part}
-              type="button"
-              className={`part p${k % 6}${k === i ? ' on' : ''}`}
-              aria-pressed={k === i}
-              onClick={() => setIndex(k)}
-            >
-              <b>
-                {number(k) > 0 && `${number(k)} · `}
-                {p.part}
-              </b>
-              {p.goal && <span>{p.goal}</span>}
-            </button>
+            <li key={p.part} data-no={number(k) || undefined}>
+              <button type="button" aria-pressed={k === i} onClick={() => setIndex(k)}>
+                <b>{p.part}</b>
+                {p.goal && <span>{p.goal}</span>}
+              </button>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
       <div className="box partbox" aria-live="polite">
-        <span className={`tag p${i % 6}`}>{number(i) > 0 ? `Absatz ${number(i)}` : parts[0].part}</span>
-        <h3>{part.part}</h3>
+        <h3>
+          {number(i) > 0 && `Absatz ${number(i)}: `}
+          {part.part}
+        </h3>
         <p>
           <Rich text={part.tip} />
         </p>
-        <div className="rm">
-          {part.phrases.map((ph) => (
-            <button key={ph.es} type="button" onClick={() => copyText(ph.es.replace(/\s*\/\s*/g, ' / '))}>
-              <span className="pair">
-                <span lang="es">{ph.es}</span>
-                <span className="de">{ph.de}</span>
-              </span>
-              <small>kopieren</small>
-            </button>
-          ))}
-        </div>
+        <Phrases items={part.phrases} />
         {headings && (
           <p className="keys left">Jeder Absatz bekommt eine Zwischenüberschrift; danach eine Zeile frei lassen.</p>
         )}

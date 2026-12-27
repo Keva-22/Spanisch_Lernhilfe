@@ -54,14 +54,9 @@ export default function WritingTrainer({ t }: { t: TextType }) {
           <AccentBar onInsert={(ch) => insertChar(area.current, ch, set)} />
         </div>
         <div className="box">
-          <div className="row between baseline">
-            <span className="wc">{n}</span>
-            {t.words && (
-              <span className="num">
-                Ziel: {min}–{max} Wörter
-              </span>
-            )}
-          </div>
+          <p className="word-count">
+            <b>{n}</b> {t.words ? `von ${min}–${max} Wörtern` : 'Wörter'}
+          </p>
           {t.words && (
             <div className="bar wbar">
               <i
@@ -74,7 +69,8 @@ export default function WritingTrainer({ t }: { t: TextType }) {
             <ul className="clean checks">
               {checks.map((c) => (
                 <li key={c.label}>
-                  <i className={c.ok ? 'y' : undefined}>{c.ok ? '✓' : '–'}</i>
+                  <i className={c.ok ? 'icon yes' : 'todo'} aria-hidden="true" />
+                  <span className="sr-only">{c.ok ? 'erfüllt: ' : 'fehlt noch: '}</span>
                   <span>{c.label}</span>
                 </li>
               ))}

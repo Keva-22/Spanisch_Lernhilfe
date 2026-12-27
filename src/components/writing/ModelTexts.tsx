@@ -1,8 +1,8 @@
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import { getBookUnit } from '../../content/index.ts'
 import type { ModelText, TextType } from '../../content/types.ts'
-import { textOn } from '../../lib/color.ts'
 import { countWords, markPhrases } from '../../lib/writing.ts'
+import UnitChips from '../UnitChips.tsx'
 
 const letter = (i: number) => String.fromCharCode(65 + i)
 
@@ -66,42 +66,27 @@ export default function ModelTexts({ t }: { t: TextType }) {
   }
 
   const m = models[Math.min(index, models.length - 1)]
-  const unit = m.unit ? getBookUnit(m.unit) : undefined
-  const color = unit?.color ?? '#2f6f8f'
-  const style = { '--uc': color, '--uc-ink': textOn(color) } as CSSProperties
   const words = countWords(m.body.map((b) => b[1]).join(' '))
   const charts = models.some((x) => x.chart)
 
   return (
     <div className="sec">
       <h2>Mustertexte</h2>
-      <div className="row between">
-        <div className="seg" role="group" aria-label="Mustertext wählen">
-          {models.map((x, i) => {
-            const c = (x.unit && getBookUnit(x.unit)?.color) || '#2f6f8f'
-            return (
-              <button
-                key={x.title}
-                type="button"
-                className="chip uc"
-                style={{ '--uc': c, '--uc-ink': textOn(c) } as CSSProperties}
-                aria-pressed={i === index}
-                onClick={() => setIndex(i)}
-                title={x.title}
-              >
-                Modelo {letter(i)}
-              </button>
-            )
-          })}
-        </div>
-        <label className="chk">
-          <input type="checkbox" checked={mark} onChange={(e) => setMark(e.target.checked)} /> Redemittel markieren
-        </label>
-      </div>
-      <div className="model" style={style}>
+      <UnitChips
+        label="Mustertext wählen"
+        options={models.map((x, i) => ({
+          id: x.title,
+          label: x.title,
+          short: `Modelo ${letter(i)}`,
+          color: x.unit && getBookUnit(x.unit)?.color,
+        }))}
+        value={m.title}
+        onChange={(id) => setIndex(models.findIndex((x) => x.title === id))}
+      />
+      <div className="model">
         <div>
           <div className="assignment">
-            <span className="tag">{m.title}</span>
+            <h3 lang="es">{m.title}</h3>
             <p>
               <b>Aufgabe:</b> <span lang="es">{m.task}</span>
               {m.points && <span lang="es"> Tienes que:</span>}
@@ -114,7 +99,7 @@ export default function ModelTexts({ t }: { t: TextType }) {
               </ul>
             )}
             {t.words && (
-              <p className="num" lang="es">
+              <p lang="es">
                 Escribe unas {Math.round((t.words[0] + t.words[1]) / 2)} palabras.
               </p>
             )}
@@ -127,24 +112,29 @@ export default function ModelTexts({ t }: { t: TextType }) {
             )
           )}
         </div>
-        <div className="paper" lang="es">
-          {m.head?.map((h) => (
-            <p className="meta" key={h}>
-              {h}
-            </p>
-          ))}
-          {m.body.map(([h, text], i) => (
-            <div key={i}>
-              {h && <p className="h">{h}</p>}
-              <p>
-                <Marked text={text} phrases={t.highlight ?? []} on={mark} />
+        <div>
+          <label className="chk">
+            <input type="checkbox" checked={mark} onChange={(e) => setMark(e.target.checked)} /> Redemittel markieren
+          </label>
+          <div className="paper" lang="es">
+            {m.head?.map((h) => (
+              <p className="meta" key={h}>
+                {h}
               </p>
-            </div>
-          ))}
-          <p className="gram" lang="de">
-            {m.grammar && `Grammatik im Text: ${m.grammar} · `}
-            {words} Wörter
-          </p>
+            ))}
+            {m.body.map(([h, text], i) => (
+              <div key={i}>
+                {h && <p className="h">{h}</p>}
+                <p>
+                  <Marked text={text} phrases={t.highlight ?? []} on={mark} />
+                </p>
+              </div>
+            ))}
+            <p className="gram" lang="de">
+              {m.grammar && `Grammatik im Text: ${m.grammar}. `}
+              {words} Wörter.
+            </p>
+          </div>
         </div>
       </div>
     </div>

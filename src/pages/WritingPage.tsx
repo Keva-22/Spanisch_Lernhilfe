@@ -1,15 +1,15 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { bookUnits, textTypes } from '../content/index.ts'
+import { bookUnits, getBookUnit, textTypes } from '../content/index.ts'
 import { getBook } from '../content/meta.ts'
 import type { BookUnit } from '../content/types.ts'
+import UnitChips from '../components/UnitChips.tsx'
 import ExtraWord from '../components/writing/ExtraWord.tsx'
 import ModelTexts from '../components/writing/ModelTexts.tsx'
 import PhraseLists from '../components/writing/PhraseLists.tsx'
 import TextSheet from '../components/writing/TextSheet.tsx'
 import ThemeCards from '../components/writing/ThemeCards.tsx'
 import WritingTrainer from '../components/writing/WritingTrainer.tsx'
-import { textOn } from '../lib/color.ts'
 import { currentUnit, selectUnit, setSettings, useSettings, type Settings } from '../lib/settings.ts'
 import { applyUnitParam } from '../lib/shelf.ts'
 
@@ -21,28 +21,23 @@ function candidates(settings: Settings, has: (u: BookUnit) => boolean) {
 
 function UnitPicker({ list, value, label }: { list: BookUnit[]; value: BookUnit; label: string }) {
   const mixed = new Set(list.map((u) => u.book)).size > 1
+  const book = (u: BookUnit) => (mixed ? `${getBook(u.book)?.short} ` : '')
   return (
-    <div className="seg" role="group" aria-label={label}>
-      {list.map((u) => (
-        <button
-          key={u.id}
-          type="button"
-          className="chip uc"
-          style={{ '--uc': u.color, '--uc-ink': textOn(u.color) } as CSSProperties}
-          aria-pressed={u.id === value.id}
-          onClick={() => selectUnit(u.book, u.id)}
-        >
-          <span className="lg">
-            {mixed && `${getBook(u.book)?.short} · `}
-            {u.label} · {u.title}
-          </span>
-          <span className="sm">
-            {mixed && `${getBook(u.book)?.short} `}
-            {u.short}
-          </span>
-        </button>
-      ))}
-    </div>
+    <>
+      <UnitChips
+        label={label}
+        options={list.map((u) => ({ id: u.id, label: `${u.label} ${u.title}`, short: book(u) + u.short, color: u.color }))}
+        value={value.id}
+        onChange={(id) => {
+          const u = getBookUnit(id)
+          if (u) selectUnit(u.book, id)
+        }}
+      />
+      <p className="picked">
+        {book(value)}
+        {value.label}: <span lang="es">{value.title}</span>
+      </p>
+    </>
   )
 }
 
@@ -119,15 +114,17 @@ export default function WritingPage() {
           <ExtraWord key={extra.id} unit={extra} />
         </div>
       )}
-      <p className="keys left">
-        Zum Ausdrucken (Aufbau, alle Redemittel, Checkliste):{' '}
-        {types.map((x, i) => (
-          <span key={x.id}>
-            {i > 0 && ' · '}
-            <Link to={`/writing/${x.id}`}>{x.title}</Link>
-          </span>
-        ))}
-      </p>
+      <div className="sec">
+        <h2>Zum Ausdrucken</h2>
+        <p className="lead">Aufbau, alle Redemittel und die Checkliste einer Textsorte auf einer Seite.</p>
+        <p className="links">
+          {types.map((x) => (
+            <Link key={x.id} to={`/writing/${x.id}`}>
+              {x.title}
+            </Link>
+          ))}
+        </p>
+      </div>
     </section>
   )
 }

@@ -97,6 +97,7 @@
   --icon-almost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 9.5c3-3.5 5-3 8-1s5 2.5 8-1M4 16.5c3-3.5 5-3 8-1s5 2.5 8-1'/%3E%3C/svg%3E");
   --icon-speak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9a4.5 4.5 0 010 6M18.7 6.3a8.5 8.5 0 010 11.4'/%3E%3C/svg%3E");
   --icon-bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 00-3.7 10.7c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6 6 0 0012 3z'/%3E%3C/svg%3E");
+  --icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 8.5h10.5V21H9zM5.5 15.5h-1V3h10.5v1.5'/%3E%3C/svg%3E");
   --icon-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
 }
 
@@ -288,8 +289,7 @@ i[lang='es'],
 .task-list > li:is(:has(.fb), .ok, .bad)::after,
 .conj-table td:has(> [class^='is-'])::after,
 .match-item.is-flash::before,
-.opt.right::before,
-.opt.wrong::before,
+:is(.opt, .wd, .chip):is(.right, .wrong)::before,
 summary::after,
 .multi[aria-pressed='true']::before {
   content: '';
@@ -308,8 +308,7 @@ summary::after,
   .task-list > li:is(:has(.fb), .ok, .bad)::after,
   .conj-table td:has(> [class^='is-'])::after,
   .match-item.is-flash::before,
-  .opt.right::before,
-  .opt.wrong::before,
+  :is(.opt, .wd, .chip):is(.right, .wrong)::before,
   summary::after,
   .multi[aria-pressed='true']::before {
     forced-color-adjust: none;
@@ -1143,8 +1142,7 @@ ul.clean,
   color: var(--ink);
   text-decoration: line-through 2px var(--bad);
 }
-.opt.right::before,
-.opt.wrong::before {
+:is(.opt, .wd, .chip):is(.right, .wrong)::before {
   --icon: var(--icon-check);
   width: 1.1em;
   height: 1.1em;
@@ -1152,7 +1150,7 @@ ul.clean,
   vertical-align: -0.18em;
   background: var(--ok);
 }
-.opt.wrong::before {
+:is(.opt, .wd, .chip).wrong::before {
   --icon: var(--icon-cross);
   background: var(--bad);
 }
@@ -1261,6 +1259,7 @@ ul.clean,
   counter-reset: n;
 }
 .numbered > li::before,
+.ruled > [data-no]::before,
 .unit-number {
   position: absolute;
   left: 0;
@@ -1268,10 +1267,14 @@ ul.clean,
   text-align: center;
   color: var(--mute);
   font-weight: 500;
+  pointer-events: none;
 }
 .numbered > li::before {
   counter-increment: n;
   content: counter(n);
+}
+.ruled > [data-no]::before {
+  content: attr(data-no);
 }
 .callout {
   margin: var(--space-4) 0;
@@ -1474,201 +1477,185 @@ ul.clean,
 
 /* ---------- Schreiben-Tab ---------- */
 .types {
-  margin-bottom: 22px;
+  margin-bottom: var(--space-5);
 }
-.rep {
+.rep,
+.model,
+.writer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 28px;
+  gap: var(--space-6);
   align-items: start;
 }
-.rep .seg {
-  margin: 10px 0 4px;
+.rep {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 }
+.variant {
+  max-width: 360px;
+}
+/* Aufbau: ein Blatt mit den Absätzen, im Rand ihre Nummer */
 .sheet {
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-paper);
   background: var(--card);
-  padding: 20px 18px 24px;
-  margin-top: 10px;
-  box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.55);
 }
-.sheet .hdr {
-  display: grid;
-  gap: 2px;
-  font-size: 14px;
-  color: var(--mute);
-  border-bottom: 1px dashed var(--line);
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+.sheet > li {
+  padding: 0;
 }
-.part {
+.sheet > li:last-child {
+  border-bottom: 0;
+}
+.sheet > li:has([aria-pressed='true']) {
+  background-color: var(--sel);
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+.sheet > li::before {
+  top: 11px;
+}
+.sheet button {
   display: block;
   width: 100%;
+  min-height: 60px;
+  padding: 10px var(--space-3) 10px calc(var(--gutter) + var(--space-4));
+  border: 0;
+  background: none;
   text-align: left;
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--ink);
-  border-radius: 8px;
-  background: var(--bg);
-  padding: 10px 12px;
-  margin-top: 8px;
+  line-height: 1.35;
 }
-.part b {
+.sheet b {
   display: block;
-  font-family: 'Bree Serif', Georgia, serif;
+  font-family: var(--serif);
   font-weight: 400;
   font-size: 18px;
 }
-.part span {
+.sheet button span {
   color: var(--mute);
-  font-size: 14px;
-}
-.part.on {
-  background: var(--soft);
-  outline: 2px solid var(--ink);
-}
-.p0 {
-  --uc: var(--mute);
-}
-.p1 {
-  --uc: #e8952b;
-}
-.p2 {
-  --uc: #c0541f;
-}
-.p3 {
-  --uc: #8e2f7c;
-}
-.p4 {
-  --uc: #2f6f8f;
-}
-.p5 {
-  --uc: var(--margin);
-}
-.part.p0,
-.part.p1,
-.part.p2,
-.part.p3,
-.part.p4,
-.part.p5 {
-  border-left-color: var(--uc);
+  font-size: var(--size-small);
 }
 .partbox {
   position: sticky;
-  top: 64px;
+  top: 68px;
 }
-.rm {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0;
+/* Redemittel: Spanisch, darunter Deutsch; die ganze Zeile kopiert */
+.phrases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.rm button {
+.phrases li + li {
+  border-top: 1px solid var(--rule);
+}
+.phrases button {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
   align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
   text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  padding: 10px 12px;
-  min-height: 44px;
+  line-height: 1.35;
 }
-.rm button small {
-  flex: none;
+.phrases button:hover .es {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.phrases .de {
+  display: block;
   color: var(--mute);
-  white-space: nowrap;
+  font-size: var(--size-small);
 }
-.rm .pair {
-  display: grid;
-  gap: 2px;
-}
-.rm .de {
+.copy {
+  --icon: var(--icon-copy);
   color: var(--mute);
-  font-size: 14px;
 }
 .cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
-  margin-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-auto-flow: dense;
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-3);
 }
 .tcard {
   border: 1px solid var(--line);
   border-radius: var(--radius-paper);
-  padding: 14px 16px;
+  padding: var(--space-4);
   background: var(--bg);
 }
-.tcard h4 {
-  font-family: 'Bree Serif', Georgia, serif;
+.tcard ul:not(.phrases) {
+  margin: 0;
+  padding-left: 18px;
+}
+.tcard li {
+  margin: var(--space-1) 0;
+  line-height: 1.45;
+}
+.phrases li {
+  margin: 0;
+}
+.picked {
+  margin: var(--space-3) 0;
+  font-weight: 500;
+}
+.picked span {
+  font-family: var(--serif);
   font-weight: 400;
   font-size: 18px;
 }
-.tcard ul {
-  padding-left: 18px;
-  margin: 4px 0;
-}
-.linkcard {
-  color: inherit;
-  text-decoration: none;
-}
-.linkcard:hover {
-  border-color: var(--ink);
-}
-.pc {
+/* Vor- und Nachteile wie im Heft: zwei Spalten, dazwischen die rote Linie */
+.pro-con {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 1fr 1fr;
 }
-.pc > div {
-  border-radius: 10px;
-  padding: 10px 12px;
+.pro-con > div {
+  padding-right: var(--space-3);
 }
-.pc .plus {
-  background: var(--okb);
+.pro-con > div + div {
+  padding: 0 0 0 var(--space-4);
+  border-left: 2px solid var(--margin);
 }
-.pc .minus {
-  background: var(--badb);
-}
+/* Mustertext: Aufgabe und Grafik, daneben das Blatt mit Korrekturrand */
 .model {
-  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 28px;
-  align-items: start;
-  margin-top: 14px;
+  margin-top: var(--space-4);
 }
 .assignment {
   background: var(--soft);
   border-radius: var(--radius-paper);
-  padding: 14px 16px;
+  padding: var(--space-4);
 }
-.model .assignment .tag {
-  background: color-mix(in srgb, var(--uc) 30%, var(--bg));
+.assignment ul {
+  margin: var(--space-2) 0 var(--space-3);
+}
+.assignment > :last-child {
+  margin-bottom: 0;
 }
 .chart {
-  margin-top: 12px;
+  margin-top: var(--space-5);
 }
 .chart h4 {
-  margin: 0 0 2px;
-  font-size: 16px;
+  margin: 0;
 }
 .chart .cap {
   color: var(--mute);
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: var(--size-note);
+  margin-bottom: var(--space-3);
 }
 .crow {
   display: grid;
   grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.2em;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: center;
-  font-size: 14px;
-  margin: 5px 0;
+  font-size: var(--size-small);
+  line-height: 1.3;
+  margin: 6px 0;
 }
 .crow .b {
   height: 18px;
-  border-radius: 3px;
-  background: var(--line);
+  border-radius: 0 var(--radius-paper) var(--radius-paper) 0;
+  background: var(--edge);
 }
 .crow .b.hi {
   background: var(--ink);
@@ -1678,130 +1665,125 @@ ul.clean,
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.paper {
+.paper,
+.writer textarea {
+  --line-at: var(--gutter); /* Abstand der roten Linie vom Rand */
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--card);
-  padding: 18px 20px;
+  border-radius: var(--radius-paper);
 }
-.paper p {
-  margin: 0 0 12px;
+.paper {
+  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--line-at) + var(--space-4));
+  background:
+    linear-gradient(var(--margin), var(--margin)) var(--line-at) 0 / 2px 100% no-repeat,
+    var(--card);
 }
 .paper .h {
   font-weight: 600;
-  margin: 14px 0 2px;
+  margin: var(--space-4) 0 2px;
 }
 .paper .meta {
   color: var(--mute);
-  font-size: 15px;
+  font-size: var(--size-small);
   margin: 0;
 }
 .paper .meta + div {
-  margin-top: 12px;
+  margin-top: var(--space-3);
 }
 .gram {
+  margin: var(--space-4) 0 0;
   color: var(--mute);
-  font-size: 15px;
-  font-style: italic;
+  font-size: var(--size-small);
 }
+/* Schreibtrainer: liniertes Heft, eigener Text in Füllerblau. Die Zeilen wandern beim Scrollen mit. */
 .writer {
-  display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
 }
 .writer textarea {
+  --row: 32px;
+  display: block;
   width: 100%;
-  min-height: 420px;
-  line-height: 1.6;
+  min-height: calc(13 * var(--row));
+  padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--line-at) + var(--space-4));
+  border-color: var(--edge);
+  background:
+    linear-gradient(var(--margin), var(--margin)) var(--line-at) 0 / 2px 100% no-repeat scroll,
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px) var(--row)) 0 2px
+      local,
+    var(--card);
+  color: var(--es);
+  line-height: var(--row);
   resize: vertical;
+}
+.word-count {
+  margin: 0;
+}
+.word-count b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--size-h1);
+  line-height: 1.2;
+}
+.checks {
+  margin-bottom: var(--space-4);
 }
 .checks li {
   display: flex;
   gap: 10px;
-  align-items: flex-start;
-  margin: 7px 0;
+  max-width: var(--measure);
+  margin: var(--space-2) 0;
+  line-height: 1.4;
 }
 .checks i {
   flex: none;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 700;
-  background: var(--badb);
-  color: var(--bad);
 }
-.checks i.y {
-  background: var(--okb);
-  color: var(--ok);
+.todo {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-paper);
 }
 .pre-check ul {
   padding-left: 20px;
   margin: 0;
 }
-.wzv .lines {
-  display: grid;
-  gap: 6px;
-  margin: 12px 0;
+/* „Wort zu viel“: jede Zeile ist eine Aufgabe im Korrekturrand */
+.extra-word {
+  max-width: 860px;
 }
-.line {
+.words {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
   align-items: center;
-  padding: 6px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  gap: var(--space-1) 0;
 }
-.line .n {
-  width: 26px;
-  color: var(--mute);
-  font-size: 14px;
-  flex: none;
+.words .chip {
+  margin-left: auto;
 }
 .wd {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 6px;
   border: 0;
+  border-radius: var(--radius-control);
   background: none;
-  padding: 6px 4px;
-  border-radius: 6px;
-  font-size: 16px;
-  min-height: 36px;
 }
-.wd.sel {
-  background: var(--ink);
-  color: var(--bg);
-}
-.wd.sol {
-  outline: 2px solid var(--ok);
-  outline-offset: -2px;
-}
-.okline {
-  margin-left: auto;
-  min-height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
+.wd:hover {
   background: var(--soft);
-  padding: 4px 10px;
 }
-.okline.sel {
+.wd[aria-pressed='true'] {
   background: var(--ink);
   color: var(--bg);
 }
-.line.good {
-  border-color: var(--ok);
+:is(.wd, .chip).right {
   background: var(--okb);
+  box-shadow: inset 0 0 0 1px var(--ok);
+  color: var(--ink);
 }
-.line.miss {
-  border-color: var(--bad);
+:is(.wd, .chip).wrong {
   background: var(--badb);
-}
-.line .why {
-  width: 100%;
-  font-size: 14px;
+  box-shadow: inset 0 0 0 1px var(--bad);
+  color: var(--ink);
+  text-decoration: line-through 2px var(--bad);
 }
 
 /* ---------- Plan-Tab ---------- */
@@ -2063,29 +2045,24 @@ ul.clean,
   align-items: center;
   gap: var(--space-3);
 }
-.exercise-head h2 {
+.exercise-head :is(h2, h3) {
   margin: 0;
+}
+.exercise-head .badge {
+  flex: none;
 }
 .instruction {
   font-weight: 600;
   margin-bottom: 0;
 }
 .task-list > li {
+  min-height: 84px; /* Platz für das Zeichen */
   padding: 14px 0 18px calc(var(--gutter) + var(--space-4));
 }
 .task-list > li:last-child {
   border-bottom: 0;
 }
-.task-list > li::before {
-  content: attr(data-no);
-  position: absolute;
-  left: 0;
-  width: var(--gutter);
-  text-align: center;
-  color: var(--mute);
-  font-weight: 500;
-}
-.task-list > li:has(.task-gap)::before {
+.task-list > li:has(.task-gap, .words)::before {
   margin-top: 9px;
 }
 .task-list > li:is(:has(.fb), .ok, .bad)::after {
@@ -2655,8 +2632,17 @@ input.is-wrong {
   .crow {
     grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 3em;
   }
-  .pc {
+  .pro-con {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .pro-con > div + div {
+    padding: 0;
+    border: 0;
+  }
+  .paper,
+  .writer textarea {
+    --line-at: 12px;
   }
   .table-wrap th,
   .table-wrap td {

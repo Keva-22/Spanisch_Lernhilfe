@@ -3,7 +3,7 @@ import type { BookUnit } from '../../content/types.ts'
 import { recordBest, useProgress } from '../../lib/progress.ts'
 import { extraWordSolution } from '../../lib/writing.ts'
 
-/** „Wort zu viel" wie in der Schularbeit: pro Zeile das überflüssige Wort antippen oder „✓ korrekt" */
+/** „Wort zu viel" wie in der Schularbeit: pro Zeile das überflüssige Wort antippen oder „korrekt" */
 export default function ExtraWord({ unit }: { unit: BookUnit }) {
   const progress = useProgress()
   const lines = unit.extraWord?.lines ?? []
@@ -12,6 +12,7 @@ export default function ExtraWord({ unit }: { unit: BookUnit }) {
   const [check, setCheck] = useState(false)
   const good = sel.filter((s, i) => s === sol[i]).length
   const key = `wzv:${unit.id}`
+  const best = progress.best[key]
 
   const pick = (line: number, word: number) => {
     if (check) return
@@ -26,55 +27,62 @@ export default function ExtraWord({ unit }: { unit: BookUnit }) {
       setCheck(true)
     }
   }
+  /** nach dem Prüfen: falsche Wahl durchstreichen, Lösung mit Häkchen zeigen */
+  const mark = (line: number, word: number) =>
+    !check || sel[line] === sol[line] ? '' : word === sol[line] ? ' right' : word === sel[line] ? ' wrong' : ''
 
   return (
-    <div className="box wzv">
-      <div className="row between">
+    <div className="extra-word">
+      <div className="exercise-head">
         <h3 lang="es">{unit.extraWord?.title}</h3>
-        <span className="num">
-          {check ? `${good} / ${lines.length}` : progress.best[key] !== undefined ? `bisher bestes: ${progress.best[key]} / ${lines.length}` : ''}
-        </span>
+        {best !== undefined && (
+          <span className="badge">
+            Bestes Ergebnis {best}/{lines.length}
+          </span>
+        )}
       </div>
-      <p className="lead small">Tippe in jeder Zeile das überflüssige Wort an – oder „✓ korrekt“.</p>
-      <div className="lines" lang="es">
+      <p className="instruction">Tippe in jeder Zeile das überflüssige Wort an oder „korrekt“.</p>
+      <ol className="ruled task-list" lang="es">
         {lines.map(([text, extra], li) => {
-          const right = check && sel[li] === sol[li]
+          const right = sel[li] === sol[li]
           return (
-            <div key={li} className={'line' + (check ? (right ? ' good' : ' miss') : '')}>
-              <span className="n">{li + 1}</span>
-              {text.split(' ').map((w, wi) => (
+            <li key={li} data-no={li + 1} className={check ? (right ? 'ok' : 'bad') : undefined}>
+              <div className="words">
+                {text.split(' ').map((w, wi) => (
+                  <button
+                    key={wi}
+                    type="button"
+                    className={'wd' + mark(li, wi)}
+                    aria-pressed={sel[li] === wi}
+                    onClick={() => pick(li, wi)}
+                  >
+                    {w}
+                  </button>
+                ))}
                 <button
-                  key={wi}
                   type="button"
-                  className={'wd' + (sel[li] === wi ? ' sel' : '') + (check && !right && wi === sol[li] ? ' sol' : '')}
-                  aria-pressed={sel[li] === wi}
-                  onClick={() => pick(li, wi)}
+                  className={'chip' + mark(li, -1)}
+                  aria-pressed={sel[li] === -1}
+                  onClick={() => pick(li, -1)}
+                  lang="de"
                 >
-                  {w}
+                  korrekt
                 </button>
-              ))}
-              <button
-                type="button"
-                className={'okline' + (sel[li] === -1 ? ' sel' : '')}
-                aria-pressed={sel[li] === -1}
-                onClick={() => pick(li, -1)}
-                lang="de"
-              >
-                ✓ korrekt
-              </button>
+              </div>
               {check && !right && (
-                <span className="num why" lang="de">
+                <p className="reason" lang="de">
                   {extra ? `Zu viel: „${extra}“` : 'Diese Zeile ist korrekt.'}
-                </span>
+                </p>
               )}
-            </div>
+            </li>
           )
         })}
-      </div>
-      <div className="row">
+      </ol>
+      <div className="exercise-foot">
         <button type="button" className="btn dark" onClick={toggle}>
           {check ? 'Nochmal' : 'Prüfen'}
         </button>
+        <span role="status">{check && `${good} von ${lines.length} richtig`}</span>
       </div>
     </div>
   )
