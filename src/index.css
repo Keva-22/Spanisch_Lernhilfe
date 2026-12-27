@@ -2091,6 +2091,7 @@ ul.clean,
   color: var(--mute);
 }
 .sentence {
+  max-width: 66ch; /* einzelne Sätze dürfen bis 80 Zeichen lang sein */
   margin: 0 0 var(--space-2);
 }
 .task .hint {
