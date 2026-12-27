@@ -1,7 +1,7 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom'
 import ExerciseView from '../components/ExerciseView.tsx'
-import { Blocks } from '../components/Rich.tsx'
+import { Blocks, Rich } from '../components/Rich.tsx'
 import SpeakButton from '../components/SpeakButton.tsx'
 import TestRunner from '../components/TestRunner.tsx'
 import { bookUnitsOfUnit, getUnit, unitNumber } from '../content/index.ts'
@@ -22,47 +22,19 @@ export default function UnitPage({ tab }: { tab: Tab }) {
 }
 
 function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
-  const grade = getGrade(unit.grade)
-  const area = getArea(unit.area)
-  const bookUnits = bookUnitsOfUnit(unit.id)
-  const prerequisites = unit.prerequisites.map((p) => getUnit(p)).filter((u): u is Unit => !!u)
-
   return (
     <div className="page unit-page">
       <p className="crumbs no-print">
-        <Link to="/grammar">Grammatik</Link> › {grade?.title ?? `${unit.grade}. Klasse`} · {area?.title}
+        <Link to="/grammar">Grammatik</Link> › {getGrade(unit.grade)?.title ?? `${unit.grade}. Klasse`} ›{' '}
+        {getArea(unit.area)?.title}
       </p>
-      <header className="unit-header">
+      <header>
         <h1>
-          <span className="unit-number">{unitNumber(unit)}</span> {unit.title}
+          <span className="num">{unitNumber(unit)}</span> {unit.title}
         </h1>
-        <p className="lead">{unit.subtitle}</p>
-        <p className="unit-meta">
-          <span className="badge">{unit.cefr}</span> <span className="badge badge-soft">{area?.title}</span>
-          {bookUnits.map((b) => (
-            <Link
-              key={b.id}
-              to={`/grammar?u=${b.id}&t=${unit.id}`}
-              className="badge badge-unit no-print"
-              style={{ '--uc': b.color } as CSSProperties}
-            >
-              {getBook(b.book)?.short} · {b.label}
-            </Link>
-          ))}
+        <p className="lead">
+          <Rich text={unit.subtitle} />
         </p>
-        {prerequisites.length > 0 && (
-          <p className="small muted no-print">
-            Vorher können:{' '}
-            {prerequisites.map((p, i) => (
-              <span key={p.id}>
-                {i > 0 && ', '}
-                <Link to={`/unit/${p.id}`}>
-                  {unitNumber(p)} {p.title}
-                </Link>
-              </span>
-            ))}
-          </p>
-        )}
       </header>
 
       <nav className="subtabs no-print" aria-label="Teile der Einheit">
@@ -80,62 +52,114 @@ function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
   )
 }
 
-const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const matches = (query: string) => window.matchMedia(query).matches
+const scrollTo = (id: string) =>
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: matches('(prefers-reduced-motion: reduce)') ? 'auto' : 'smooth', block: 'start' })
+
+/** Inhaltsverzeichnis und Angaben zum Buch: am Laptop rechts neben dem Text, sonst eingeklappt darüber */
+function UnitAside({ unit }: { unit: Unit }) {
+  const [wide] = useState(() => matches('(min-width: 1100px)'))
+  const bookUnits = bookUnitsOfUnit(unit.id)
+  const prerequisites = unit.prerequisites.map((p) => getUnit(p)).filter((u): u is Unit => !!u)
+  const sections = [
+    ['summary', 'Auf einen Blick'],
+    ...unit.explanation.map((s, i) => [`section-${i}`, s.title]),
+    ['examples', 'Beispiele'],
+  ]
+  return (
+    <aside className="unit-aside no-print">
+      <details open={wide}>
+        <summary>Inhalt</summary>
+        <nav className="toc" aria-label="Inhalt">
+          {sections.map(([id, title]) => (
+            <button key={id} type="button" onClick={() => scrollTo(id)}>
+              <Rich text={title} />
+            </button>
+          ))}
+        </nav>
+      </details>
+      <details>
+        <summary>{prerequisites.length > 0 ? 'Im Buch und Voraussetzungen' : 'Im Buch'}</summary>
+        <dl>
+          <dt>Niveau</dt>
+          <dd>{unit.cefr}</dd>
+          <dt>Im Buch</dt>
+          <dd className="links">
+            {bookUnits.map((b) => (
+              <Link key={b.id} to={`/grammar?u=${b.id}&t=${unit.id}`}>
+                <i className="dot" style={{ '--uc': b.color } as CSSProperties} />
+                {getBook(b.book)?.short} {b.label}
+              </Link>
+            ))}
+          </dd>
+          {prerequisites.length > 0 && (
+            <>
+              <dt>Vorher können</dt>
+              <dd className="links">
+                {prerequisites.map((p) => (
+                  <Link key={p.id} to={`/unit/${p.id}`}>
+                    {unitNumber(p)} {p.title}
+                  </Link>
+                ))}
+              </dd>
+            </>
+          )}
+        </dl>
+      </details>
+    </aside>
+  )
+}
 
 function Overview({ unit }: { unit: Unit }) {
   return (
-    <>
-      <nav className="toc no-print" aria-label="Inhalt">
-        <button type="button" onClick={() => scrollTo('summary')}>
-          Auf einen Blick
-        </button>
-        {unit.explanation.map((s, i) => (
-          <button key={s.title} type="button" onClick={() => scrollTo(`section-${i}`)}>
-            {s.title}
-          </button>
-        ))}
-        <button type="button" onClick={() => scrollTo('examples')}>
-          Beispiele
-        </button>
-      </nav>
-
-      <section className="card summary-card" id="summary">
-        <div className="summary-head">
-          <h2>Auf einen Blick: {unit.title}</h2>
-          <button type="button" className="btn btn-ghost no-print" onClick={() => printOnly('summary')}>
-            🖨 Drucken
-          </button>
-        </div>
-        <Blocks blocks={unit.summary} />
-      </section>
-
-      {unit.explanation.map((section, i) => (
-        <section key={section.title} className="explanation" id={`section-${i}`}>
-          <h2>{section.title}</h2>
-          <Blocks blocks={section.blocks} />
+    <div className="overview">
+      <UnitAside unit={unit} />
+      <div>
+        <section className="summary-card" id="summary">
+          <div className="summary-head">
+            <h2>
+              Auf einen Blick<span className="print-title">: {unit.title}</span>
+            </h2>
+            <button type="button" className="btn small no-print" onClick={() => printOnly('summary')}>
+              Drucken
+            </button>
+          </div>
+          <Blocks blocks={unit.summary} />
         </section>
-      ))}
 
-      <section className="examples" id="examples">
-        <h2>Beispiele</h2>
-        <ul className="example-list">
-          {unit.examples.map((ex) => (
-            <li key={ex.es}>
-              <span className="es" lang="es">
-                {ex.es} <SpeakButton text={ex.es} />
-              </span>
-              <span className="de">{ex.de}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        {unit.explanation.map((section, i) => (
+          <section key={section.title} className="explanation" id={`section-${i}`}>
+            <h2>
+              <Rich text={section.title} />
+            </h2>
+            <Blocks blocks={section.blocks} />
+          </section>
+        ))}
 
-      <p className="next-step no-print">
-        <Link to={`/unit/${unit.id}/exercises`} className="btn btn-primary">
-          Weiter zu den Übungen →
-        </Link>
-      </p>
-    </>
+        <section className="explanation" id="examples">
+          <h2>Beispiele</h2>
+          <ul className="ruled example-list">
+            {unit.examples.map((ex) => (
+              <li key={ex.es}>
+                <SpeakButton text={ex.es} />
+                <span className="es" lang="es">
+                  {ex.es}
+                </span>
+                <span className="de">{ex.de}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="next-step no-print">
+          <Link to={`/unit/${unit.id}/exercises`} className="btn btn-primary">
+            Weiter zu den Übungen
+          </Link>
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -177,7 +201,7 @@ function Exercises({ unit }: { unit: Unit }) {
       {unit.test && unit.test.length > 0 && (
         <p className="next-step no-print">
           <Link to={`/unit/${unit.id}/test`} className="btn btn-primary">
-            Zum Mini-Test →
+            Zum Mini-Test
           </Link>
         </p>
       )}

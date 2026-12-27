@@ -1264,6 +1264,9 @@ ul.clean,
 .callout {
   margin: var(--space-4) 0;
 }
+.callout + .callout {
+  margin-top: calc(-1 * var(--space-4));
+}
 .callout::before {
   position: absolute;
   left: calc(var(--gutter) / 2 - 13px);
@@ -1896,93 +1899,140 @@ ul.clean,
   font-size: 16px;
 }
 
-/* ---------- Inhaltsseiten: Einheit, Übungen, Tests ---------- */
+/* ---------- Seiten einer Einheit: Kopf, Erklärung ---------- */
 .page {
   max-width: 980px;
 }
 .crumbs {
-  font-size: 14px;
+  margin: calc(-1 * var(--space-3)) 0 0;
+  font-size: var(--size-small);
   color: var(--mute);
-  margin: 0 0 12px;
 }
 .crumbs a {
-  color: var(--mute);
-}
-.unit-header h1 .unit-number {
-  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
 }
 .subtabs {
   display: flex;
-  gap: 4px;
   border-bottom: 1px solid var(--line);
-  margin: 16px 0;
-  overflow-x: auto;
+  margin: 0 0 var(--space-4);
 }
 .subtabs a {
-  min-height: 44px;
-  padding: 11px 14px;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: var(--space-1) var(--space-4) 0;
+  border-bottom: 3px solid transparent;
   color: var(--mute);
   font-weight: 500;
-  border-bottom: 3px solid transparent;
-  white-space: nowrap;
+  text-decoration: none;
+}
+.subtabs a:first-child {
+  padding-left: 2px;
 }
 .subtabs a.active {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
-.toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 16px;
+
+/* Nebensachen: eingeklappt über dem Text, am Laptop rechts daneben */
+.unit-aside {
+  margin-bottom: var(--space-5);
+}
+.unit-aside details {
+  margin: 0;
+}
+.unit-aside details:first-child {
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+}
+.unit-aside details + details {
+  border-top: 0;
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+}
+.unit-aside summary {
+  min-height: var(--touch);
+  font-size: var(--size-small);
 }
 .toc button {
-  font-size: 14px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  border-radius: 999px;
-  padding: 4px 12px;
+  display: block;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 1.35;
+}
+.toc button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.unit-aside dl {
+  margin: 0;
+}
+.unit-aside dt {
+  margin-top: var(--space-2);
+  font-size: var(--size-note);
   color: var(--mute);
 }
+.unit-aside dd {
+  margin: 0;
+}
+
+/* „Auf einen Blick“ ist eine große Karteikarte */
 .summary-card {
+  padding: 0 var(--space-4) var(--space-3);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  border-radius: 0 0 var(--radius-paper) var(--radius-paper);
   background: var(--card);
 }
 .summary-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-height: 56px;
+  margin: 0 calc(-1 * var(--space-4)) var(--space-3);
+  padding: 5px var(--space-4);
+  border-bottom: 2px solid var(--margin);
 }
-.summary-head h1,
 .summary-head h2 {
-  margin: 4px 0;
+  margin: 0;
+}
+.print-title {
+  display: none;
 }
 .explanation {
-  margin: 24px 0;
+  margin-top: var(--space-6);
 }
-.example-list {
-  list-style: none;
-  padding: 0;
+.example-list > li {
+  padding: var(--space-2) 0 var(--space-2) calc(var(--gutter) + var(--space-4));
 }
-.example-list li {
-  display: flex;
-  flex-direction: column;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
+.example-list .speak-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.example-list .es,
+.example-list .de {
+  display: block;
 }
 .example-list .es {
-  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.45;
 }
 .example-list .de,
 .phrase-list .de {
   color: var(--mute);
-  font-size: 15px;
+  font-size: var(--size-small);
 }
 .next-step {
-  margin: 24px 0;
+  margin: var(--space-6) 0;
 }
+
+/* ---------- Übungen, Tests ---------- */
 .level-switch {
   display: flex;
   gap: 6px;
@@ -2428,10 +2478,47 @@ ul.clean,
   font-size: 15px;
 }
 
-/* ---------- schmale Bildschirme ---------- */
+/* ---------- breite und schmale Bildschirme ---------- */
 @media (min-width: 700px) {
   .tcard.wide {
     grid-column: span 2;
+  }
+}
+@media (min-width: 1100px) {
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .unit-aside {
+    order: 1;
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+  .unit-aside details:is(:first-child, details + details) {
+    border-width: 0 0 0 2px;
+    border-radius: 0;
+  }
+  .toc button {
+    font-size: var(--size-small);
+    padding: 5px 0;
+  }
+  .unit-aside .links {
+    display: block;
+  }
+  .unit-aside .links a {
+    display: flex;
+  }
+}
+/* mit der Maus reichen kleinere Zeilen, am iPad bleiben es 44px */
+@media (min-width: 1100px) and (pointer: fine) {
+  .unit-aside summary,
+  .unit-aside .links a,
+  .toc button {
+    min-height: 34px;
   }
 }
 @media (max-width: 900px) {
@@ -2525,6 +2612,16 @@ ul.clean,
   .forms:has(th:nth-child(5)) td {
     font-size: var(--size-note);
   }
+  .forms:has(th:nth-child(5)) :is(th, td) {
+    padding-inline: 4px;
+  }
+  .table-wrap:has(> .forms th:nth-child(5)) {
+    margin-right: -12px;
+  }
+  .summary-card {
+    margin-inline: -16px;
+    border-inline: 0;
+  }
   /* zu breite Tabellen: jede Zeile als Block, links die Spaltentitel */
   .stack thead {
     display: none;
@@ -2597,9 +2694,17 @@ ul.clean,
   }
   .card,
   .box,
-  .tcard {
-    box-shadow: none;
+  .tcard,
+  tr,
+  .callout,
+  .ruled > li {
     break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
   }
   a {
     color: inherit;
@@ -2619,8 +2724,21 @@ ul.clean,
   .vt td {
     padding: 2px 6px;
   }
-  /* nur „Auf einen Blick" drucken */
-  body.print-summary .unit-page > :not(.summary-card) {
+  .table-wrap th,
+  .table-wrap td {
+    padding: 3px 8px;
+    font-size: 10.5pt;
+  }
+  p,
+  li,
+  .callout {
+    max-width: none !important;
+  }
+  .print-title {
+    display: inline;
+  }
+  /* nur „Auf einen Blick“ drucken: alles ausblenden, was weder die Karte ist noch sie enthält oder darin steht */
+  body.print-summary .unit-page :not(.summary-card, .summary-card *, :has(.summary-card)) {
     display: none !important;
   }
   body.print-summary .summary-card {
