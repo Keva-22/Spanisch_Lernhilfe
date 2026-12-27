@@ -14,12 +14,6 @@ export default function TensesPage() {
       <h1>Zeitenübersicht</h1>
       <p className="lead">Alle Zeiten auf einem Zeitstrahl – mit Bildung, Beispiel und Link zur Einheit.</p>
 
-      <div className="timeline" aria-hidden="true">
-        <span>← Vergangenheit</span>
-        <span className="now">jetzt</span>
-        <span>Zukunft →</span>
-      </div>
-
       <div className="tense-groups">
         {tenseGroups.map((group) => (
           <section key={group.id} className={`tense-group tense-${group.id}`}>
@@ -29,36 +23,38 @@ export default function TensesPage() {
               .map((t) => {
                 const linked = t.units.map((id) => getUnit(id)).filter((u): u is Unit => !!u)
                 return (
-                  <article key={t.id} className="card tense-card">
+                  <article key={t.id} className="tense-card">
                     <h3 lang="es">{t.name}</h3>
-                    <p className="small">{t.use}</p>
-                    <p className="formation small">
+                    <p>{t.use}</p>
+                    <ul className="ruled example-list">
+                      <li>
+                        <SpeakButton text={t.example.es} />
+                        <span className="es" lang="es">
+                          {t.example.es}
+                        </span>
+                        <span className="de">{t.example.de}</span>
+                      </li>
+                    </ul>
+                    <p>
                       <strong>Bildung:</strong>{' '}
                       <span lang="es">
                         <Rich text={t.formation} />
                       </span>
                     </p>
-                    <p className="example">
-                      <span lang="es">
-                        {t.example.es} <SpeakButton text={t.example.es} />
-                      </span>
-                      <br />
-                      <span className="muted">{t.example.de}</span>
-                    </p>
                     {t.signals && (
-                      <p className="small">
+                      <p>
                         <strong>Signalwörter:</strong> <em lang="es">{t.signals}</em>
                       </p>
                     )}
-                    <p className="small">
-                      {linked.length > 0
-                        ? linked.map((u) => (
-                            <Link key={u.id} to={`/unit/${u.id}`} className="unit-link">
-                              → {unitNumber(u)} {u.title}
-                            </Link>
-                          ))
-                        : <span className="muted">Einheit folgt</span>}
-                    </p>
+                    {linked.length > 0 ? (
+                      linked.map((u) => (
+                        <Link key={u.id} to={`/unit/${u.id}`} className="linkish unit-link">
+                          {unitNumber(u)} {u.title}
+                        </Link>
+                      ))
+                    ) : (
+                      <p className="mute">Einheit folgt</p>
+                    )}
                   </article>
                 )
               })}
