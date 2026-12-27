@@ -12,10 +12,15 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
 - Alle sichtbaren Texte und Erklärungen **Deutsch**; Code, Dateinamen, IDs und Routen **Englisch**.
 - Spanisch = **Spanien-Spanisch** inkl. *vosotros* (z. B. *el ordenador, el móvil, el coche, el zumo, conducir*).
   Lateinamerikanische Varianten höchstens als Hinweis.
-- Erlaubte Pakete: Vite-Template react-ts, `react-router-dom`, `vitest`. Alles andere → vorher fragen.
-- Kein Backend, Login, externe API, Tracking, UI- oder CSS-Framework. Code schlicht halten.
-- **Vorher fragen:** Dateien löschen, Datenmodell (`src/content/types.ts`) ändern.
-  Push nach jeder Phase/Einheit ist freigegeben (jeder Push auf `main` aktualisiert die Online-Version).
+- Erlaubte Pakete: Vite-Template react-ts, `react-router-dom`, `vitest`; für den Login nur das SDK des gewählten Anbieters.
+  Alles andere → vorher fragen.
+- **Login & Sync (Auftrag vom 27.12.2026):** Pflicht-Login mit dem Schul-Microsoft-Konto, Fortschritt pro Konto. Die frühere Regel
+  „kein Backend, kein Login, keine externe API“ gilt dafür nicht mehr. Plan, Regeln und Stand: **docs/AUTH-PLAN.md**.
+  Das Repo ist öffentlich: Secrets und Admin-Schlüssel **nie** in Repo oder Frontend; Schul-Domain und Tenant-ID nur als Platzhalter.
+- Weiterhin kein Tracking, keine weiteren externen Dienste, kein UI- oder CSS-Framework. Code schlicht halten.
+- **Vorher fragen:** Dateien löschen, Datenmodell (`src/content/types.ts`) ändern. Bei Login & Sync zusätzlich: Push, Deploy,
+  kostenpflichtige Dienste, spätere Änderungen am Datenbankschema.
+  Bei Inhalten ist der Push nach jeder Phase/Einheit freigegeben (jeder Push auf `main` aktualisiert die Online-Version).
 - **Online-Version auf ausdrücklichen Wunsch des Nutzers (8.12.2026):** Die Seite enthält Inhalte aus *Nuevas Perspectivas*
   (Veritas, Prüfexemplare) und ist trotzdem auf GitHub Pages online – der Nutzer kennt das Risiko. Deshalb `noindex`
   in `index.html` behalten und den Link nirgends verbreiten. Offline: `npm run dev` oder die Datei aus `npm run build:file`.
@@ -54,6 +59,7 @@ src/pages/             eine Datei pro Route (VocabPage = Tab Vokabeln auf „/")
 src/assets/fonts/      Bree Serif + Fira Sans (lokal, SIL OFL – keine Verbindung zu Google)
 materialien/           eigene Unterlagen des Nutzers (Quelle, wird nicht angezeigt)
 docs/PLAN.md           Plan mit IDs und Status
+docs/AUTH-PLAN.md      Login mit Schulkonto und Sync: Plan, Regeln, Entscheidungen
 ```
 
 **Neuer Inhalt = neue Datei.** Kein Umbau, keine Registrierung. Die ID muss vorher in `docs/PLAN.md`
