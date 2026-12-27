@@ -286,7 +286,7 @@ i[lang='es'],
 .icon,
 .fb::before,
 .callout::before,
-.task-list > li:is(:has(.fb), .ok, .bad)::after,
+.task-list > li:is(:has(.fb), .ok, .mid, .bad)::after,
 .conj-table td:has(> [class^='is-'])::after,
 .match-item.is-flash::before,
 :is(.opt, .wd, .chip):is(.right, .wrong)::before,
@@ -305,7 +305,7 @@ summary::after,
   .icon,
   .fb::before,
   .callout::before,
-  .task-list > li:is(:has(.fb), .ok, .bad)::after,
+  .task-list > li:is(:has(.fb), .ok, .mid, .bad)::after,
   .conj-table td:has(> [class^='is-'])::after,
   .match-item.is-flash::before,
   :is(.opt, .wd, .chip):is(.right, .wrong)::before,
@@ -395,7 +395,6 @@ ul.clean,
 .note {
   color: var(--mute);
   font-size: var(--size-note);
-  max-width: 76ch;
   margin-top: var(--space-5);
 }
 .keys {
@@ -644,6 +643,13 @@ ul.clean,
   border-color: var(--uc);
   color: var(--uc-ink);
   box-shadow: none;
+}
+/* Der Knopf bleibt beim Antippen gleich breit: ohne Häkchen ist dessen Platz auf beide Seiten verteilt */
+.multi {
+  padding-inline: calc(14px + 0.5em + 3px);
+}
+.multi[aria-pressed='true'] {
+  padding-inline: 14px;
 }
 .multi[aria-pressed='true']::before {
   --icon: var(--icon-check);
@@ -1787,110 +1793,134 @@ ul.clean,
 }
 
 /* ---------- Plan-Tab ---------- */
-.exam-box {
-  margin-bottom: 28px;
+.exam {
+  margin: 0 0 var(--space-6);
 }
-.exam-box h2 {
-  font-size: 24px;
+.exam summary {
+  min-height: 68px;
+  line-height: 1.3;
+}
+.exam-title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--size-large);
+}
+.exam summary .mute {
+  font-weight: 400;
+}
+.exam-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 .field {
   display: grid;
-  gap: 4px;
-  font-size: 14px;
+  gap: var(--space-1);
+  font-size: var(--size-small);
   color: var(--mute);
 }
 .field input {
   color: var(--ink);
 }
 .exam-units {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  align-items: center;
-  margin: 8px 0;
-}
-.exam-units > .mute {
-  min-width: 3.5em;
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+  margin: var(--space-3) 0;
 }
 .plan {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
+  gap: var(--space-6);
   align-items: start;
 }
-.day {
-  display: grid;
-  grid-template-columns: 5.5em minmax(0, 1fr);
-  gap: 4px 14px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+/* Lernplan: im Rand der Tag, rechts die Aufgaben */
+.days {
+  --gutter: 58px;
 }
-.day b {
-  font-family: 'Bree Serif', Georgia, serif;
-  font-weight: 400;
-  font-size: 19px;
-  white-space: nowrap;
+.days > li {
+  padding-block: var(--space-1);
 }
-.day.today b {
-  color: var(--margin);
+.days > li > b {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: var(--gutter);
+  padding: 0 5px;
+  text-align: center;
+  font-weight: 500;
+  font-size: var(--size-small);
+  line-height: 1.25;
 }
-.day label {
+.days .today {
+  background-color: var(--sel);
+}
+.days .today > b {
+  font-weight: 600;
+}
+.day-task {
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  min-height: 32px;
+  align-items: center;
+  gap: var(--space-3);
 }
-.day input {
-  width: 20px;
-  height: 20px;
-  margin-top: 3px;
+.day-task label {
+  flex: 1;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-height: var(--touch);
+  padding: 9px 0;
+  line-height: 1.4;
+}
+.day-task input {
   flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
   accent-color: var(--ink);
 }
-.go {
+.day-task :checked + span {
   color: var(--mute);
-  font-size: 14px;
 }
-.self {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px 12px;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
+.go {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
 }
-.self .r {
-  display: flex;
-  gap: 4px;
-}
-.self .r button {
-  min-height: 36px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 14px;
-}
-.self .r button[aria-pressed='true'].s2 {
-  background: var(--okb);
-  color: var(--ok);
-  border-color: var(--ok);
-}
-.self .r button[aria-pressed='true'].s1 {
-  background: var(--midb);
-  color: var(--mid);
-  border-color: var(--mid);
-}
-.self .r button[aria-pressed='true'].s0 {
-  background: var(--badb);
-  color: var(--bad);
-  border-color: var(--bad);
-}
+/* Selbsteinschätzung: das Zeichen im Rand zeigt auf einen Blick, was noch unsicher ist */
 .grp {
-  margin-top: 18px;
+  margin-top: var(--space-5);
 }
-.grp h4 {
-  font-size: 16px;
+.grp h3 {
+  margin: 0;
+}
+.task-list.self-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 246px;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: 60px;
+  padding-block: 7px;
+  line-height: 1.35;
+}
+.task-list.self-list > li:is(.ok, .mid, .bad)::after {
+  left: calc(var(--gutter) / 2 - 13px);
+  top: 17px;
+  width: 26px;
+  height: 26px;
+}
+.self-list .segmented {
+  font-size: var(--size-small);
+}
+.self-list .segmented button {
+  flex-basis: 0;
+  padding: var(--space-1);
 }
 
 /* ---------- Seiten einer Einheit: Kopf, Erklärung ---------- */
@@ -2065,7 +2095,7 @@ ul.clean,
 .task-list > li:has(.task-gap, .words)::before {
   margin-top: 9px;
 }
-.task-list > li:is(:has(.fb), .ok, .bad)::after {
+.task-list > li:is(:has(.fb), .ok, .mid, .bad)::after {
   --icon: var(--icon-bulb);
   position: absolute;
   left: calc(var(--gutter) / 2 - 15px);
@@ -2077,7 +2107,7 @@ ul.clean,
   --icon: var(--icon-check);
   background: var(--ok);
 }
-.task-list > li:has(.fb.mid)::after {
+.task-list > li:is(:has(.fb.mid), .mid)::after {
   --icon: var(--icon-almost);
   background: var(--mid);
 }
@@ -2698,11 +2728,22 @@ input.is-wrong {
     color: var(--mute);
     font-size: var(--size-note);
   }
-  .day {
-    grid-template-columns: 1fr;
+  .exam-units {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .self {
-    grid-template-columns: 1fr;
+  .exam-units .seg {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .exam-units .chip {
+    padding-inline: 2px;
+  }
+  .task-list.self-list > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .self-list .segmented {
+    grid-column: 1 / -1;
   }
   .col-pos {
     display: none;

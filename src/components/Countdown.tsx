@@ -1,17 +1,6 @@
 import { Link } from 'react-router-dom'
-import { getBookUnit } from '../content/index.ts'
-import { getBook } from '../content/meta.ts'
-import { daysUntil, longDate } from '../lib/plan.ts'
+import { daysUntil, examLabel, longDate } from '../lib/plan.ts'
 import { useProgress } from '../lib/progress.ts'
-
-/** Stoff der Schularbeit kurz: „B1 U1–U3" */
-function examLabel(units: string[]) {
-  const list = units.map((id) => getBookUnit(id)).filter((u) => !!u)
-  if (list.length === 0) return ''
-  const byBook = new Map<string, string[]>()
-  for (const u of list) byBook.set(u.book, [...(byBook.get(u.book) ?? []), u.short])
-  return [...byBook].map(([book, shorts]) => `${getBook(book)?.short} ${shorts.join(', ')}`).join(' · ')
-}
 
 /** Tage bis zur Schularbeit (Datum im Plan-Tab) */
 export default function Countdown() {
