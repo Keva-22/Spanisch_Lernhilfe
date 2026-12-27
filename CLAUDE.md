@@ -2,7 +2,7 @@
 
 Spanisch-Lernbox: statische Website (Vite + React + TypeScript, HashRouter) für Spanisch an der
 AHS-Oberstufe in Österreich (2. lebende Fremdsprache ab der 5. Klasse, Ziel B1 zur Matura).
-Aufbau und Design wie die Vorlage „Lernbox" des Nutzers: Tabs **Vokabeln · Grammatik · Schreiben · Plan · Mehr**,
+Aufbau wie die Vorlage „Lernbox" des Nutzers (Gestaltung: Abschnitt „Design"): Tabs **Vokabeln · Grammatik · Schreiben · Plan · Mehr**,
 Band-Umschalter (*Nuevas Perspectivas* A1–A2 · A2+ · B1 · eigene Wortfelder), Unidad-Chips in den Buchfarben.
 Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setzen).
 
@@ -54,6 +54,7 @@ src/lib/               Logik: answer.ts (Antwortprüfung), vocab.ts (Karten, Var
                        settings.ts (Ansicht), stored.ts (gespeicherte Daten prüfen), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
                        writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ),
                        auth.ts (Login-Logik + Tests), session.ts (Login im Browser, useAuth), auth-config.ts (Schlüssel-Prüfung) …
+src/index.css          gesamte Gestaltung (Abschnitt „Design")
 src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner,
                        AuthGate (zeigt ohne Anmeldung nur die Login-Seite) …
 src/pages/             eine Datei pro Route (VocabPage = Tab Vokabeln auf „/"); LoginPage = Login-Seite ohne Anmeldung
@@ -71,6 +72,24 @@ stehen (der Test prüft das), nach Fertigstellung Status auf ✅ setzen (wird eb
 Buch-Unidades verweisen in `grammar` auf Einheit-IDs aus dem Plan – auch auf noch nicht geschriebene
 (der Grammatik-Tab zeigt dann „Noch in Arbeit").
 **Klasse 8:** Eintrag in `grades` (`src/content/meta.ts`) + Inhalte mit `grade: 8` + Zeilen im Plan.
+
+## Design („Korrekturrand")
+
+Die rote Linie der Karteikarte läuft durch die ganze Seite wie der Rand einer korrigierten Schularbeit: links Nummer, Zeichen
+(richtig, fast, falsch) oder Lautsprecher, rechts der Satz. Alles steht in `src/index.css`: Variablen → Grundelemente → Seiten → Druck.
+
+- **Nur Variablen** für Farben (immer `light-dark()`), Schriftgrößen, Abstände (`--space-1…7`), Ecken (`--radius-paper`, `--radius-control`).
+- **Jede Farbe hat eine Aufgabe:** Blau `--es` = Spanisch · Schwarz `--ink` = Text, Knöpfe, Auswahl · Rot `--margin` = Rand und Countdown
+  (nie kleiner Text) · Grün/Ocker/Rot = richtig/fast/falsch, **immer mit Zeichen**, nie nur Farbe · Unidad-Farben nur aus den Daten (`--uc`).
+- **Schrift:** Bree Serif für Titel und Spanisch (`.es`), Fira Sans für Deutsch und Bedienung. Kursives in den Inhalten ist Spanisch:
+  Texte aus `src/content` immer mit `<Rich>` ausgeben.
+- **Bedienung:** wenige Möglichkeiten → `.segmented`; Unidades → `UnitChips` (Register); mehrere wählen → `.chip.multi`;
+  nächster Schritt → **ein** gefüllter Knopf (`.btn-primary`); Listen von Seiten → `.menu`; Links in einer Reihe → `.links`.
+- **Rand:** `.ruled` (dazu `.numbered` oder `data-no` für Nummern), `.task-list` mit `.ok/.mid/.bad`, `.callout`, `.form-list`, `table.forms`.
+- **Zeichen:** `<i className="icon">` bzw. `--icon-…` (CSS-Masken; neue auch in die `forced-colors`-Regel). Keine Emojis, keine Pfeile in Links.
+- **Mindestens:** Tippflächen 44 px (`--touch`), Felder mit 16 px Schrift, höchstens rund 70 Zeichen je Zeile (`--measure`), Kontrast nach
+  WCAG AA, sichtbarer Fokus, `prefers-reduced-motion`. Nach Änderungen bei 375, 820 und 1440 px hell und dunkel ansehen: kein Querscrollen.
+- Klassennamen gelten überall – vor einem neuen Namen mit `grep` prüfen, ob es ihn schon gibt.
 
 ## Datenmodell (Kurzfassung, Details in `src/content/types.ts`)
 
