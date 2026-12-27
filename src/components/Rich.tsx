@@ -15,7 +15,10 @@ function breakAtSlash(text: string) {
   ))
 }
 
-/** Inline-Formatierung: **fett**, *kursiv*, ~~falsch~~ */
+/** *kursiv* ist Spanisch; nur wenige deutsche Vergleiche (*der Tisch* → *la mesa*) stehen auch so da und beginnen damit: */
+const GERMAN = /^(der|die|das|ich|seit|Danke|I am)\b/i
+
+/** Inline-Formatierung: **fett**, *kursiv* (Spanisch), ~~falsch~~ */
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|~~[^~]+~~)/g)
   return (
@@ -24,7 +27,11 @@ export function Rich({ text }: { text: string }) {
         if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{breakAtSlash(part.slice(2, -2))}</strong>
         if (part.startsWith('~~') && part.endsWith('~~')) return <del key={i}>{breakAtSlash(part.slice(2, -2))}</del>
         if (part.length > 2 && part.startsWith('*') && part.endsWith('*'))
-          return <em key={i}>{breakAtSlash(part.slice(1, -1))}</em>
+          return (
+            <em key={i} lang={GERMAN.test(part.slice(1)) ? undefined : 'es'}>
+              {breakAtSlash(part.slice(1, -1))}
+            </em>
+          )
         return <Fragment key={i}>{breakAtSlash(part)}</Fragment>
       })}
     </>
