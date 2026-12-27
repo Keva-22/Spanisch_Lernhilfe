@@ -214,16 +214,20 @@ mark {
   padding: 0 2px;
 }
 select,
-input[type='text'],
-input[type='search'],
-input[type='date'],
+input:not([type='checkbox'], [type='radio']),
 textarea {
+  max-width: 100%;
   min-height: var(--touch);
   font-size: var(--size-text);
-  padding: var(--space-2) var(--space-3);
+  padding: 7px var(--space-3);
   border-radius: var(--radius-control);
   border: 1px solid var(--edge);
   background: var(--bg);
+}
+/* Safari blendet gesperrte Felder sonst aus */
+:is(input, textarea):disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
 }
 ::placeholder {
   color: var(--mute);
@@ -281,6 +285,9 @@ i[lang='es'],
 .icon,
 .fb::before,
 .callout::before,
+.task-list > li:is(:has(.fb), .ok, .bad)::after,
+.conj-table td:has(> [class^='is-'])::after,
+.match-item.is-flash::before,
 .opt.right::before,
 .opt.wrong::before,
 summary::after,
@@ -298,6 +305,9 @@ summary::after,
   .icon,
   .fb::before,
   .callout::before,
+  .task-list > li:is(:has(.fb), .ok, .bad)::after,
+  .conj-table td:has(> [class^='is-'])::after,
+  .match-item.is-flash::before,
   .opt.right::before,
   .opt.wrong::before,
   summary::after,
@@ -611,7 +621,9 @@ ul.clean,
 .chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: var(--touch);
   min-height: var(--touch);
   padding: 6px 14px;
   border: 1px solid var(--edge);
@@ -1625,12 +1637,12 @@ ul.clean,
   align-items: start;
   margin-top: 14px;
 }
-.task {
+.assignment {
   background: var(--soft);
   border-radius: var(--radius-paper);
   padding: 14px 16px;
 }
-.model .task .tag {
+.model .assignment .tag {
   background: color-mix(in srgb, var(--uc) 30%, var(--bg));
 }
 .chart {
@@ -1911,6 +1923,7 @@ ul.clean,
 .crumbs a {
   display: inline-flex;
   align-items: center;
+  min-width: var(--touch);
   min-height: var(--touch);
 }
 .subtabs {
@@ -2033,292 +2046,335 @@ ul.clean,
 }
 
 /* ---------- Übungen, Tests ---------- */
+/* Aufgaben im Korrekturrand: Nummer, darunter nach dem Prüfen ein großes Zeichen (wie von der Lehrkraft) */
 .level-switch {
-  display: flex;
-  gap: 6px;
-  margin: 8px 0 16px;
+  max-width: 560px;
 }
-.level-switch button {
-  flex: 1;
-  font-weight: 600;
-  padding: 10px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+.level-switch .num {
+  font-weight: 400;
+  color: var(--mute);
 }
-.level-switch button.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+.exercise {
+  margin-top: var(--space-6);
 }
 .exercise-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: var(--space-3);
 }
-.exercise-head h3 {
+.exercise-head h2 {
   margin: 0;
 }
 .instruction {
   font-weight: 600;
-}
-.task-instruction {
-  margin: 0 0 6px;
-  color: var(--mute);
-  font-size: 0.95em;
-}
-.task-list {
-  padding-left: 1.6em;
-  margin: 8px 0;
+  margin-bottom: 0;
 }
 .task-list > li {
-  padding: 12px 0;
-  border-bottom: 1px dashed var(--line);
+  padding: 14px 0 18px calc(var(--gutter) + var(--space-4));
 }
-.task-list > li::marker {
-  font-weight: 700;
+.task-list > li:last-child {
+  border-bottom: 0;
+}
+.task-list > li::before {
+  content: attr(data-no);
+  position: absolute;
+  left: 0;
+  width: var(--gutter);
+  text-align: center;
   color: var(--mute);
+  font-weight: 500;
 }
-.exercise-foot,
-.task-actions,
-.toolbar,
-.link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin: 12px 0 4px;
+.task-list > li:has(.task-gap)::before {
+  margin-top: 9px;
 }
-.task-actions.center {
-  justify-content: center;
+.task-list > li:is(:has(.fb), .ok, .bad)::after {
+  --icon: var(--icon-bulb);
+  position: absolute;
+  left: calc(var(--gutter) / 2 - 15px);
+  top: 46px;
+  width: 30px;
+  height: 30px;
+}
+.task-list > li:is(:has(.fb.ok), .ok)::after {
+  --icon: var(--icon-check);
+  background: var(--ok);
+}
+.task-list > li:has(.fb.mid)::after {
+  --icon: var(--icon-almost);
+  background: var(--mid);
+}
+.task-list > li:is(:has(.fb.bad), .bad)::after {
+  --icon: var(--icon-cross);
+  background: var(--bad);
+}
+.task-instruction {
+  margin: 0 0 var(--space-1);
+  color: var(--mute);
 }
 .sentence {
-  font-size: 17px;
-  margin: 2px 0 6px;
+  margin: 0 0 var(--space-2);
 }
-.sentence.de {
+.task .hint {
   color: var(--mute);
-  font-style: italic;
-}
-.hint {
-  color: var(--mute);
-  font-size: 15px;
+  font-size: var(--size-small);
 }
 .blank {
-  display: inline-block;
   color: var(--mute);
   letter-spacing: 1px;
 }
-.gap-input,
-.conj-table input,
-.text-input {
-  border: 2px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-  padding: 5px 8px;
-  max-width: 100%;
-  min-height: 40px;
+.exercise-foot,
+.task-actions,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-3);
 }
-.gap-input:focus,
-.conj-table input:focus,
-.text-input:focus {
-  outline: none;
-  border-color: var(--ink);
+.exercise-foot .muted {
+  flex: 1 1 auto;
+}
+
+/* Felder: Antworten in Füllerblau; falsche Wörter durchgestrichen, ganze Sätze nicht */
+.task input,
+.task textarea {
+  color: var(--es);
+  font-weight: 500;
+}
+/* Breite in Zeichen (steht am Feld), Ränder kommen dazu */
+input.gap-input {
+  box-sizing: content-box;
+  min-height: 28px;
+  margin: 2px 0;
+}
+input.gap-input,
+.conj-table input {
+  padding-inline: var(--space-2);
+}
+.task {
+  max-width: 720px;
 }
 .text-input {
+  display: block;
   width: 100%;
   resize: vertical;
 }
-.text-input.big {
-  font-size: 19px;
-  padding: 9px 12px;
+:is(input, textarea, .order-line).is-correct {
+  border-color: var(--ok);
+  background: var(--okb);
 }
-.is-correct {
-  border-color: var(--ok) !important;
-  background: var(--okb) !important;
+:is(input, textarea, .order-line).is-accent {
+  border-color: var(--mid);
+  background: var(--midb);
 }
-.is-wrong,
-.is-revealed {
-  border-color: var(--bad) !important;
-  background: var(--badb) !important;
+:is(input, textarea, .order-line).is-wrong {
+  border-color: var(--bad);
+  background: var(--badb);
 }
-.is-accent {
-  border-color: var(--mid) !important;
-  background: var(--midb) !important;
+input.is-wrong {
+  text-decoration: line-through 2px var(--bad);
 }
-.feedback {
-  border-radius: 10px;
-  padding: 9px 12px;
-  margin: 8px 0;
-  border-left: 4px solid;
+:is(input, textarea, .order-line).is-revealed {
+  background: var(--soft);
 }
-.feedback .reason {
-  margin: 4px 0 0;
-  font-size: 15px;
-}
-.solution {
-  font-weight: 700;
-}
-.options {
+
+/* Auswahl in einer Zeile, Zuordnen, Wörter ordnen */
+.opts.inline {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 6px 0;
 }
-.option {
-  padding: 8px 14px;
-  border-radius: 12px;
-  border: 2px solid var(--line);
-  background: var(--bg);
-  min-height: 44px;
-}
-.option:hover:not(:disabled) {
-  border-color: var(--ink);
-}
-.option.is-dim {
-  opacity: 0.5;
-}
-.conj-table {
-  width: 100%;
-  max-width: 28rem;
-}
-.conj-table th {
-  font-weight: 500;
-  color: var(--mute);
-  width: 42%;
-}
-.conj-table input {
-  width: 100%;
-}
-.cell-solution {
-  display: block;
-  color: var(--bad);
-  font-weight: 700;
-  font-size: 15px;
-}
-.given {
-  color: var(--mute);
+.opts.inline .opt {
+  min-height: var(--touch);
 }
 .match-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .match-col {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
 }
 .match-item {
-  font-size: 15px;
-  text-align: left;
-  padding: 8px 10px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 6px 10px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
   background: var(--bg);
-  min-height: 44px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.3;
 }
 .match-item.is-selected {
-  border-color: var(--ink);
-  background: var(--soft);
+  background: var(--sel);
+  box-shadow: inset 0 -3px 0 var(--ink);
 }
 .match-item.is-matched {
   border-color: var(--ok);
   background: var(--okb);
-  cursor: default;
+  color: var(--ink);
 }
 .match-item.is-flash {
   border-color: var(--bad);
   background: var(--badb);
 }
+.match-item.is-flash::before {
+  --icon: var(--icon-cross);
+  background: var(--bad);
+}
 .pair-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
+  flex: none;
+  min-width: 22px;
+  border-radius: 11px;
   background: var(--ok);
   color: var(--bg);
-  font-size: 12px;
-  margin-right: 4px;
+  font-size: var(--size-note);
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
 }
-.order-line {
-  min-height: 52px;
-  border: 2px dashed var(--line);
-  border-radius: 10px;
-  padding: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  background: var(--bg);
-}
-.order-line.is-correct,
-.order-line.is-wrong,
-.order-line.is-revealed {
-  border-style: solid;
-}
-.placeholder {
-  color: var(--mute);
-  font-size: 14px;
-}
+.order-line,
 .order-pool {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 8px 0;
 }
-.chip-placed {
-  background: var(--sel);
-  border-color: var(--ink);
+.order-line {
+  min-height: 58px;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+}
+.order-pool {
+  margin-top: var(--space-2);
+}
+.order-line .chip {
+  border-color: var(--line);
+  color: var(--es);
+}
+.placeholder {
+  padding: 0 6px;
+  color: var(--mute);
+  font-size: var(--size-small);
+  line-height: 1.35;
 }
 .wrong-sentence {
   color: var(--mute);
 }
+
+/* Konjugationstabelle zum Ausfüllen: Zeichen neben jedem Feld */
+.conj-table {
+  max-width: 28rem;
+}
+.conj-table th {
+  width: 9.5em;
+  padding: var(--space-2) 10px var(--space-2) 0;
+  border: 0;
+  font-size: var(--size-small);
+  font-weight: 400;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.conj-table td {
+  position: relative;
+  padding: var(--space-1) 30px var(--space-1) 0;
+  border: 0;
+  vertical-align: middle;
+}
+.conj-table input {
+  width: 100%;
+}
+.conj-table td:has(> [class^='is-'])::after {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  width: 24px;
+  height: 24px;
+}
+.conj-table td:has(> .is-correct)::after {
+  --icon: var(--icon-check);
+  background: var(--ok);
+}
+.conj-table td:has(> .is-accent)::after {
+  --icon: var(--icon-almost);
+  background: var(--mid);
+}
+.conj-table td:has(> .is-wrong)::after {
+  --icon: var(--icon-cross);
+  background: var(--bad);
+}
+.cell-solution {
+  display: block;
+  padding: 2px 0 var(--space-1);
+}
+.given {
+  color: var(--mute);
+}
 .self-check {
-  background: var(--soft);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
   border-radius: var(--radius-control);
-  padding: 10px 12px;
-  margin: 8px 0;
+  background: var(--soft);
 }
 .solution-line {
-  margin: 4px 0;
+  margin: var(--space-3) 0 0;
 }
+
+/* Test: „Weiter“ bleibt am unteren Rand sichtbar */
 .test-progress {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  margin-bottom: 6px;
   color: var(--mute);
-  margin-top: 16px;
 }
-.score-card {
-  text-align: center;
+.test-runner .bar {
+  margin-bottom: var(--space-4);
 }
-.review-list li {
-  margin: 6px 0;
+.test-next {
+  position: sticky;
+  bottom: var(--space-3);
+  margin-top: var(--space-3);
 }
-.review-list li.ok span:first-child {
-  color: var(--ok);
+.test-result {
+  container-type: inline-size;
 }
-.review-list li.bad span:first-child {
-  color: var(--bad);
+.test-result h2 {
+  margin-top: var(--space-6);
+}
+.review-list p {
+  margin: var(--space-1) 0 0;
+}
+
+/* Mix-Test: Auswahl */
+.mix h2 {
+  margin: var(--space-6) 0 var(--space-3);
+}
+.mix .segmented {
+  max-width: 320px;
+  margin-bottom: var(--space-3);
 }
 .unit-picker {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  margin: 8px 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+  columns: 2 300px;
 }
 .unit-picker legend {
+  padding: 0;
   font-weight: 600;
-  padding: 0 4px;
 }
 .check {
   display: flex;
-  gap: 8px;
+  gap: var(--space-3);
   align-items: center;
-  padding: 4px 0;
+  min-height: var(--touch);
+  break-inside: avoid;
 }
 
 /* Wortfeld-Liste (druckbar) */
@@ -2591,6 +2647,10 @@ ul.clean,
   }
   .opts {
     grid-template-columns: 1fr;
+  }
+  .conj-table th {
+    width: 6em;
+    padding-right: 4px;
   }
   .crow {
     grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 3em;

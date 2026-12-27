@@ -49,15 +49,18 @@ export default function TranslateView({ task, onDone }: TaskProps<TranslateTask>
       {task.free && !locked && modelShown && (
         <div className="self-check">
           <p>
-            Musterlösung: <span className="solution" lang="es">{task.answers[0]}</span>
+            Musterlösung:{' '}
+            <span className="es" lang="es">
+              {task.answers[0]}
+            </span>
           </p>
           <p className="muted">Vergleiche ehrlich – passt deine Übersetzung inhaltlich und grammatisch?</p>
           <div className="task-actions">
-            <button type="button" className="btn btn-good" onClick={() => finish('correct')}>
-              ✓ Hatte ich richtig
+            <button type="button" className="btn" onClick={() => finish('correct')}>
+              <i className="icon yes" aria-hidden="true" /> Hatte ich richtig
             </button>
-            <button type="button" className="btn btn-bad" onClick={() => finish('wrong')}>
-              ✗ Noch nicht ganz
+            <button type="button" className="btn" onClick={() => finish('wrong')}>
+              <i className="icon no" aria-hidden="true" /> Noch nicht ganz
             </button>
           </div>
         </div>
@@ -67,15 +70,20 @@ export default function TranslateView({ task, onDone }: TaskProps<TranslateTask>
         status={status}
         solution={task.free ? undefined : task.answers[0]}
         reason={task.reason}
-        title={task.free ? (status === 'correct' ? '✓ Selbst als richtig bewertet' : '✗ Selbst als falsch bewertet') : undefined}
+        title={task.free ? (status === 'correct' ? 'Selbst als richtig bewertet' : 'Selbst als falsch bewertet') : undefined}
       />
       {task.free && locked && (
         <p className="solution-line">
-          Musterlösung: <span className="solution" lang="es">{task.answers[0]}</span>
+          Musterlösung:{' '}
+            <span className="es" lang="es">
+              {task.answers[0]}
+            </span>
         </p>
       )}
       {!task.free && locked && task.answers.length > 1 && (
-        <p className="muted small">Auch richtig: {task.answers.slice(1).join(' · ')}</p>
+        <p className="muted small">
+          Auch richtig: <span lang="es">{task.answers.slice(1).join(' / ')}</span>
+        </p>
       )}
     </div>
   )

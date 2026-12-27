@@ -32,9 +32,11 @@ function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
         <h1>
           <span className="num">{unitNumber(unit)}</span> {unit.title}
         </h1>
-        <p className="lead">
-          <Rich text={unit.subtitle} />
-        </p>
+        {tab === 'overview' && (
+          <p className="lead">
+            <Rich text={unit.subtitle} />
+          </p>
+        )}
       </header>
 
       <nav className="subtabs no-print" aria-label="Teile der Einheit">
@@ -173,7 +175,7 @@ function Exercises({ unit }: { unit: Unit }) {
 
   return (
     <>
-      <div className="level-switch no-print" role="tablist" aria-label="Schwierigkeit">
+      <div className="segmented level-switch no-print" role="tablist" aria-label="Schwierigkeit">
         {available.map((l) => {
           const all = unit.exercises.filter((e) => e.level === l.id)
           const done = all.filter((e) => progress.exercises[e.id]).length
@@ -183,12 +185,10 @@ function Exercises({ unit }: { unit: Unit }) {
               type="button"
               role="tab"
               aria-selected={l.id === level}
-              className={l.id === level ? 'active' : ''}
               onClick={() => setParams({ level: l.id }, { replace: true })}
             >
-              {l.title}
-              <span className="small">
-                {' '}
+              {l.title}{' '}
+              <span className="num">
                 {done}/{all.length}
               </span>
             </button>

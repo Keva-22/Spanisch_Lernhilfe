@@ -45,7 +45,7 @@ export default function ModelTexts({ t }: { t: TextType }) {
       <div className="sec">
         <h2>Mustertext</h2>
         <div className="model">
-          <div className="task">
+          <div className="assignment">
             <p>
               <b>Aufgabe:</b> {t.model.task}
             </p>
@@ -100,7 +100,7 @@ export default function ModelTexts({ t }: { t: TextType }) {
       </div>
       <div className="model" style={style}>
         <div>
-          <div className="task">
+          <div className="assignment">
             <span className="tag">{m.title}</span>
             <p>
               <b>Aufgabe:</b> <span lang="es">{m.task}</span>

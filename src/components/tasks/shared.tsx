@@ -25,7 +25,7 @@ export function TaskActions({
         </button>
       )}
       {onReveal && (
-        <button type="button" className="btn btn-ghost" onClick={onReveal}>
+        <button type="button" className="btn" onClick={onReveal}>
           Lösung zeigen
         </button>
       )}
@@ -33,11 +33,12 @@ export function TaskActions({
   )
 }
 
-const TITLES: Record<Exclude<Status, 'open'>, string> = {
-  correct: '✓ Richtig!',
-  accent: '≈ Fast – Akzent!',
-  wrong: '✗ Leider falsch.',
-  revealed: '👁 Lösung',
+/** Aussehen (dieselben Kästen wie im Vokabeltrainer) und Text; das große Zeichen im Rand hängt an diesen Klassen */
+const LOOK: Record<Exclude<Status, 'open'>, [className: string, title: string]> = {
+  correct: ['fb ok', 'Richtig!'],
+  accent: ['fb mid', 'Fast – Akzent!'],
+  wrong: ['fb bad', 'Leider falsch.'],
+  revealed: ['fb', 'Lösung'],
 }
 
 export function Feedback({
@@ -51,19 +52,25 @@ export function Feedback({
   solution?: string
   title?: string
 }) {
-  if (status === 'open') return null
+  // role="status" steht schon vorher da, sonst lesen Bildschirmleser die Rückmeldung nicht vor
   return (
-    <div className={`feedback is-${status}`} role="status">
-      <strong>{title ?? TITLES[status]}</strong>
-      {status !== 'correct' && solution && (
-        <>
-          {' '}
-          Richtig: <span className="solution" lang="es">{solution}</span>
-        </>
+    <div role="status">
+      {status !== 'open' && (
+        <div className={LOOK[status][0]}>
+          <p>
+            {title ?? LOOK[status][1]}
+            {status !== 'correct' && solution && (
+              <>
+                {status === 'revealed' ? ': ' : ' Richtig: '}
+                <span lang="es">{solution}</span>
+              </>
+            )}
+          </p>
+          <p className="reason">
+            <Rich text={reason} />
+          </p>
+        </div>
       )}
-      <p className="reason">
-        <Rich text={reason} />
-      </p>
     </div>
   )
 }
