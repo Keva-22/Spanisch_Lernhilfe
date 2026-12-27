@@ -73,7 +73,7 @@
   --size-large: 20px;
   --size-h2: clamp(23px, 2.4vw, 26px);
   --size-h1: clamp(26px, 3vw, 32px);
-  --measure: 60ch; /* rund 70 Zeichen je Zeile */
+  --measure: 56ch; /* rund 70 Zeichen je Zeile */
 
   /* Abstände */
   --space-1: 4px;
@@ -272,6 +272,7 @@ i[lang='es'],
 
 /* Zeichen */
 .icon,
+.fb::before,
 summary::after,
 .multi[aria-pressed='true']::before {
   content: '';
@@ -285,6 +286,7 @@ summary::after,
 }
 @media (forced-colors: active) {
   .icon,
+  .fb::before,
   summary::after,
   .multi[aria-pressed='true']::before {
     forced-color-adjust: none;
@@ -403,6 +405,12 @@ ul.clean,
 }
 .brand {
   grid-area: brand;
+}
+.brand:only-child {
+  grid-column: 1 / -1;
+}
+.brand .mute {
+  margin: 0;
 }
 .brand h1 {
   font-size: clamp(22px, 2.4vw, 28px);
@@ -811,30 +819,150 @@ ul.clean,
   opacity: 1;
 }
 
+/* ---------- Karteikarte ---------- */
+/* Kopfzeile, rote Linie, dann Zeilen im Abstand von 34px. Jeder Text steht auf einer Zeile:
+   top gleicht aus, dass größere Schrift tiefer säße (Bree 0.4em, Fira 0.335em, aus den Schriftmaßen). */
+.icard {
+  --uc: var(--ink);
+  --row: 34px;
+  --head: 44px;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--head) + 5 * var(--row) + 6px);
+  padding: calc(var(--head) + var(--row) + 2px) var(--space-4) var(--row);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--uc);
+  border-radius: 0 0 var(--radius-paper) var(--radius-paper);
+  background:
+    linear-gradient(var(--margin), var(--margin)) 0 var(--head) / 100% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px) var(--row)) 0
+      calc(var(--head) + 2px) no-repeat,
+    var(--card);
+  text-align: center;
+}
+.icard > * {
+  position: relative;
+  top: calc(var(--row) / 2 - 2px - 0.335em);
+  display: block;
+  margin: 0;
+  line-height: var(--row);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.icard .tab {
+  position: absolute;
+  left: var(--space-4);
+  right: 100px;
+  top: 0;
+  line-height: var(--head);
+  font-size: var(--size-small);
+  font-weight: 500;
+  color: var(--mute);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Schriftgröße nach Textlänge (--n): kurze Wörter groß, lange passen in eine Zeile oder brechen bei 26px um */
+.icard .word {
+  font-size: clamp(26px, min((100cqi - 40px) * 2.1 / var(--n, 12), 10cqi), 44px);
+  font-weight: 500;
+}
+.icard .ans {
+  font-size: clamp(22px, 3cqi, 26px);
+  font-weight: 500;
+}
+.icard [lang='es'] {
+  top: calc(var(--row) / 2 - 2px - 0.4em);
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--es);
+}
+.icard .hint,
+.icard .pas {
+  font-size: var(--size-note);
+  color: var(--mute);
+}
+.icard .hint {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Rückmeldung: Zeichen, Wort und Farbe */
+.fb {
+  position: relative;
+  margin-top: var(--space-3);
+  padding: 10px 14px 10px 46px;
+  border-radius: var(--radius-control);
+  background: var(--soft);
+  font-weight: 500;
+}
+.fb::before {
+  --icon: var(--icon-cross);
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  width: 24px;
+  height: 24px;
+}
+.fb.ok {
+  background: var(--okb);
+}
+.fb.ok::before {
+  --icon: var(--icon-check);
+  background: var(--ok);
+}
+.fb.bad {
+  background: var(--badb);
+}
+.fb.bad::before {
+  background: var(--bad);
+}
+.fb.mid {
+  background: var(--midb);
+}
+.fb.mid::before {
+  --icon: var(--icon-almost);
+  background: var(--mid);
+}
+.fb small {
+  display: block;
+  font-size: var(--size-small);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.fb p:last-child {
+  margin: 0;
+}
+.fb [lang='es'] {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--es);
+}
+
 /* ---------- Anmeldung ---------- */
 .login {
-  max-width: 560px;
-  margin: 0 auto;
+  container-type: inline-size;
+  max-width: 520px;
+  margin: clamp(var(--space-4), 7vh, 96px) auto 0;
 }
-.login .callout {
-  margin-bottom: 40px;
+.login .fb {
+  margin: 0 0 var(--space-5);
 }
-/* Text steht auf den Linien der Karteikarte (Abstand 34px) */
 .login .icard {
-  justify-content: flex-start;
-  gap: 0;
-  padding-top: 52px;
-}
-.login .icard p {
-  margin: 0;
-  line-height: 34px;
-  text-wrap: balance;
-}
-.login .icard .word {
-  line-height: 68px;
+  padding-bottom: calc(2 * var(--row));
 }
 .login .icard .btn {
-  margin-top: 28px;
+  display: inline-flex;
+  top: 0;
+  margin-top: calc(var(--row) + 6px);
+  padding: 0 var(--space-5);
+  min-height: 52px;
+  line-height: 1.25;
 }
 
 /* ---------- Vokabeln ---------- */
@@ -870,83 +998,6 @@ ul.clean,
   margin-bottom: 10px;
   flex-wrap: wrap;
 }
-/* Karteikarte mit roter Randlinie und Unidad-Reiter */
-.icard {
-  --uc: var(--ink);
-  --uc-ink: var(--bg);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 300px;
-  margin-top: 24px;
-  padding: 56px 28px 34px;
-  border: 1px solid var(--line);
-  border-radius: 6px 14px 14px 14px;
-  background-color: var(--card);
-  background-image:
-    linear-gradient(var(--margin), var(--margin)),
-    repeating-linear-gradient(to bottom, transparent 0 33px, var(--rule) 33px 34px);
-  background-size:
-    100% 2px,
-    100% 100%;
-  background-position:
-    0 46px,
-    0 46px;
-  background-repeat: no-repeat, no-repeat;
-}
-button.icard {
-  font: inherit;
-  color: inherit;
-}
-.icard .tab {
-  position: absolute;
-  left: -1px;
-  top: -24px;
-  height: 24px;
-  max-width: calc(100% - 20px);
-  padding: 3px 14px 0;
-  border-radius: 8px 8px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: var(--uc);
-  color: var(--uc-ink);
-}
-.icard .word {
-  font-family: 'Bree Serif', Georgia, serif;
-  font-size: clamp(28px, 5vw, 44px);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-.icard .ans {
-  font-size: clamp(20px, 3vw, 26px);
-  color: var(--mute);
-  overflow-wrap: anywhere;
-}
-.icard .ans b {
-  color: var(--ink);
-  font-weight: 500;
-}
-.icard .hint {
-  position: absolute;
-  bottom: 10px;
-  left: 0;
-  right: 0;
-  font-size: 13px;
-  color: var(--mute);
-}
-.icard .pas {
-  font-size: 13px;
-  color: var(--mute);
-  font-style: italic;
-}
 .flipin {
   animation: rise 0.25s ease-out;
 }
@@ -958,11 +1009,6 @@ button.icard {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flipin {
-    animation: none;
   }
 }
 .acts {
@@ -1003,30 +1049,6 @@ button.icard {
   background: var(--badb);
   border-color: var(--bad);
   color: var(--bad);
-}
-.fb {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--soft);
-}
-.fb.ok {
-  background: var(--okb);
-  color: var(--ok);
-}
-.fb.bad {
-  background: var(--badb);
-  color: var(--bad);
-}
-.fb.mid {
-  background: var(--midb);
-  color: var(--mid);
-}
-.fb small {
-  display: block;
-  color: var(--ink);
-  opacity: 0.85;
-  margin-top: 4px;
 }
 .next-row {
   margin-top: 12px;
@@ -2336,10 +2358,6 @@ ul.checklist li::before {
   }
   .opts {
     grid-template-columns: 1fr;
-  }
-  .icard {
-    min-height: 250px;
-    padding: 50px 16px 34px;
   }
   .crow {
     grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 3em;

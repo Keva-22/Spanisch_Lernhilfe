@@ -17,25 +17,25 @@ export default function LoginPage({ state }: { state: Exclude<AuthState, { statu
     <>
       <header className="top">
         <div className="wrap head">
-          <div>
+          <div className="brand">
             <h1>Spanisch · Lernbox</h1>
-            <p className="sub">Vokabeln, Grammatik und Schreiben für die Oberstufe</p>
+            <p className="mute">Vokabeln, Grammatik und Schreiben für die Oberstufe</p>
           </div>
         </div>
       </header>
       <main className="wrap view">
         <section className="login">
           {!loading && state.problem && (
-            <div className="callout callout-warning" role="alert">
-              <div>
-                <p>{PROBLEMS[state.problem]}</p>
-                {state.detail && <p className="mute">Technische Angabe: {state.detail}</p>}
-              </div>
+            <div className="fb bad" role="alert">
+              <p>{PROBLEMS[state.problem]}</p>
+              {state.detail && <p className="mute">Technische Angabe: {state.detail}</p>}
             </div>
           )}
           <div className="icard">
             <span className="tab">Anmelden</span>
-            <p className="word">¡Hola!</p>
+            <p className="word" lang="es">
+              ¡Hola!
+            </p>
             {loading ? (
               <p role="status">Anmeldung läuft …</p>
             ) : (
