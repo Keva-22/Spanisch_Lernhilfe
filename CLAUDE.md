@@ -23,7 +23,7 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
   Bei Inhalten ist der Push nach jeder Phase/Einheit freigegeben (jeder Push auf `main` aktualisiert die Online-Version).
 - **Online-Version auf ausdrücklichen Wunsch des Nutzers (8.12.2026):** Die Seite enthält Inhalte aus *Nuevas Perspectivas*
   (Veritas, Prüfexemplare) und ist trotzdem auf GitHub Pages online – der Nutzer kennt das Risiko. Deshalb `noindex`
-  in `index.html` behalten und den Link nirgends verbreiten. Offline: `npm run dev` oder die Datei aus `npm run build:file`.
+  in `index.html` behalten und den Link nirgends verbreiten. Lokal: `npm run dev` (für den Login braucht es `.env`).
 - Fehler nach 2 Versuchen nicht gelöst → stoppen und Problem beschreiben.
 - Commit nach jeder Einheit; Commit-Nachrichten auf Deutsch, kurz.
 
@@ -31,10 +31,9 @@ Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setz
 
 | Befehl | Zweck |
 |---|---|
-| `npm run dev` | Entwicklungsserver (http://localhost:5173) |
+| `npm run dev` | Entwicklungsserver (http://localhost:5173 – fester Port, nur diese Adresse ist beim Login erlaubt) |
 | `npm test` | Vitest: Inhalte + Antwortprüfung (muss grün sein) |
 | `npm run build` | Typecheck + Build nach `dist/` (muss fehlerfrei sein) |
-| `npm run build:file` | ganze Lernbox als **eine Datei** `dist/Spanisch-Lernbox.html` (Doppelklick, offline; nur privat, nicht weitergeben) |
 | `npm run lint` | oxlint |
 
 ## Struktur
@@ -53,13 +52,18 @@ src/content/           Inhalte (nur Daten, kein UI)
   content.test.ts      Inhaltsprüfung
 src/lib/               Logik: answer.ts (Antwortprüfung), vocab.ts (Karten, Varianten), progress.ts (Fortschritt),
                        settings.ts (Ansicht), stored.ts (gespeicherte Daten prüfen), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
-                       writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ) …
-src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner …
-src/pages/             eine Datei pro Route (VocabPage = Tab Vokabeln auf „/")
+                       writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ),
+                       auth.ts (Login-Logik + Tests), session.ts (Login im Browser, useAuth), auth-config.ts (Schlüssel-Prüfung) …
+src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner,
+                       AuthGate (zeigt ohne Anmeldung nur die Login-Seite) …
+src/pages/             eine Datei pro Route (VocabPage = Tab Vokabeln auf „/"); LoginPage = Login-Seite ohne Anmeldung
 src/assets/fonts/      Bree Serif + Fira Sans (lokal, SIL OFL – keine Verbindung zu Google)
 materialien/           eigene Unterlagen des Nutzers (Quelle, wird nicht angezeigt)
 docs/PLAN.md           Plan mit IDs und Status
 docs/AUTH-PLAN.md      Login mit Schulkonto und Sync: Plan, Regeln, Entscheidungen
+docs/AUTH-SETUP.md     Login einrichten: Klick-Anleitung für Supabase, Microsoft, GitHub + Fehlersuche
+supabase/login.sql     Datenbank: wer hinein darf, Profile, Zugriffsregeln (führt der Nutzer im SQL Editor aus)
+.env.example           Vorlage für .env (zwei öffentliche Werte; .env selbst steht in .gitignore)
 ```
 
 **Neuer Inhalt = neue Datei.** Kein Umbau, keine Registrierung. Die ID muss vorher in `docs/PLAN.md`
@@ -181,9 +185,19 @@ Reparatur-Knöpfe (Startseite, Ansicht zurücksetzen, alles zurücksetzen).
 Übungs-, Unidad- und Wortfeld-IDs **nie umbenennen**; das spanische Wort (`es`) ist Teil des Vokabel-Schlüssels –
 Tippfehler darin dürfen korrigiert werden, der Lernstand dieses einen Worts beginnt dann neu.
 
+## Login
+
+- **Wer hinein darf, entscheidet nur der Server:** Supabase prüft den Tenant, `supabase/login.sql` prüft Tenant-ID, Herkunft (`idp`) und
+  E-Mail-Domain – vor der Kontoanlage und bei jedem Datenzugriff. Das Frontend zeigt nur an.
+- Browser-Einträge: `spanisch-lernhilfe:auth:v1` (Sitzung der Bibliothek) und `spanisch-lernhilfe:account:v1` (angemeldetes Konto) – nie umbenennen.
+  Ändern darf sie nur der Tab, in dem man sich an- oder abmeldet; andere Tabs lesen mit (`sync`).
+- Antworten 402, 429 und 5xx gelten als „kein Internet“ und dürfen niemanden abmelden (`isOutage`).
+- `vite.config.ts` bricht Start und Build ab, wenn in `VITE_…` ein geheimer Schlüssel steht. Diese Prüfung nicht umgehen.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` testet, baut und veröffentlicht die Seite bei jedem Push auf `main` auf GitHub Pages
 (Settings → Pages → Source: „GitHub Actions“). Das ist der **einzige** Pages-Workflow – keine weiteren anlegen
-(ein Workflow, der das Repo ungebaut hochlädt, zeigt nur eine weiße Seite). Ob das Repo privat ist, entscheidet der
+(ein Workflow, der das Repo ungebaut hochlädt, zeigt nur eine weiße Seite). Die zwei Login-Werte kommen aus den GitHub-Variablen;
+fehlen sie, bricht der Deploy ab und die alte Version bleibt online. Ob das Repo privat ist, entscheidet der
 Nutzer; Pages mit privatem Repo braucht GitHub Pro.

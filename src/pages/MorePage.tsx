@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { textTypes, units, unitsOfArea } from '../content/index.ts'
 import { verbs } from '../content/verbs.ts'
+import { auth, useAuth } from '../lib/session.ts'
 
 const LINKS = [
   { to: '/search', title: 'Suche', text: 'Einheiten, Vokabeln aller Bände und Textsorten durchsuchen' },
@@ -17,6 +18,7 @@ const LINKS = [
 ]
 
 export default function MorePage() {
+  const login = useAuth()
   return (
     <section className="more-tab">
       <h2>Mehr</h2>
@@ -31,6 +33,18 @@ export default function MorePage() {
           </Link>
         ))}
       </div>
+      {login.status === 'signed-in' && (
+        <div className="sec">
+          <h3>Konto</h3>
+          <p>
+            Angemeldet als <b>{login.account.name}</b> ({login.account.email}).
+          </p>
+          <p className="mute">Dein Fortschritt ist im Moment nur in diesem Browser gespeichert.</p>
+          <button type="button" className="btn" onClick={() => void auth.signOut()}>
+            Abmelden
+          </button>
+        </div>
+      )}
     </section>
   )
 }

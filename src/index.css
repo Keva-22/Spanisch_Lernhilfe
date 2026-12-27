@@ -673,6 +673,32 @@ ul.clean,
   opacity: 1;
 }
 
+/* ---------- Anmeldung ---------- */
+.login {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.login .callout {
+  margin-bottom: 40px;
+}
+/* Text steht auf den Linien der Karteikarte (Abstand 34px) */
+.login .icard {
+  justify-content: flex-start;
+  gap: 0;
+  padding-top: 52px;
+}
+.login .icard p {
+  margin: 0;
+  line-height: 34px;
+  text-wrap: balance;
+}
+.login .icard .word {
+  line-height: 68px;
+}
+.login .icard .btn {
+  margin-top: 28px;
+}
+
 /* ---------- Vokabeln ---------- */
 .filters {
   display: flex;

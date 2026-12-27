@@ -1,6 +1,7 @@
 # AUTH-PLAN – Login mit dem Schul-Microsoft-Konto, Fortschritt pro Konto
 
-Stand 27.12.2026 · **Phase 1: nur Plan, noch kein Code.** Dieser Auftrag hebt die frühere Regel „kein Backend, kein Login,
+Stand 27.12.2026 · Phase 1 (Plan) freigegeben · **Phase 2 (Login) gebaut, Test mit echtem Schulkonto offen** · Phase 3 (Sync) danach.
+Einrichtung Klick für Klick: [AUTH-SETUP.md](AUTH-SETUP.md). Dieser Auftrag hebt die frühere Regel „kein Backend, kein Login,
 keine externe API“ auf (in `CLAUDE.md` angepasst).
 
 - **[unsicher]** = in der offiziellen Doku nicht bestätigt oder hängt von deiner Schule ab. Zahlen in Klammern = Quellen am Ende.
@@ -68,7 +69,9 @@ Administratorzustimmung erteilen · geheimer Clientschlüssel (höchstens 24 Mon
 ### Mail an die IT
 
 Vorher `[Name]`, `[Klasse]` und `[REF]` ersetzen. Das Kürzel `<REF>` bekommst du so: auf supabase.com mit deiner **privaten** E-Mail ein Konto
-anlegen → „New project“ → Region *Central EU (Frankfurt)* → Datenbank-Passwort erzeugen lassen und im Passwortmanager speichern.
+anlegen → „New project“ → Region *Central EU (Frankfurt)*, evtl. erst über *Need a specific region?* sichtbar („Europe“ reicht nicht:
+Dazu gehören auch London und Zürich, und ändern kann man es nicht mehr [7]) → Datenbank-Passwort erzeugen lassen und im
+Passwortmanager speichern.
 Danach steht es in der Adresszeile: `supabase.com/dashboard/project/<REF>`.
 
 > **Betreff:** Bitte um App-Registrierung für ein Lernprojekt (Anmeldung mit Schulkonto)
@@ -136,7 +139,9 @@ rund 1 MB (Schätzung) – 500 MB reichen für mehrere hundert Schüler:innen.
 **Zugriffsregeln (in der Datenbank, nicht im Frontend):**
 1. Lesen, anlegen, ändern, löschen: nur eigene Zeilen. Ohne Login: gar nichts.
 2. Zusätzlich nur, wenn das Konto wirklich zur Schule gehört: **Tenant-ID der Schule und** E-Mail auf `@<SCHUL-DOMAIN>`. Die
-   Tenant-ID allein reicht nicht ganz: Auch Gäste, z. B. ins Schul-Teams eingeladene Externe, bekommen sie [25].
+   Tenant-ID allein reicht nicht ganz: Auch Gäste, z. B. ins Schul-Teams eingeladene Externe, bekommen sie [25]. Auch die E-Mail
+   allein nicht: Bei „Single Tenant“ kann Microsoft unbestätigte Adressen senden [1]. Darum prüft die Datenbank zusätzlich das Feld
+   `idp`, in dem Microsoft bei Gästen die wirkliche Herkunft nennt [27].
    (Plan B: bestätigte E-Mail auf `@<SCHUL-DOMAIN>`.)
 3. Vor der Kontoanlage prüft eine Datenbankfunktion dasselbe und lehnt fremde Konten ab [3].
 
@@ -199,10 +204,11 @@ IP-Adresse – auch das kommt in die Datenschutzseite.
   nicht besucht [23] → einmal neu anmelden, der Fortschritt ist im Konto. Verloren wäre nur, was offline gemacht und noch nicht
   gesendet wurde. Das Symbol am Home-Bildschirm testen wir in Phase 2 extra, weil es einen eigenen Speicher haben kann.
 - Pause abfangen: Ein pausiertes Projekt antwortet mit Fehler 540 [26]. Das SDK würde dann abmelden; ich behandle den Fehler wie
-  „kein Internet“, damit man angemeldet bleibt.
+  „kein Internet“, damit man angemeldet bleibt. Dasselbe gilt bei Überlastung (429), die im Schulnetz mit einer gemeinsamen
+  IP-Adresse vorkommen kann.
 
 **Änderungen im Projekt:** einzige neue Abhängigkeit `@supabase/supabase-js` · Login-Seite im bestehenden Stil, Abmelden im Tab
-„Mehr“ · Datenbankregeln als SQL-Datei (du führst sie im Dashboard aus) · `.env.example`, `.env` in `.gitignore` · `deploy.yml`
+„Mehr“ · Datenbankregeln als SQL-Datei `supabase/login.sql` (du führst sie im Dashboard aus) · `.env.example`, `.env` in `.gitignore` · `deploy.yml`
 bekommt die zwei öffentlichen Werte aus den GitHub-Einstellungen · Phase 3: Sync, Datenschutzseite, Konto löschen, Tests.
 
 **Regeln aus dem Auftrag:** eigener Branch `feature/school-login`, Commit nach jeder Phase, Stopp nach Phase 1 und 2 · nur nach
@@ -217,22 +223,20 @@ grün sind, „Konto A kommt nicht an Konto B“ nachgewiesen ist und Checkliste
 - Nach der Matura löscht die Schule vermutlich dein Schulkonto [unsicher] – dann kommst auch du nicht mehr hinein. Das Supabase-Konto
   deshalb mit deiner **privaten** E-Mail anlegen.
 
-## 8. Entscheidungen
+## 8. Entscheidungen (freigegeben am 27.12.2026)
 
-1. **Anbieter:** Supabase, Region Frankfurt? *(Empfehlung: ja)*
-2. **Microsoft:** Weg A, Mail an die IT? *(Empfehlung: ja; lehnt sie ab → Plan B)*
-3. **Einzeldatei** `Spanisch-Lernbox.html` (`npm run build:file`): Der Microsoft-Login kann nicht zu einer lokalen Datei
-   zurückspringen, dort geht also weder Login noch Sync. Den Befehl streichen *(Empfehlung)* oder als Version ohne Login nur für dich
-   behalten? Deine jetzige Datei funktioniert in beiden Fällen weiter.
-4. **Schul-Domain und Tenant-ID** brauche ich in Phase 2. Tenant-ID: Seite
-   `https://login.microsoftonline.com/<SCHUL-DOMAIN>/v2.0/.well-known/openid-configuration` öffnen; sie steht im Feld `issuer`.
+1. **Anbieter:** Supabase, Free Plan, Region Frankfurt.
+2. **Microsoft:** Weg A, Mail an die IT. Lehnt sie ab → Plan B.
+3. **Einzeldatei** `Spanisch-Lernbox.html`: gestrichen, weil der Microsoft-Login nicht zu einer lokalen Datei zurückspringen kann.
+   Eine schon heruntergeladene Datei funktioniert weiter, ohne Login und Sync.
+4. **Schul-Domain und Tenant-ID** trägst du selbst in Supabase ein (AUTH-SETUP.md, Schritt 3) – im Repo stehen sie nie.
 
 ## Quellen
 
-Supabase (1–8, 18, 21, 22) und Microsoft (9–11, 25) direkt im Quelltext der offiziellen Doku gelesen (GitHub, 27.12.2026).
+Supabase (1–8, 18, 21, 22) und Microsoft (9–11, 25, 27) direkt im Quelltext der offiziellen Doku gelesen (GitHub, 27.12.2026).
 Firebase, WebKit, RIS, GitHub Education, Google und 26: über Suchtreffer dieser Seiten, nicht im Volltext.
 
-1. Supabase, Login mit Azure: https://supabase.com/docs/guides/auth/social-login/auth-azure
+1. Supabase, Login mit Azure: https://supabase.com/docs/guides/auth/social-sign-in/auth-azure
 2. Supabase Auth, Quellcode der Tenant-Prüfung: https://github.com/supabase/auth/blob/master/internal/api/provider/azure.go und
    `internal/api/token_oidc.go`
 3. Supabase, Regel vor der Kontoanlage: https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook
@@ -255,9 +259,10 @@ Firebase, WebKit, RIS, GitHub Education, Google und 26: über Suchtreffer dieser
 18. Supabase, API-Schlüssel: https://supabase.com/docs/guides/getting-started/api-keys
 19. RIS, § 4 DSG: https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212006/NOR40212006.html
 20. GitHub Education: https://education.github.com/pack
-21. Supabase, Rücksprungadressen: https://supabase.com/docs/guides/auth/redirect-urls
+21. Supabase, Rücksprungadressen: https://supabase.com/docs/guides/auth/concepts/redirect-urls
 22. Supabase, Sitzungen: https://supabase.com/docs/guides/auth/sessions
 23. WebKit, Speicher in Safari: https://webkit.org/tracking-prevention/
 24. Google, Gmail-Limits: https://support.google.com/mail/answer/22839
 25. Microsoft, Kontotyp „Single tenant“ gilt auch für Gäste: https://learn.microsoft.com/entra/identity-platform/quickstart-register-app
 26. Supabase, Fehler 540 bei Pause: https://supabase.com/docs/guides/troubleshooting/http-status-codes
+27. Microsoft, Angaben im Token (`idp`, `email`, `tid`): https://learn.microsoft.com/entra/identity-platform/id-token-claims-reference

@@ -1,7 +1,8 @@
 # Baut die Seite und veröffentlicht sie auf GitHub Pages – ausdrücklicher Wunsch des Nutzers (8.12.2026),
 # obwohl sie Buchinhalte enthält (Nuevas Perspectivas, Veritas). Seite mit noindex; Link nicht weitergeben.
 # Startet bei jedem Push auf main oder manuell (Actions → Run workflow).
-# Voraussetzung: Settings → Pages → Source: „GitHub Actions“.
+# Voraussetzungen: Settings → Pages → Source: „GitHub Actions“; Settings → Secrets and variables → Actions → Variables:
+# die zwei öffentlichen Werte für den Login (docs/AUTH-SETUP.md). Geheime Schlüssel gehören nicht hierher.
 name: Deploy to GitHub Pages
 
 on:
@@ -21,7 +22,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
     steps:
+      - name: Login-Einstellungen vorhanden?
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Es fehlen die Variablen VITE_SUPABASE_URL und/oder VITE_SUPABASE_PUBLISHABLE_KEY (docs/AUTH-SETUP.md). Es wurde nichts veröffentlicht, die Website bleibt, wie sie ist."
+            exit 1
+          fi
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
