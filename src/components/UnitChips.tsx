@@ -25,7 +25,7 @@ export default function UnitChips({
   label: string
 }) {
   return (
-    <div className="register" role="group" aria-label={label} style={colors(options.find((o) => o.id === value))}>
+    <div className="register no-print" role="group" aria-label={label} style={colors(options.find((o) => o.id === value))}>
       {options.map((o) => (
         <button
           key={o.id}
