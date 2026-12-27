@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { normalize } from '../../lib/answer.ts'
 import { textOn } from '../../lib/color.ts'
 import { insertChar, spanishInputProps } from '../../lib/input.ts'
 import { getProgress, markWord, useProgress } from '../../lib/progress.ts'
 import type { VocabMode } from '../../lib/settings.ts'
 import { canSpeak, speak } from '../../lib/speech.ts'
-import { buildDeck, checkVocab, quizOptions, speakable, type VocabItem, type VocabResult } from '../../lib/vocab.ts'
+import { buildDeck, checkVocab, speakable, type VocabItem, type VocabResult } from '../../lib/vocab.ts'
 import AccentBar from '../AccentBar.tsx'
+import { useQuizOptions } from './useQuizOptions.ts'
 
 interface Props {
   pool: VocabItem[]
@@ -30,7 +31,7 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
 
   const front = (w: VocabItem) => (dir === 'es' ? w.es : w.de)
   const back = (w: VocabItem) => (dir === 'es' ? w.de : w.es)
-  const options = useMemo(() => (cur && mode === 'mc' ? quizOptions(cur, pool, dir) : []), [cur, mode, dir, pool])
+  const options = useQuizOptions(mode === 'mc' ? deck : null, pool, dir)
 
   function next(rest = deck.slice(1)) {
     setDeck(rest)
