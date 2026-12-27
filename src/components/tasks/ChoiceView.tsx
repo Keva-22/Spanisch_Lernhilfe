@@ -20,14 +20,14 @@ export default function ChoiceView({ task, onDone }: TaskProps<ChoiceTask>) {
       <p className="sentence">
         <WithBlank text={task.prompt} />
       </p>
-      <div className="options">
+      <div className="opts inline">
         {options.map((option) => {
-          const state = !locked ? '' : option === task.answer ? 'is-correct' : option === picked ? 'is-wrong' : 'is-dim'
+          const state = !locked ? '' : option === task.answer ? 'right' : option === picked ? 'wrong' : ''
           return (
             <button
               key={option}
               type="button"
-              className={`option ${state}`}
+              className={`opt ${state}`}
               onClick={() => choose(option)}
               disabled={locked}
             >

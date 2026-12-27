@@ -38,36 +38,40 @@ export default function ProgressPage() {
       <p className="crumbs no-print">
         <Link to="/more">Mehr</Link> › Fortschritt
       </p>
-      <h2>Dein Fortschritt</h2>
+      <h1>Dein Fortschritt</h1>
       <p className="lead">Gespeichert nur in diesem Browser auf diesem Gerät.</p>
 
       <div className="cols">
         <div className="box">
-          <h3>Vokabeln (gewusst)</h3>
+          <h2>Vokabeln (gewusst)</h2>
           {books.map((b) => {
             const list = unitsOfBook(b.id)
             if (list.length === 0) return null
             return (
               <div key={b.id} className="grp">
-                <h4>{b.title}</h4>
-                {list.map((u) => (
-                  <Meter key={u.id} label={u.label} items={itemsOfBookUnit(u)} color={u.color} to={`/?u=${u.id}`} />
-                ))}
+                <h3>{b.title}</h3>
+                <div className="meters">
+                  {list.map((u) => (
+                    <Meter key={u.id} label={u.label} items={itemsOfBookUnit(u)} color={u.color} to={`/?u=${u.id}`} />
+                  ))}
+                </div>
               </div>
             )
           })}
           <div className="grp">
-            <h4>Wortfelder</h4>
-            {vocabFields.map((f) => (
-              <Meter key={f.id} label={f.title} items={itemsOfField(f)} color={FIELD_COLOR} to={`/?u=${f.id}`} />
-            ))}
-            <Meter label="Eigene" items={ownItems(progress.own)} color={FIELD_COLOR} to="/?u=own&s=fields" />
+            <h3>Wortfelder</h3>
+            <div className="meters">
+              {vocabFields.map((f) => (
+                <Meter key={f.id} label={f.title} items={itemsOfField(f)} color={FIELD_COLOR} to={`/?u=${f.id}`} />
+              ))}
+              <Meter label="Eigene" items={ownItems(progress.own)} color={FIELD_COLOR} to="/?u=own&s=fields" />
+            </div>
           </div>
         </div>
         <div className="box">
-          <h3>Grammatik</h3>
+          <h2>Grammatik</h2>
           {progress.mix && (
-            <p className="small">
+            <p>
               Letzter Mix-Test ({progress.mix.label}):{' '}
               <b>
                 {progress.mix.points}/{progress.mix.max}
@@ -80,10 +84,10 @@ export default function ProgressPage() {
             if (list.length === 0) return null
             return (
               <div key={g.grade} className="grp">
-                <h4>
-                  {g.title} · {g.cefr}
-                </h4>
-                <table className="vt progress-table">
+                <h3>
+                  {g.title} ({g.cefr})
+                </h3>
+                <table className="progress-table">
                   <thead>
                     <tr>
                       <th>Einheit</th>
@@ -113,7 +117,7 @@ export default function ProgressPage() {
           })}
         </div>
       </div>
-      <p>
+      <p className="next-step">
         <button type="button" className="btn bad" onClick={reset}>
           Gesamten Fortschritt löschen
         </button>

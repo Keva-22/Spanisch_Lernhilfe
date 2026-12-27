@@ -81,8 +81,8 @@ export default function MixTestPage() {
         <h1>Mix-Test: {label}</h1>
         <TestRunner key={run} items={items} onFinish={(points, max) => recordMix(label, points, max)} />
         <p>
-          <button type="button" className="btn btn-ghost" onClick={() => setItems(null)}>
-            ← Neue Auswahl
+          <button type="button" className="btn" onClick={() => setItems(null)}>
+            Neue Auswahl
           </button>
         </p>
       </div>
@@ -102,7 +102,7 @@ export default function MixTestPage() {
         </p>
       )}
 
-      <div className="card">
+      <div className="mix">
         <h2>Ganze Klasse</h2>
         <div className="chip-row">
           {grades.map((g) => (
@@ -129,12 +129,12 @@ export default function MixTestPage() {
                 <button
                   key={b.id}
                   type="button"
-                  className="chip uc"
+                  className="chip uc multi"
                   style={{ '--uc': b.color, '--uc-ink': textOn(b.color) } as CSSProperties}
                   aria-pressed={grammarOf(b).every((id) => chosen.includes(id))}
                   onClick={() => toggleBook(b)}
                 >
-                  {getBook(b.book)?.short} · {b.label}
+                  {getBook(b.book)?.short} {b.label}
                 </button>
               ))}
             </div>
@@ -159,9 +159,9 @@ export default function MixTestPage() {
         })}
 
         <h2>Anzahl Aufgaben</h2>
-        <div className="segmented" role="radiogroup" aria-label="Anzahl">
+        <div className="segmented" role="group" aria-label="Anzahl">
           {SIZES.map((n) => (
-            <button key={n} type="button" className={size === n ? 'active' : ''} onClick={() => setSize(n)}>
+            <button key={n} type="button" aria-pressed={size === n} onClick={() => setSize(n)}>
               {n}
             </button>
           ))}

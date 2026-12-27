@@ -42,7 +42,10 @@ export default function TableView({ task, onDone }: TaskProps<TableTask>) {
   return (
     <div className="task task-table">
       <p className="sentence">
-        <strong lang="es">{task.verb}</strong> · {task.tense}
+        <strong className="es" lang="es">
+          {task.verb}
+        </strong>
+        , {task.tense}
       </p>
       <table className="conj-table">
         <tbody>
@@ -77,7 +80,7 @@ export default function TableView({ task, onDone }: TaskProps<TableTask>) {
                     />
                   )}
                   {showSolution && (
-                    <span className="cell-solution" lang="es">
+                    <span className="cell-solution es" lang="es">
                       → {form}
                     </span>
                   )}

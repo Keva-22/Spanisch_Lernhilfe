@@ -21,6 +21,7 @@ export default function VocabList({ pool }: { pool: VocabItem[] }) {
     const hidden = hide === side && !shown.has(w.key)
     return (
       <td
+        role="cell"
         className={(w.passive ? 'pas ' : '') + (hidden ? 'hid' : '')}
         lang={side}
         onClick={hidden ? () => setShown((s) => new Set(s).add(w.key)) : undefined}
@@ -36,49 +37,46 @@ export default function VocabList({ pool }: { pool: VocabItem[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Suchen (Spanisch oder Deutsch)"
+          placeholder="Wort suchen"
           aria-label="Vokabeln durchsuchen"
           className="grow"
         />
+        <button type="button" className="btn small" onClick={() => window.print()}>
+          Drucken
+        </button>
         <button type="button" className="chip" aria-pressed={hide === 'es'} onClick={() => toggle('es')}>
           Spanisch abdecken
         </button>
         <button type="button" className="chip" aria-pressed={hide === 'de'} onClick={() => toggle('de')}>
           Deutsch abdecken
         </button>
-        <button type="button" className="btn small" onClick={() => window.print()}>
-          Drucken
-        </button>
       </div>
       <p className="keys left no-print">
         Abgedeckte Felder: antippen zum Aufdecken. <span className="num">{rows.length} Wörter</span>
       </p>
-      <div className="scroll">
-        <table className="vt">
-          <thead>
-            <tr>
-              <th>Español</th>
-              <th>Deutsch</th>
-              <th>Teil</th>
+      {/* Am Handy stehen die Angaben unter dem Wort (Zeile als Raster), darum die Rollen für Vorleseprogramme */}
+      <table className="vt" role="table">
+        <thead>
+          <tr role="row">
+            <th role="columnheader">Español</th>
+            <th role="columnheader">Deutsch</th>
+            <th role="columnheader">Teil</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((w) => (
+            <tr key={w.key} role="row">
+              {cell(w, 'es')}
+              {cell(w, 'de')}
+              <td role="cell" className="mute">
+                <span className="dot" style={{ '--uc': w.color } as CSSProperties} />
+                {w.label}
+                {progress.words[w.key] === 2 && <i className="icon yes" role="img" aria-label="gewusst" />}
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((w) => (
-              <tr key={w.key}>
-                {cell(w, 'es')}
-                {cell(w, 'de')}
-                <td>
-                  <span className="dot" style={{ '--uc': w.color } as CSSProperties} />
-                  <span className="mute">
-                    {w.label}
-                    {progress.words[w.key] === 2 ? ' ✓' : ''}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

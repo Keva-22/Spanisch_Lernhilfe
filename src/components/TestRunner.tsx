@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Task } from '../content/types.ts'
 import { taskPrompt, taskSolution } from '../lib/tasks.ts'
 import { Rich } from './Rich.tsx'
@@ -15,7 +15,7 @@ export interface TestItem {
 const pointsOf = (item: TestItem) => item.task.points ?? 1
 
 function rating(percent: number) {
-  if (percent >= 90) return 'Ausgezeichnet! 🎉'
+  if (percent >= 90) return 'Ausgezeichnet!'
   if (percent >= 75) return 'Gut gemacht!'
   if (percent >= 50) return 'Solide – wiederhole die Fehler.'
   return 'Noch einmal üben – schau dir die Erklärung an.'
@@ -62,22 +62,20 @@ export default function TestRunner({
     const sources = [...new Set(queue.map((item) => item.source).filter(Boolean))] as string[]
     return (
       <div className="test-result">
-        <div className="card score-card">
-          <p className="score">
+        <div className="icard short">
+          <span className="tab">
+            <span>{practice ? 'Wiederholung, wird nicht gespeichert' : 'Ergebnis'}</span>
+            <span className="num">{percent} %</span>
+          </span>
+          <span className="word" style={{ '--n': 14 } as CSSProperties}>
             {points} / {max} Punkte
-          </p>
-          <div className="bar">
-            <span style={{ width: `${percent}%` }} />
-          </div>
-          <p>
-            {percent} % – {rating(percent)}
-          </p>
-          {practice && <p className="muted">Wiederholungsrunde – wird nicht gespeichert.</p>}
+          </span>
+          <span>{rating(percent)}</span>
         </div>
 
         {sources.length > 1 && (
-          <div className="card">
-            <h3>Auswertung pro Einheit</h3>
+          <div>
+            <h2>Auswertung pro Einheit</h2>
             <ul className="plain">
               {sources.map((source) => {
                 const own = queue.map((item, i) => ({ item, ok: results[i] })).filter((x) => x.item.source === source)
@@ -91,16 +89,20 @@ export default function TestRunner({
           </div>
         )}
 
-        <div className="card">
-          <h3>Deine Antworten</h3>
-          <ol className="review-list">
+        <div>
+          <h2>Deine Antworten</h2>
+          <ol className="ruled task-list review-list">
             {queue.map((item, i) => (
-              <li key={item.key} className={results[i] ? 'ok' : 'bad'}>
-                <span aria-hidden="true">{results[i] ? '✓' : '✗'}</span> <Rich text={taskPrompt(item.task)} />
+              <li key={item.key} data-no={i + 1} className={results[i] ? 'ok' : 'bad'}>
+                <span className="sr-only">{results[i] ? 'Richtig: ' : 'Falsch: '}</span>
+                <Rich text={taskPrompt(item.task)} />
                 {!results[i] && (
-                  <div className="small">
-                    Lösung: <span lang="es">{taskSolution(item.task)}</span>
-                  </div>
+                  <p>
+                    Lösung:{' '}
+                    <span className="es" lang="es">
+                      {taskSolution(item.task)}
+                    </span>
+                  </p>
                 )}
               </li>
             ))}
@@ -113,7 +115,7 @@ export default function TestRunner({
               Falsche wiederholen ({wrongItems.length})
             </button>
           )}
-          <button type="button" className="btn btn-ghost" onClick={() => restartWith(items, false)}>
+          <button type="button" className="btn" onClick={() => restartWith(items, false)}>
             Test neu starten
           </button>
         </div>
@@ -135,30 +137,29 @@ export default function TestRunner({
       <div className="bar">
         <span style={{ width: `${(pos / queue.length) * 100}%` }} />
       </div>
-      <div className="card">
-        {item.source && <p className="muted small">{item.source}</p>}
-        <p className="instruction">
-          <Rich text={item.instruction} />
-        </p>
-        <TaskView
-          key={`${round}-${pos}`}
-          task={item.task}
-          onDone={(ok) =>
-            setResults((r) => {
-              const copy = [...r]
-              copy[pos] = ok
-              return copy
-            })
-          }
-        />
-        {answered && (
-          <div className="task-actions">
-            <button type="button" className="btn btn-primary" onClick={next} autoFocus>
-              {pos + 1 >= queue.length ? 'Auswerten' : 'Weiter →'}
+      {item.source && <p className="muted small">{item.source}</p>}
+      <p className="instruction">
+        <Rich text={item.instruction} />
+      </p>
+      <ol className="ruled task-list">
+        <li key={`${round}-${pos}`} value={pos + 1} data-no={pos + 1}>
+          <TaskView
+            task={item.task}
+            onDone={(ok) =>
+              setResults((r) => {
+                const copy = [...r]
+                copy[pos] = ok
+                return copy
+              })
+            }
+          />
+          {answered && (
+            <button type="button" className="btn btn-primary test-next" onClick={next} autoFocus>
+              {pos + 1 >= queue.length ? 'Auswerten' : 'Weiter'}
             </button>
-          </div>
-        )}
-      </div>
+          )}
+        </li>
+      </ol>
     </div>
   )
 }

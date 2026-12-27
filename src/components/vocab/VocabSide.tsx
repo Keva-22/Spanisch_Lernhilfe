@@ -46,26 +46,28 @@ export default function VocabSide({
     <aside className="side no-print">
       <div className="box">
         <h3>Gewusst</h3>
-        {units
-          .filter((u) => u.id !== 'all')
-          .map((u) => {
-            const words = items.filter((w) => w.unit === u.id)
-            if (words.length === 0) return null
-            const k = words.filter((w) => progress.words[w.key] === 2).length
-            return (
-              <div className="meter" key={u.id}>
-                <button type="button" className="linkish" onClick={() => onSelect(u.id)}>
-                  {u.short ?? u.label}
-                </button>
-                <div className="bar" style={{ '--uc': u.color } as CSSProperties}>
-                  <i style={{ width: `${Math.round((k / words.length) * 100)}%` }} />
+        <div className="meters">
+          {units
+            .filter((u) => u.id !== 'all')
+            .map((u) => {
+              const words = items.filter((w) => w.unit === u.id)
+              if (words.length === 0) return null
+              const k = words.filter((w) => progress.words[w.key] === 2).length
+              return (
+                <div className="meter" key={u.id}>
+                  <button type="button" className="linkish" title={u.short && u.label} onClick={() => onSelect(u.id)}>
+                    {u.short ?? u.label}
+                  </button>
+                  <div className="bar" style={{ '--uc': u.color } as CSSProperties}>
+                    <i style={{ width: `${Math.round((k / words.length) * 100)}%` }} />
+                  </div>
+                  <span className="num">
+                    {k} / {words.length}
+                  </span>
                 </div>
-                <span className="num">
-                  {k} / {words.length}
-                </span>
-              </div>
-            )
-          })}
+              )
+            })}
+        </div>
         <p className="keys left">{unsure} Wörter als unsicher markiert – sie kommen im Stapel zuerst.</p>
         <button type="button" className="btn small" onClick={reset}>
           {armed ? 'Wirklich zurücksetzen?' : 'Fortschritt zurücksetzen'}
@@ -103,7 +105,10 @@ export default function VocabSide({
           {progress.own.map((o) => (
             <li key={o.id}>
               <span>
-                <b lang="es">{o.es}</b> · {o.de}
+                <span className="es" lang="es">
+                  {o.es}
+                </span>{' '}
+                · {o.de}
               </span>
               <button type="button" className="btn small" onClick={() => removeOwnWord(o.id)} aria-label={`${o.es} löschen`}>
                 Löschen

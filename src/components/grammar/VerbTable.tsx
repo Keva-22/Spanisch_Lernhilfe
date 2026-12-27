@@ -34,9 +34,9 @@ export default function VerbTable() {
           </option>
         ))}
       </select>
-      <div className="seg" role="group" aria-label="Zeitgruppe">
+      <div className="segmented" role="group" aria-label="Zeitgruppe">
         {GROUPS.map((g, i) => (
-          <button key={g.title} type="button" className="chip" aria-pressed={group === i} onClick={() => setGroup(i)}>
+          <button key={g.title} type="button" aria-pressed={group === i} onClick={() => setGroup(i)}>
             {g.title}
           </button>
         ))}
@@ -46,8 +46,8 @@ export default function VerbTable() {
           if (col === 'gp') {
             return (
               <div className="tense" key={col}>
-                <h4>Gerundio · Participio</h4>
-                <ol>
+                <h4>Gerundio, Participio</h4>
+                <ol className="form-list">
                   <li>
                     <span>Ger.</span>
                     <b>{verb.gerund}</b>
@@ -66,7 +66,7 @@ export default function VerbTable() {
             <div className="tense" key={col}>
               <h4>{name}</h4>
               {t ? (
-                <ol>
+                <ol className="form-list">
                   {t.forms.map((f, i) => (
                     <li key={i}>
                       <span>{short(t.persons[i])}</span>
@@ -81,9 +81,9 @@ export default function VerbTable() {
           )
         })}
       </div>
-      <p className="keys left">
-        <Link to={`/verbs/${verb.inf}`}>Alle Zeiten von {verb.inf} auf einer Seite →</Link>
-      </p>
+      <Link to={`/verbs/${verb.inf}`} className="linkish">
+        Alle Zeiten von {verb.inf} auf einer Seite
+      </Link>
     </div>
   )
 }

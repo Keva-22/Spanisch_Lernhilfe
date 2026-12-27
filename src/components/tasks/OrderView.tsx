@@ -38,7 +38,7 @@ export default function OrderView({ task, onDone }: TaskProps<OrderTask>) {
       <div className={`order-line is-${status}`} lang="es" aria-label="Dein Satz">
         {line.length === 0 && <span className="placeholder">Tippe die Wörter unten in der richtigen Reihenfolge an …</span>}
         {line.map((chip) => (
-          <button key={chip.id} type="button" className="chip chip-placed" onClick={() => giveBack(chip)} disabled={locked}>
+          <button key={chip.id} type="button" className="chip" onClick={() => giveBack(chip)} disabled={locked}>
             {chip.word}
           </button>
         ))}

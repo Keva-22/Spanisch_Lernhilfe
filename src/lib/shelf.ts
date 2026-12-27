@@ -12,7 +12,8 @@ export const shelfUnits = (shelf: Shelf): BookUnit[] => (shelf === 'fields' ? []
 export function unitOptions(shelf: Shelf, withOwn = true, exam: string[] = []): ChipOption[] {
   const units: ChipOption[] =
     shelf === 'fields'
-      ? vocabFields.map((f) => ({ id: f.id, label: f.title, color: FIELD_COLOR }))
+      ? // „Familie, Aussehen & Charakter“ → Reiter „Familie“
+        vocabFields.map((f) => ({ id: f.id, label: f.title, short: f.title.split(/,| & /)[0], color: FIELD_COLOR }))
       : unitsOfBook(shelf).map((u) => ({ id: u.id, label: u.label, short: u.short, color: u.color }))
   return [
     { id: 'all', label: 'Alle' },

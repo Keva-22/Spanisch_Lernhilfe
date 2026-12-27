@@ -38,12 +38,12 @@ export default function ExerciseView({ exercise, number }: { exercise: Exercise;
   }
 
   return (
-    <section className="card exercise" id={exercise.id}>
+    <section className="exercise" id={exercise.id}>
       <header className="exercise-head">
-        <h3>Übung {number}</h3>
+        <h2>Übung {number}</h2>
         {saved && (
           <span className="badge" title="Bestes Ergebnis im ersten Durchgang">
-            ✓ beste: {Math.min(saved.best, saved.total)}/{saved.total}
+            Bestes Ergebnis {Math.min(saved.best, saved.total)}/{saved.total}
           </span>
         )}
       </header>
@@ -51,9 +51,9 @@ export default function ExerciseView({ exercise, number }: { exercise: Exercise;
         <Rich text={exercise.instruction} />
       </p>
       {!firstRound && <p className="muted">Wiederholung der falsch beantworteten Aufgaben:</p>}
-      <ol className="task-list">
+      <ol className="ruled task-list">
         {active.map((i) => (
-          <li key={`${round}-${i}`} value={i + 1}>
+          <li key={`${round}-${i}`} value={i + 1} data-no={i + 1}>
             {exercise.tasks[i].instruction && (
               <p className="task-instruction">
                 <Rich text={exercise.tasks[i].instruction ?? ''} />
@@ -65,7 +65,7 @@ export default function ExerciseView({ exercise, number }: { exercise: Exercise;
       </ol>
       <footer className="exercise-foot">
         <span className="muted">
-          {answered}/{active.length} beantwortet · {correct} richtig
+          {answered} von {active.length} beantwortet, {correct} richtig
         </span>
         {done && wrong.length > 0 && (
           <button type="button" className="btn btn-primary" onClick={repeatWrong}>
@@ -73,7 +73,7 @@ export default function ExerciseView({ exercise, number }: { exercise: Exercise;
           </button>
         )}
         {done && (
-          <button type="button" className="btn btn-ghost" onClick={restart}>
+          <button type="button" className="btn" onClick={restart}>
             Neu starten
           </button>
         )}

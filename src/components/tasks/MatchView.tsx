@@ -46,6 +46,7 @@ export default function MatchView({ task, onDone }: TaskProps<MatchTask>) {
               key={left}
               type="button"
               className={`match-item ${matched.includes(i) ? 'is-matched' : ''} ${selected === i ? 'is-selected' : ''}`}
+              aria-pressed={selected === i}
               onClick={() => !locked && !matched.includes(i) && setSelected(i)}
               disabled={locked || matched.includes(i)}
             >
@@ -77,9 +78,9 @@ export default function MatchView({ task, onDone }: TaskProps<MatchTask>) {
         reason={task.reason}
         title={
           status === 'correct'
-            ? '✓ Alles richtig zugeordnet!'
+            ? 'Alles richtig zugeordnet!'
             : status === 'wrong'
-              ? `✗ Geschafft, aber mit ${mistakes} Fehlversuch${mistakes === 1 ? '' : 'en'}.`
+              ? `Geschafft, aber mit ${mistakes} Fehlversuch${mistakes === 1 ? '' : 'en'}.`
               : undefined
         }
       />

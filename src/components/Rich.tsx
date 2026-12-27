@@ -1,6 +1,8 @@
 import { Fragment } from 'react'
 import type { Block } from '../content/types.ts'
 
+type TableBlock = Extract<Block, { type: 'table' }>
+
 /** Umbruch nach „/" erlauben (ellos/ellas/ustedes), aber nicht nach führendem Bindestrich (-ar, -é) */
 function breakAtSlash(text: string) {
   return text.split('/').map((piece, i) => (
@@ -15,7 +17,10 @@ function breakAtSlash(text: string) {
   ))
 }
 
-/** Inline-Formatierung: **fett**, *kursiv*, ~~falsch~~ */
+/** *kursiv* ist Spanisch; nur wenige deutsche Vergleiche (*der Tisch* → *la mesa*) stehen auch so da und beginnen damit: */
+const GERMAN = /^(der|die|das|ich|seit|Danke|I am)\b/i
+
+/** Inline-Formatierung: **fett**, *kursiv* (Spanisch), ~~falsch~~ */
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|~~[^~]+~~)/g)
   return (
@@ -24,10 +29,57 @@ export function Rich({ text }: { text: string }) {
         if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{breakAtSlash(part.slice(2, -2))}</strong>
         if (part.startsWith('~~') && part.endsWith('~~')) return <del key={i}>{breakAtSlash(part.slice(2, -2))}</del>
         if (part.length > 2 && part.startsWith('*') && part.endsWith('*'))
-          return <em key={i}>{breakAtSlash(part.slice(1, -1))}</em>
+          return (
+            <em key={i} lang={GERMAN.test(part.slice(1)) ? undefined : 'es'}>
+              {breakAtSlash(part.slice(1, -1))}
+            </em>
+          )
         return <Fragment key={i}>{breakAtSlash(part)}</Fragment>
       })}
     </>
+  )
+}
+
+/** Formentabelle: Personen links (oder „yo“ im Kopf). Die übrigen Zellen ohne *…* sind dann spanische Formen. */
+const isForms = (b: TableBlock) => b.head.includes('yo') || ['yo', 'tú'].includes(b.rows[0]?.[0])
+const hasItalic = (text: string) => text.replaceAll('**', '').includes('*')
+const plain = (text: string) => text.replace(/[*~]/g, '')
+const longestWord = (cells: string[]) => Math.max(...plain(cells.join(' ')).split(/[\s/]+/).map((w) => w.length))
+/** Die längsten Wörter aller Spalten passen am Handy nicht nebeneinander → dort jede Zeile als kleiner Block */
+const isWide = (b: TableBlock) => b.head.reduce((sum, h, i) => sum + longestWord([h, ...b.rows.map((r) => r[i])]), 0) > 42
+
+function Table({ block }: { block: TableBlock }) {
+  const forms = isForms(block)
+  return (
+    <div className="table-wrap">
+      <table className={forms ? 'forms' : isWide(block) ? 'stack' : undefined}>
+        {block.caption && (
+          <caption>
+            <Rich text={block.caption} />
+          </caption>
+        )}
+        <thead>
+          <tr>
+            {block.head.map((cell, i) => (
+              <th key={i}>
+                <Rich text={cell} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, i) => (
+            <tr key={i}>
+              {row.map((cell, j) => (
+                <td key={j} data-label={plain(block.head[j])} lang={forms && j > 0 && !hasItalic(cell) ? 'es' : undefined}>
+                  <Rich text={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -40,37 +92,7 @@ export function BlockView({ block }: { block: Block }) {
         </p>
       )
     case 'table':
-      return (
-        <div className="table-wrap">
-          <table>
-            {block.caption && (
-              <caption>
-                <Rich text={block.caption} />
-              </caption>
-            )}
-            <thead>
-              <tr>
-                {block.head.map((cell, i) => (
-                  <th key={i}>
-                    <Rich text={cell} />
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, i) => (
-                <tr key={i}>
-                  {row.map((cell, j) => (
-                    <td key={j}>
-                      <Rich text={cell} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
+      return <Table block={block} />
     case 'list':
       return (
         <ul>
@@ -83,7 +105,7 @@ export function BlockView({ block }: { block: Block }) {
       )
     case 'checklist':
       return (
-        <ol className="checklist">
+        <ol className="ruled numbered">
           {block.items.map((item, i) => (
             <li key={i}>
               <Rich text={item} />
@@ -94,19 +116,15 @@ export function BlockView({ block }: { block: Block }) {
     case 'tip':
       return (
         <div className="callout callout-tip">
-          <span className="callout-icon" aria-hidden="true">💡</span>
-          <div>
-            <Rich text={block.text} />
-          </div>
+          <span className="sr-only">Tipp: </span>
+          <Rich text={block.text} />
         </div>
       )
     case 'warning':
       return (
         <div className="callout callout-warning">
-          <span className="callout-icon" aria-hidden="true">⚠️</span>
-          <div>
-            <Rich text={block.text} />
-          </div>
+          <span className="sr-only">Achtung: </span>
+          <Rich text={block.text} />
         </div>
       )
   }

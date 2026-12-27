@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Rich } from '../components/Rich.tsx'
 import { textTypes } from '../content/index.ts'
 import { getGrade } from '../content/meta.ts'
 
@@ -8,20 +9,23 @@ export default function TextTypesPage() {
       <p className="crumbs">
         <Link to="/more">Mehr</Link> › Textsorten
       </p>
-      <h1>Textsorten & Redemittel</h1>
+      <h1>Textsorten und Redemittel</h1>
       <p className="lead">
         Aufbau, Redemittel und ein Musterbeispiel für die Schreibaufgaben bei Schularbeiten und der B1-Matura.
       </p>
       {textTypes.length === 0 && <p className="muted">Hier kommen bald Textsorten dazu.</p>}
-      <div className="card-grid">
+      <ul className="menu">
         {textTypes.map((t) => (
-          <Link key={t.id} to={`/text-types/${t.id}`} className="card card-link">
-            <strong>{t.title}</strong> <span className="badge">{t.cefr}</span>
-            <span className="block muted small">ab {getGrade(t.grade)?.title}</span>
-            <span className="block small">{t.description}</span>
-          </Link>
+          <li key={t.id}>
+            <Link to={`/writing/${t.id}`}>
+              <b>{t.title}</b>
+              <span>
+                Ab {getGrade(t.grade)?.title}, {t.cefr}. <Rich text={t.description} />
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }

@@ -7,6 +7,7 @@ import { checkAnswer } from './answer.ts'
 import { buildPlan, daysUntil, selfGroups } from './plan.ts'
 import { cleanProgress } from './progress.ts'
 import { cleanSettings } from './settings.ts'
+import { unitOptions } from './shelf.ts'
 import { imperativeForms, trainerAnswers } from './verbs.ts'
 import { buildDeck, checkVocab, germanAnswers, speakable, vocabAnswers, type VocabItem } from './vocab.ts'
 import { countWords, markPhrases, runChecks } from './writing.ts'
@@ -102,6 +103,16 @@ describe('Kartenstapel', () => {
     expect(deck.map((w) => w.es).sort()).toEqual(['b', 'c', 'd'])
     expect(new Set(deck.slice(0, 2).map((w) => w.es))).toEqual(new Set(['b', 'c']))
     expect(buildDeck(words, known, false)).toHaveLength(4)
+  })
+})
+
+describe('Reiter', () => {
+  it('jeder Reiter hat einen kurzen, eindeutigen Namen (auch die Wortfelder)', () => {
+    for (const shelf of ['a1a2', 'a2p', 'b1', 'fields'] as const) {
+      const names = unitOptions(shelf, true, ['b1-u1']).map((o) => o.short ?? o.label)
+      expect(new Set(names).size, shelf).toBe(names.length)
+      expect(names.filter((n) => n.length > 14), shelf).toEqual([])
+    }
   })
 })
 

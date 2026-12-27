@@ -15,29 +15,31 @@ export default function TextTypePage() {
       <p className="crumbs no-print">
         <Link to="/writing">Schreiben</Link> › {t.title}
       </p>
-      <div className="summary-head">
+      <div className="page-head">
         <h1>{t.title}</h1>
-        <button type="button" className="btn btn-ghost no-print" onClick={() => window.print()}>
-          🖨 Drucken
+        <button type="button" className="btn no-print" onClick={() => window.print()}>
+          Drucken
         </button>
       </div>
       <p className="lead">
-        <span className="badge">{t.cefr}</span> ab {getGrade(t.grade)?.title} · <Rich text={t.description} />
+        Ab {getGrade(t.grade)?.title}, {t.cefr}. <Rich text={t.description} />
       </p>
 
-      <section>
-        <h2>Aufbau & Redemittel</h2>
-        <ol className="structure">
+      <section className="grp">
+        <h2>Aufbau und Redemittel</h2>
+        <ol className="ruled numbered">
           {t.structure.map((part) => (
-            <li key={part.part} className="card">
+            <li key={part.part}>
               <h3>{part.part}</h3>
-              <p className="small">
+              <p>
                 <Rich text={part.tip} />
               </p>
               <ul className="phrase-list">
                 {part.phrases.map((p) => (
                   <li key={p.es}>
-                    <span lang="es">{p.es}</span>
+                    <span className="es" lang="es">
+                      {p.es}
+                    </span>
                     <span className="de">{p.de}</span>
                   </li>
                 ))}
@@ -48,13 +50,13 @@ export default function TextTypePage() {
       </section>
 
       {t.variant && (
-        <section>
+        <section className="grp">
           <h2>Aufbau {t.variant.label}</h2>
-          <ol className="structure">
+          <ol className="ruled numbered">
             {t.variant.structure.map((part) => (
-              <li key={part.part} className="card">
+              <li key={part.part}>
                 <h3>{part.part}</h3>
-                <p className="small">
+                <p>
                   <Rich text={part.tip} />
                 </p>
               </li>
@@ -64,12 +66,14 @@ export default function TextTypePage() {
       )}
 
       {t.phrases.map((group) => (
-        <section key={group.title}>
+        <section key={group.title} className="grp">
           <h2>{group.title}</h2>
-          <ul className="phrase-list card">
+          <ul className="phrase-list">
             {group.items.map((p) => (
               <li key={p.es}>
-                <span lang="es">{p.es}</span>
+                <span className="es" lang="es">
+                  {p.es}
+                </span>
                 <span className="de">{p.de}</span>
               </li>
             ))}
@@ -78,68 +82,62 @@ export default function TextTypePage() {
       ))}
 
       {t.model && (
-        <section>
+        <section className="grp">
           <h2>Musterbeispiel</h2>
-          <div className="card">
-            <p className="small">
-              <strong>Aufgabe:</strong> <Rich text={t.model.task} />
-            </p>
-            <div className="model-text" lang="es">
-              {t.model.text.split('\n').map((line, i) => (
-                <p key={i}>{line}</p>
-              ))}
-            </div>
-            <p className="no-print">
-              <SpeakButton text={t.model.text} label="Mustertext vorlesen" />
-            </p>
-            <details>
-              <summary>Deutsche Übersetzung</summary>
-              {t.model.de.split('\n').map((line, i) => (
-                <p key={i}>{line}</p>
-              ))}
-            </details>
+          <p>
+            <strong>Aufgabe:</strong> <Rich text={t.model.task} />
+          </p>
+          <div className="paper" lang="es">
+            {t.model.text.split('\n').map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
           </div>
+          <p className="no-print">
+            <SpeakButton text={t.model.text} label="Mustertext vorlesen" />
+          </p>
+          <details>
+            <summary>Deutsche Übersetzung</summary>
+            {t.model.de.split('\n').map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </details>
         </section>
       )}
 
       {t.models?.map((m, k) => (
-        <section key={m.title}>
+        <section key={m.title} className="grp">
           <h2>
             Modelo {String.fromCharCode(65 + k)}: <span lang="es">{m.title}</span>
           </h2>
-          <div className="card">
-            <p className="small" lang="es">
-              <strong lang="de">Aufgabe:</strong> {m.task}
-            </p>
-            {m.points && (
-              <ul className="small" lang="es">
-                {m.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            )}
-            <div className="model-text" lang="es">
-              {m.head?.map((h) => (
-                <p key={h}>{h}</p>
+          <p lang="es">
+            <strong lang="de">Aufgabe:</strong> {m.task}
+          </p>
+          {m.points && (
+            <ul lang="es">
+              {m.points.map((p) => (
+                <li key={p}>{p}</li>
               ))}
-              {m.body.map(([h, text], i) => (
-                <div key={i}>
-                  {h && (
-                    <p>
-                      <b>{h}</b>
-                    </p>
-                  )}
-                  <p>{text}</p>
-                </div>
-              ))}
-            </div>
+            </ul>
+          )}
+          <div className="paper" lang="es">
+            {m.head?.map((h) => (
+              <p className="meta" key={h}>
+                {h}
+              </p>
+            ))}
+            {m.body.map(([h, text], i) => (
+              <div key={i}>
+                {h && <p className="h">{h}</p>}
+                <p>{text}</p>
+              </div>
+            ))}
           </div>
         </section>
       ))}
 
-      <section>
+      <section className="grp">
         <h2>Checkliste vor der Abgabe</h2>
-        <ul className="checklist card">
+        <ul className="ruled tick-list">
           {t.checklist.map((item) => (
             <li key={item}>
               <Rich text={item} />

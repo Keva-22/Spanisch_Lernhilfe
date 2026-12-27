@@ -1,9 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { getBookUnit } from '../content/index.ts'
 import { books, getBook } from '../content/meta.ts'
-import { longDate } from '../lib/plan.ts'
-import { useProgress } from '../lib/progress.ts'
 import { setSettings, useSettings, type Shelf } from '../lib/settings.ts'
 import Countdown from './Countdown.tsx'
 import ErrorBoundary from './ErrorBoundary.tsx'
@@ -30,19 +27,9 @@ const SHELVES: { id: Shelf; label: string }[] = [
   { id: 'fields', label: 'Wortfelder' },
 ]
 
-/** Stoff der Schularbeit kurz: „B1 U1–U3" */
-function examLabel(units: string[]) {
-  const list = units.map((id) => getBookUnit(id)).filter((u) => !!u)
-  if (list.length === 0) return ''
-  const byBook = new Map<string, string[]>()
-  for (const u of list) byBook.set(u.book, [...(byBook.get(u.book) ?? []), u.short])
-  return [...byBook].map(([book, shorts]) => `${getBook(book)?.short} ${shorts.join(', ')}`).join(' · ')
-}
-
 export default function Layout() {
   const { pathname } = useLocation()
   const settings = useSettings()
-  const { exam } = useProgress()
   const book = settings.shelf === 'fields' ? undefined : getBook(settings.shelf)
 
   useEffect(() => {
@@ -53,24 +40,17 @@ export default function Layout() {
     <>
       <header className="top no-print">
         <div className="wrap head">
-          <div>
+          <div className="brand">
             <h1>
               <Link to="/">Spanisch · Lernbox</Link>
             </h1>
-            <p className="sub">
-              {book ? `${book.title} · ${book.classes}` : 'Meine Wortfelder'}
-              {exam && ` · Schularbeit ${longDate(exam.date)}: ${examLabel(exam.units)}`}
-            </p>
+            <p className="sub">{book ? `${book.title} · ${book.classes}` : 'Meine Wortfelder'}</p>
           </div>
-          <Countdown />
-        </div>
-        <div className="wrap shelves">
-          <div className="seg" role="group" aria-label="Band wählen">
+          <div className="shelves segmented" role="group" aria-label="Band wählen">
             {SHELVES.map((s) => (
               <button
                 key={s.id}
                 type="button"
-                className="chip"
                 aria-pressed={settings.shelf === s.id}
                 onClick={() => setSettings({ shelf: s.id })}
               >
@@ -78,6 +58,7 @@ export default function Layout() {
               </button>
             ))}
           </div>
+          <Countdown />
         </div>
       </header>
       <div className="tabbar no-print">

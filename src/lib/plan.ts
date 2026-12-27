@@ -1,5 +1,5 @@
 // Lernplan bis zur Schularbeit und Selbsteinschätzung – erzeugt aus den gewählten Unidades.
-import { getUnit } from '../content/index.ts'
+import { getBookUnit, getUnit } from '../content/index.ts'
 import { getBook } from '../content/meta.ts'
 import type { BookUnit } from '../content/types.ts'
 
@@ -32,6 +32,16 @@ export const daysUntil = (date: string, today = new Date()) =>
   Math.round((parseDate(date).getTime() - startOfDay(today).getTime()) / 864e5)
 
 export const dayLabel = (d: Date) => `${WEEKDAYS[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`
+
+/** Stoff der Schularbeit kurz: „B1 U1, U2" */
+export function examLabel(units: string[]) {
+  const byBook = new Map<string, string[]>()
+  for (const id of units) {
+    const u = getBookUnit(id)
+    if (u) byBook.set(u.book, [...(byBook.get(u.book) ?? []), u.short])
+  }
+  return [...byBook].map(([book, shorts]) => `${getBook(book)?.short} ${shorts.join(', ')}`).join(', ')
+}
 
 /** „Mo 30.11.2026" für die Anzeige */
 export const longDate = (date: string) => {
@@ -94,7 +104,7 @@ export interface SelfItem {
 /** Stoffliste zur Selbsteinschätzung: Grammatik, Kommunikationsziele, Vokabeln je Unidad */
 export function selfGroups(units: BookUnit[]): { title: string; items: SelfItem[] }[] {
   return units.map((u) => ({
-    title: `${getBook(u.book)?.short ?? ''} · ${u.label} – ${u.title}`,
+    title: `${getBook(u.book)?.short ?? ''} ${u.label}: ${u.title}`,
     items: [
       ...u.grammar.map((g, i) => ({
         id: `${u.id}:g${i}`,
@@ -103,7 +113,7 @@ export function selfGroups(units: BookUnit[]): { title: string; items: SelfItem[
       })),
       ...u.goals.map((goal, i) => ({
         id: `${u.id}:c${i}`,
-        text: goal.charAt(0).toUpperCase() + goal.slice(1),
+        text: goal.charAt(0).toUpperCase() + goal.slice(1).replace(/\*/g, ''),
         to: u.topics?.length ? `/writing?u=${u.id}` : `/?u=${u.id}`,
       })),
       { id: `${u.id}:v`, text: `Vokabeln${u.pages ? ` (${u.pages})` : ''}`, to: `/?u=${u.id}` },

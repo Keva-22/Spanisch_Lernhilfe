@@ -39,60 +39,73 @@ export default function VocabPage() {
   const sideItems = [...shelfItems(settings.shelf), ...ownItems(progress.own)]
   const key = [settings.shelf, unit, settings.part, settings.noPassive, settings.open, pool.length].join('|')
 
+  const cards = settings.mode !== 'list'
+  const passive = items.some((w) => w.passive)
+  const part = parts.length > 1 && settings.part ? partLabels[settings.part] : ''
+  // Kurzfassung der eingeklappten Auswahl; Richtung und „nur offene“ gelten nicht für die Liste
+  const chosenText = [
+    cards && (settings.dir === 'es' ? 'Español → Deutsch' : 'Deutsch → Español'),
+    part || (!cards && 'alle Teile'),
+    cards && settings.open && 'nur offene',
+    settings.noPassive && passive && 'ohne passive',
+  ]
+    .filter(Boolean)
+    .join(', ')
+
+  const filters = (cards || parts.length > 1 || passive) && (
+    <details className="filters no-print">
+      <summary>Auswahl: {chosenText}</summary>
+      {cards && (
+        <div className="segmented" role="group" aria-label="Richtung">
+          <button type="button" aria-pressed={settings.dir === 'es'} onClick={() => setSettings({ dir: 'es' })}>
+            Español → Deutsch
+          </button>
+          <button type="button" aria-pressed={settings.dir === 'de'} onClick={() => setSettings({ dir: 'de' })}>
+            Deutsch → Español
+          </button>
+        </div>
+      )}
+      {parts.length > 1 && (
+        <select
+          value={settings.part}
+          onChange={(e) => setSettings({ part: e.target.value as '' | WordPart })}
+          aria-label="Teil der Vokabelliste"
+        >
+          <option value="">Alle Teile</option>
+          {parts.map((p) => (
+            <option key={p} value={p}>
+              {partLabels[p]}
+            </option>
+          ))}
+        </select>
+      )}
+      {cards && (
+        <label className="chk">
+          <input type="checkbox" checked={settings.open} onChange={(e) => setSettings({ open: e.target.checked })} />
+          nur offene Wörter
+        </label>
+      )}
+      {passive && (
+        <label className="chk">
+          <input
+            type="checkbox"
+            checked={settings.noPassive}
+            onChange={(e) => setSettings({ noPassive: e.target.checked })}
+          />
+          ohne passive
+        </label>
+      )}
+    </details>
+  )
+
   return (
     <section className="vocab-tab">
       <h2 className="sr-only">Vokabeln</h2>
-      <div className="filters no-print">
-        <UnitChips
-          label="Unidad wählen"
-          options={options}
-          value={unit}
-          onChange={(id) => selectUnit(settings.shelf, id)}
-        />
-        {parts.length > 1 && (
-          <select
-            value={settings.part}
-            onChange={(e) => setSettings({ part: e.target.value as '' | WordPart })}
-            aria-label="Teil der Vokabelliste"
-          >
-            <option value="">Alle Teile</option>
-            {parts.map((p) => (
-              <option key={p} value={p}>
-                {partLabels[p]}
-              </option>
-            ))}
-          </select>
-        )}
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={settings.dir === 'de'}
-          onClick={() => setSettings({ dir: settings.dir === 'es' ? 'de' : 'es' })}
-        >
-          <span className="lg">{settings.dir === 'es' ? 'Español → Deutsch' : 'Deutsch → Español'}</span>
-          <span className="sm">{settings.dir === 'es' ? 'ES → DE' : 'DE → ES'}</span>
-        </button>
-        <label className="chk">
-          <input type="checkbox" checked={settings.open} onChange={(e) => setSettings({ open: e.target.checked })} /> nur
-          offene Wörter
-        </label>
-        {items.some((w) => w.passive) && (
-          <label className="chk">
-            <input
-              type="checkbox"
-              checked={settings.noPassive}
-              onChange={(e) => setSettings({ noPassive: e.target.checked })}
-            />{' '}
-            ohne passive
-          </label>
-        )}
-      </div>
-      <div className="modes no-print" role="group" aria-label="Lernmodus">
+      <div className="segmented modes no-print" role="group" aria-label="Lernmodus">
         {MODES.map((m) => (
           <button
             key={m.id}
             type="button"
-            className="chip"
             aria-pressed={settings.mode === m.id}
             onClick={() => setSettings(m.id === 'type' && settings.mode !== 'type' ? { mode: m.id, dir: 'de' } : { mode: m.id })}
           >
@@ -102,19 +115,29 @@ export default function VocabPage() {
         ))}
       </div>
       <div className="vgrid">
-        <div className="stage" aria-live="polite">
-          {settings.mode === 'list' ? (
-            <VocabList key={key} pool={pool} />
-          ) : (
-            <VocabTrainer
-              key={key}
-              pool={pool}
-              mode={settings.mode}
-              dir={settings.dir}
-              open={settings.open}
-              onShowAll={() => setSettings({ open: false })}
-            />
-          )}
+        <div>
+          <UnitChips
+            label="Unidad wählen"
+            options={options}
+            value={unit}
+            onChange={(id) => selectUnit(settings.shelf, id)}
+          />
+          {!cards && filters}
+          <div aria-live="polite">
+            {settings.mode === 'list' ? (
+              <VocabList key={key} pool={pool} />
+            ) : (
+              <VocabTrainer
+                key={key}
+                pool={pool}
+                mode={settings.mode}
+                dir={settings.dir}
+                open={settings.open}
+                onShowAll={() => setSettings({ open: false })}
+              />
+            )}
+          </div>
+          {cards && filters}
         </div>
         <VocabSide units={options} items={sideItems} onSelect={(id) => selectUnit(settings.shelf, id)} />
       </div>

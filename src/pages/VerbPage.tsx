@@ -21,28 +21,34 @@ export default function VerbPage() {
       <p className="crumbs no-print">
         <Link to="/more">Mehr</Link> › <Link to="/verbs">Verbtabellen</Link> › {verb.inf}
       </p>
-      <div className="summary-head">
+      <div className="page-head">
         <h1>
           <span lang="es">{verb.inf}</span> <SpeakButton text={verb.inf} />
         </h1>
-        <button type="button" className="btn btn-ghost no-print" onClick={() => printOnly('page')}>
-          🖨 Drucken
+        <button type="button" className="btn no-print" onClick={() => printOnly('page')}>
+          Drucken
         </button>
       </div>
       <p className="lead">
-        {verb.de} · {verb.regular ? 'regelmäßig' : 'unregelmäßig'}
+        {verb.de} ({verb.regular ? 'regelmäßig' : 'unregelmäßig'})
       </p>
       {verb.note && <p className="callout callout-tip">{verb.note}</p>}
       <p>
-        <strong>Gerundio:</strong> <span lang="es">{verb.gerund}</span> · <strong>Partizip:</strong>{' '}
-        <span lang="es">{verb.participle}</span>
+        Gerundio{' '}
+        <span className="es" lang="es">
+          {verb.gerund}
+        </span>
+        , Partizip{' '}
+        <span className="es" lang="es">
+          {verb.participle}
+        </span>
       </p>
 
-      <div className="verb-tables">
+      <div className="tgrid verb-tables">
         {verbTenses.map((tense) => {
           const unit = getUnit(tense.unit)
           return (
-            <div key={tense.id} className="card verb-table">
+            <div key={tense.id} className="tense">
               <h2>
                 {unit ? (
                   <Link to={`/unit/${unit.id}`} lang="es">
@@ -52,51 +58,51 @@ export default function VerbPage() {
                   <span lang="es">{tense.name}</span>
                 )}
               </h2>
-              <table>
+              <ol className="form-list" lang="es">
+                {conjugate(verb, tense.id).map((form, i) => (
+                  <li key={i}>
+                    <span>
+                      <Rich text={PERSONS[i]} />
+                    </span>
+                    <b>{form}</b>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )
+        })}
+        <div className="tense wide">
+          <h2 lang="es">Imperativo</h2>
+          {imperative ? (
+            <div className="table-wrap">
+              <table className="forms">
+                <thead>
+                  <tr>
+                    <th />
+                    <th>bejaht</th>
+                    <th>verneint</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  {conjugate(verb, tense.id).map((form, i) => (
-                    <tr key={i}>
-                      <th scope="row">
-                        <Rich text={PERSONS[i]} />
-                      </th>
-                      <td lang="es">{form}</td>
+                  {imperative.map((row) => (
+                    <tr key={row.person}>
+                      <td>{row.person}</td>
+                      <td lang="es">{row.affirmative}</td>
+                      <td lang="es">{row.negative}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          )
-        })}
-        <div className="card verb-table">
-          <h2 lang="es">Imperativo</h2>
-          {imperative ? (
-            <table>
-              <thead>
-                <tr>
-                  <th />
-                  <th>bejaht</th>
-                  <th>verneint</th>
-                </tr>
-              </thead>
-              <tbody>
-                {imperative.map((row) => (
-                  <tr key={row.person}>
-                    <th scope="row">{row.person}</th>
-                    <td lang="es">{row.affirmative}</td>
-                    <td lang="es">{row.negative}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           ) : (
-            <p className="muted small">Kein gebräuchlicher Imperativ.</p>
+            <p className="mute">Kein gebräuchlicher Imperativ.</p>
           )}
         </div>
       </div>
 
       <p className="pager no-print">
-        {prev ? <Link to={`/verbs/${prev.inf}`}>← {prev.inf}</Link> : <span />}
-        {next ? <Link to={`/verbs/${next.inf}`}>{next.inf} →</Link> : <span />}
+        {prev ? <Link to={`/verbs/${prev.inf}`}>Zurück zu {prev.inf}</Link> : <span />}
+        {next ? <Link to={`/verbs/${next.inf}`}>Weiter zu {next.inf}</Link> : <span />}
       </p>
     </div>
   )

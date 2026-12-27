@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { daysUntil } from '../lib/plan.ts'
+import { daysUntil, examLabel, longDate } from '../lib/plan.ts'
 import { useProgress } from '../lib/progress.ts'
 
 /** Tage bis zur Schularbeit (Datum im Plan-Tab) */
@@ -8,7 +8,7 @@ export default function Countdown() {
   if (!exam) {
     return (
       <Link to="/plan" className="count count-empty no-print">
-        Schularbeit eintragen →
+        Schularbeit eintragen
       </Link>
     )
   }
@@ -21,10 +21,14 @@ export default function Countdown() {
         : n === 0
           ? 'ist die Schularbeit – ¡suerte!'
           : 'Schularbeit geschafft'
+  const units = examLabel(exam.units)
   return (
     <Link to="/plan" className="count" aria-live="polite">
-      <b>{n > 0 ? n : n === 0 ? 'Heute' : '✓'}</b>
-      <span>{label}</span>
+      <b className={n > 0 ? undefined : 'said'}>{n > 0 ? n : n === 0 ? 'Heute' : '✓'}</b>
+      <span>
+        {label}
+        <small>{units ? `${longDate(exam.date)}: ${units}` : longDate(exam.date)}</small>
+      </span>
     </Link>
   )
 }

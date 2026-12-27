@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { normalize } from '../../lib/answer.ts'
 import { textOn } from '../../lib/color.ts'
 import { insertChar, spanishInputProps } from '../../lib/input.ts'
-import { getProgress, markWord, useProgress } from '../../lib/progress.ts'
+import { getProgress, markWord } from '../../lib/progress.ts'
 import type { VocabMode } from '../../lib/settings.ts'
-import { canSpeak, speak } from '../../lib/speech.ts'
-import { buildDeck, checkVocab, quizOptions, speakable, type VocabItem, type VocabResult } from '../../lib/vocab.ts'
+import { buildDeck, checkVocab, speakable, type VocabItem, type VocabResult } from '../../lib/vocab.ts'
 import AccentBar from '../AccentBar.tsx'
+import SpeakButton from '../SpeakButton.tsx'
+import { useQuizOptions } from './useQuizOptions.ts'
 
 interface Props {
   pool: VocabItem[]
@@ -18,7 +19,6 @@ interface Props {
 
 /** Karteikarten, Quiz und Tippen – Stapel wie in der Vorlage: unsichere Wörter zuerst */
 export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props) {
-  const progress = useProgress()
   const [deck, setDeck] = useState<VocabItem[]>(() => buildDeck(pool, getProgress().words, open))
   const [flipped, setFlipped] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
@@ -30,7 +30,7 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
 
   const front = (w: VocabItem) => (dir === 'es' ? w.es : w.de)
   const back = (w: VocabItem) => (dir === 'es' ? w.de : w.es)
-  const options = useMemo(() => (cur && mode === 'mc' ? quizOptions(cur, pool, dir) : []), [cur, mode, dir, pool])
+  const options = useQuizOptions(mode === 'mc' ? deck : null, pool, dir)
 
   function next(rest = deck.slice(1)) {
     setDeck(rest)
@@ -69,7 +69,8 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
       const el = document.activeElement
       if (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) return
       if (e.key === ' ' || e.key === 'Enter') {
-        if (el?.tagName === 'BUTTON' && !el.classList.contains('icard')) return
+        // andere Knöpfe, Links und „Auswahl“ behalten ihre Tasten
+        if (el?.matches('button:not(.icard), a, summary')) return
         e.preventDefault()
         keys.current.flip()
       } else if (e.key === 'ArrowRight') {
@@ -106,27 +107,22 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
     )
   }
 
-  const known = pool.filter((w) => progress.words[w.key] === 2).length
   const style = { '--uc': cur.color, '--uc-ink': textOn(cur.color) } as CSSProperties
   const same = pool.filter((w) => normalize(front(w)) === normalize(front(cur)))
   const solution = [...new Set(same.map(back))].join('  ·  ')
 
-  const info = (
-    <div className="deckinfo">
-      <span>{deck.length} Karten übrig</span>
-      {canSpeak() && (
-        <button type="button" className="btn small" onClick={() => speak(speakable(cur.es))} aria-label="Spanisch vorlesen">
-          🔊 anhören
-        </button>
-      )}
+  const speaker = <SpeakButton text={speakable(cur.es)} label="Spanisch anhören" />
+  const tab = (
+    <span className="tab">
+      <span>{cur.label}</span>
       <span className="num">
-        {known} / {pool.length} gewusst
+        {deck.length}
+        <span className="lg"> von {pool.length}</span> übrig
       </span>
-    </div>
+    </span>
   )
-  const tab = <span className="tab">{cur.label}</span>
   const word = (
-    <span className="word" lang={dir === 'es' ? 'es' : 'de'}>
+    <span className="word" lang={dir === 'es' ? 'es' : 'de'} style={{ '--n': front(cur).length } as CSSProperties}>
       {front(cur)}
     </span>
   )
@@ -135,24 +131,34 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
   if (mode === 'card') {
     return (
       <div>
-        {info}
-        <button type="button" className="icard" style={style} onClick={() => setFlipped((f) => !f)} aria-label="Karte umdrehen">
-          {tab}
-          {word}
-          {passive}
-          {flipped && (
-            <span className="ans flipin" lang={dir === 'es' ? 'de' : 'es'}>
-              <b>{back(cur)}</b>
+        <div className="deck">
+          <button type="button" className="icard" style={style} onClick={() => setFlipped((f) => !f)} aria-label="Karte umdrehen">
+            {tab}
+            {word}
+            {passive}
+            {flipped && (
+              <span className="ans flipin" lang={dir === 'es' ? 'de' : 'es'}>
+                {back(cur)}
+              </span>
+            )}
+            <span className="hint">
+              {flipped ? (
+                'Gewusst?'
+              ) : (
+                <>
+                  Tippen<span className="kbd"> oder Leertaste</span> zum Umdrehen
+                </>
+              )}
             </span>
-          )}
-          <span className="hint">{flipped ? 'Gewusst?' : 'Tippen oder Leertaste zum Umdrehen'}</span>
-        </button>
-        <div className="acts">
-          <button type="button" className="btn bad" onClick={again}>
-            ✗ Nochmal
           </button>
-          <button type="button" className="btn ok" onClick={knew}>
-            ✓ Gewusst
+          {speaker}
+        </div>
+        <div className="acts">
+          <button type="button" className="btn" onClick={again}>
+            <i className="icon no" aria-hidden="true" /> Nochmal
+          </button>
+          <button type="button" className="btn" onClick={knew}>
+            <i className="icon yes" aria-hidden="true" /> Gewusst
           </button>
         </div>
         <p className="keys kbd">Tastatur: Leertaste umdrehen · ← nochmal · → gewusst</p>
@@ -181,11 +187,13 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
     const right = picked === cur.key
     return (
       <div>
-        {info}
-        <div className="icard" style={style}>
-          {tab}
-          {word}
-          {passive}
+        <div className="deck">
+          <div className="icard short" style={style}>
+            {tab}
+            {word}
+            {passive}
+          </div>
+          {speaker}
         </div>
         <div className="opts">
           {options.map((w) => (
@@ -203,14 +211,18 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
           ))}
         </div>
         {picked && (
-          <>
-            <div className={right ? 'fb ok' : 'fb bad'}>{right ? '¡Correcto!' : `Richtig wäre: ${back(cur)}`}</div>
-            <div className="row next-row">
-              <button type="button" className="btn dark" autoFocus onClick={() => next(right ? undefined : later(4))}>
-                Weiter →
-              </button>
-            </div>
-          </>
+          <div className={right ? 'fb ok verdict' : 'fb bad verdict'}>
+            {right ? (
+              <p lang="es">¡Correcto!</p>
+            ) : (
+              <p>
+                Leider falsch. Richtig: <span lang={dir === 'es' ? 'de' : 'es'}>{back(cur)}</span>
+              </p>
+            )}
+            <button type="button" className="btn dark" autoFocus onClick={() => next(right ? undefined : later(4))}>
+              Weiter
+            </button>
+          </div>
         )}
         {sessionLine}
       </div>
@@ -234,23 +246,28 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
   }
   const messages: Record<string, [string, string]> = {
     correct: ['fb ok', '¡Correcto!'],
-    accent: ['fb mid', dir === 'es' ? 'Fast – Schreibweise beachten.' : 'Fast – Akzent!'],
-    article: ['fb mid', 'Fast – Artikel fehlt oder falsch.'],
-    wrong: ['fb bad', 'Leider nicht.'],
-    shown: ['fb bad', 'Lösung:'],
+    accent: ['fb mid', dir === 'es' ? 'Fast – Schreibweise beachten. Richtig:' : 'Fast – Akzent! Richtig:'],
+    article: ['fb mid', 'Fast – Artikel fehlt oder falsch. Richtig:'],
+    wrong: ['fb bad', 'Leider falsch. Richtig:'],
+    shown: ['fb', 'Lösung:'],
   }
+  // Farbe und Durchstreichen am Feld selbst
+  const look = { correct: 'is-correct', accent: 'is-accent', article: 'is-accent', wrong: 'is-wrong', shown: '' }
   return (
     <div>
-      {info}
-      <div className="icard" style={style}>
-        {tab}
-        {word}
-        {passive}
+      <div className="deck">
+        <div className="icard short" style={style}>
+          {tab}
+          {word}
+          {passive}
+        </div>
+        {speaker}
       </div>
       <form className="typein" onSubmit={submit}>
         <input
           ref={inputRef}
           type="text"
+          className={result ? look[result] : undefined}
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           placeholder={dir === 'es' ? 'Auf Deutsch …' : 'En español, mit Artikel …'}
@@ -260,13 +277,14 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
           lang={dir === 'es' ? 'de' : 'es'}
         />
         <button type="submit" className="btn dark">
-          {result ? 'Weiter →' : 'Prüfen'}
+          {result ? 'Weiter' : 'Prüfen'}
         </button>
       </form>
       {dir === 'de' && !result && <AccentBar onInsert={(ch) => insertChar(inputRef.current, ch, setTyped)} />}
       {result && (
         <div className={messages[result][0]}>
-          {messages[result][1]} <small lang={dir === 'es' ? 'de' : 'es'}>{solution}</small>
+          <p lang={result === 'correct' ? 'es' : undefined}>{messages[result][1]}</p>
+          <p lang={dir === 'es' ? 'de' : 'es'}>{solution}</p>
         </div>
       )}
       <div className="row next-row">

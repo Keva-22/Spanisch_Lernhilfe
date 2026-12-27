@@ -15,8 +15,8 @@ export default function VocabListPage() {
   const [revealed, setRevealed] = useState<Set<string>>(new Set())
   if (!field) return <NotFoundPage />
 
-  const hide = (mode: Hidden) => {
-    setHidden(mode)
+  const toggle = (side: 'es' | 'de') => {
+    setHidden((h) => (h === side ? 'none' : side))
     setRevealed(new Set())
   }
   const reveal = (key: string) => setRevealed((r) => new Set(r).add(key))
@@ -29,37 +29,35 @@ export default function VocabListPage() {
       </p>
       <h1>{field.title}</h1>
       <p className="lead">
-        {getGrade(field.grade)?.title} · {field.cefr} · {field.words.length} Wörter
+        {getGrade(field.grade)?.title} ({field.cefr}), {field.words.length} Wörter
       </p>
 
       <div className="toolbar no-print">
-        <button type="button" className={`btn ${hidden === 'es' ? 'btn-primary' : ''}`} onClick={() => hide('es')}>
-          Spanisch verdecken
+        <button type="button" className="chip" aria-pressed={hidden === 'es'} onClick={() => toggle('es')}>
+          Spanisch abdecken
         </button>
-        <button type="button" className={`btn ${hidden === 'de' ? 'btn-primary' : ''}`} onClick={() => hide('de')}>
-          Deutsch verdecken
+        <button type="button" className="chip" aria-pressed={hidden === 'de'} onClick={() => toggle('de')}>
+          Deutsch abdecken
         </button>
-        <button type="button" className="btn btn-ghost" onClick={() => hide('none')} disabled={hidden === 'none'}>
-          Alles zeigen
+        <button type="button" className="btn small" onClick={() => window.print()}>
+          Drucken
         </button>
-        <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
-          🖨 Drucken
-        </button>
-        <Link to={`/vocab/${field.id}/cards`} className="btn">
-          Karteikarten
-        </Link>
-        <Link to={`/vocab/${field.id}/type`} className="btn">
-          Tippen DE → ES
-        </Link>
       </div>
+      <p className="links no-print">
+        <Link to={`/vocab/${field.id}/cards`}>Mit Karteikarten üben</Link>
+        <Link to={`/vocab/${field.id}/type`}>Durch Tippen üben</Link>
+      </p>
       {hidden !== 'none' && (
-        <p className="muted small no-print">Tippe auf ein verdecktes Feld, um es aufzudecken. Beim Drucken bleibt es leer.</p>
+        <p className="lead no-print">Tippe auf ein abgedecktes Feld, um es aufzudecken. Beim Drucken bleibt es leer.</p>
       )}
 
       <div className="table-wrap">
         <table className="vocab-table">
           <thead>
             <tr>
+              <th>
+                <span className="sr-only">Vorlesen</span>
+              </th>
               <th>Spanisch</th>
               <th>Deutsch</th>
               <th className="col-pos">Wortart</th>
@@ -68,6 +66,9 @@ export default function VocabListPage() {
           <tbody>
             {field.words.map((w) => (
               <tr key={w.es}>
+                <td>
+                  <SpeakButton text={speakable(w.es)} />
+                </td>
                 <td lang="es">
                   {covered('es', w.es) ? (
                     <button type="button" className="cover" onClick={() => reveal(w.es)} aria-label="Aufdecken">
@@ -75,7 +76,7 @@ export default function VocabListPage() {
                     </button>
                   ) : (
                     <>
-                      <strong>{w.es}</strong> <SpeakButton text={speakable(w.es)} />
+                      <span className="es">{w.es}</span>
                       {w.example && <span className="example">{w.example.es}</span>}
                     </>
                   )}
@@ -92,7 +93,7 @@ export default function VocabListPage() {
                     </>
                   )}
                 </td>
-                <td className="col-pos muted small">{posLabels[w.pos]}</td>
+                <td className="col-pos mute">{posLabels[w.pos]}</td>
               </tr>
             ))}
           </tbody>

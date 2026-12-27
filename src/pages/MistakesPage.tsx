@@ -8,7 +8,7 @@ export default function MistakesPage() {
       <p className="crumbs no-print">
         <Link to="/more">Mehr</Link> › Typische Fehler
       </p>
-      <h2>Typische Fehler</h2>
+      <h1>Typische Fehler</h1>
       <p className="lead">
         Was Deutschsprachige im Spanischen oft falsch machen – jeweils mit kurzer Erklärung und Übungen. Ideal vor der
         Schularbeit: eigenen Text danach durchsuchen.

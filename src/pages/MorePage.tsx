@@ -19,18 +19,20 @@ const LINKS = [
 export default function MorePage() {
   return (
     <section className="more-tab">
-      <h2>Mehr</h2>
+      <h2 className="sr-only">Mehr</h2>
       <p className="lead">
         Nachschlagen und wiederholen: {units.length} fertige Grammatik-Einheiten, Verbtabellen, Fehler-Training.
       </p>
-      <div className="cols">
+      <ul className="menu">
         {LINKS.map((l) => (
-          <Link key={l.to} to={l.to} className="tcard linkcard">
-            <h4>{l.title} →</h4>
-            <span className="mute">{l.text}</span>
-          </Link>
+          <li key={l.to}>
+            <Link to={l.to}>
+              <b>{l.title}</b>
+              <span>{l.text}</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

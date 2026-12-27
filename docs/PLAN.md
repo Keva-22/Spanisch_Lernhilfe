@@ -35,6 +35,7 @@ Spanien-Spanisch inkl. *vosotros*. **Nur privat** (Buchinhalte): lokal mit `npm 
   - **Mehr:** Zeitenübersicht, Typische Fehler, Mix-Test, Suche, Fortschritt.
 - **Design:** Karteikarte mit roter Randlinie und Unidad-Reiter, Unidad-Farben wie im Buch, Bree Serif + Fira Sans
   (Schriftdateien lokal im Projekt, keine Verbindung zu Google), hell/dunkel automatisch, mobile first, druckbar.
+  Regeln für Farben, Abstände und Bedienelemente: CLAUDE.md, Abschnitt „Design".
 
 ## 2. Bände & Unidades
 

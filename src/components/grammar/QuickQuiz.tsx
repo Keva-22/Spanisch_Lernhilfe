@@ -34,7 +34,7 @@ export default function QuickQuiz({ id, tasks }: { id: string; tasks: ChoiceTask
     return (
       <div className="quiz box">
         <h3>Quiz geschafft</h3>
-        <p className="wc">
+        <p className="score">
           {ok} / {items.length}
         </p>
         <p className="lead">
@@ -62,7 +62,7 @@ export default function QuickQuiz({ id, tasks }: { id: string; tasks: ChoiceTask
       <div className="row between">
         <h3>Quiz</h3>
         <span className="num">
-          {i + 1} / {items.length} · {ok} richtig
+          Frage {i + 1} von {items.length}, {ok} richtig
         </span>
       </div>
       <p className="qq" lang="es">
@@ -82,27 +82,25 @@ export default function QuickQuiz({ id, tasks }: { id: string; tasks: ChoiceTask
         ))}
       </div>
       {picked && (
-        <>
-          <div className={right ? 'fb ok' : 'fb bad'}>
-            {right ? 'Richtig! ' : 'Nicht ganz. '}
-            <small>
+        <div className={right ? 'fb ok verdict' : 'fb bad verdict'}>
+          <div>
+            <p>{right ? 'Richtig!' : 'Leider falsch.'}</p>
+            <p className="reason">
               <Rich text={task.reason} />
-            </small>
+            </p>
           </div>
-          <div className="row next-row">
-            <button
-              type="button"
-              className="btn dark"
-              autoFocus
-              onClick={() => {
-                setI(i + 1)
-                setPicked(null)
-              }}
-            >
-              Weiter →
-            </button>
-          </div>
-        </>
+          <button
+            type="button"
+            className="btn dark"
+            autoFocus
+            onClick={() => {
+              setI(i + 1)
+              setPicked(null)
+            }}
+          >
+            Weiter
+          </button>
+        </div>
       )}
     </div>
   )
