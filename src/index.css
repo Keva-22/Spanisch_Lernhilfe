@@ -394,9 +394,11 @@ ul.clean,
   color: var(--mute);
   font-size: var(--size-note);
   margin-top: var(--space-3);
+  max-width: none;
   text-align: center;
 }
 .keys.left {
+  max-width: var(--measure);
   text-align: left;
 }
 @media (hover: none) {
@@ -527,7 +529,7 @@ ul.clean,
     justify-content: space-between;
   }
 }
-@media (min-width: 1000px) {
+@media (min-width: 1080px) {
   .head {
     grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr);
   }
