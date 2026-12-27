@@ -6,6 +6,8 @@ import { isObject, oneOf, pickEntries } from './stored.ts'
 /** Regal = Band oder meine Wortfelder */
 export type Shelf = BookId | 'fields'
 export type VocabMode = 'card' | 'mc' | 'type' | 'list'
+/** Bereiche im Grammatik-Tab */
+export type GrammarView = 'units' | 'themes' | 'verbs'
 
 export interface Settings {
   shelf: Shelf
@@ -18,6 +20,7 @@ export interface Settings {
   noPassive: boolean
   mode: VocabMode
   textType: string
+  grammar: GrammarView
 }
 
 const KEY = 'spanisch-lernhilfe:ui:v1'
@@ -31,6 +34,7 @@ const defaults: Settings = {
   noPassive: false,
   mode: 'card',
   textType: 'report',
+  grammar: 'units',
 }
 
 /** gespeicherte Ansicht prüfen: Unbekanntes wird durch den Standardwert ersetzt */
@@ -45,6 +49,7 @@ export function cleanSettings(raw: unknown): Settings {
     noPassive: typeof s.noPassive === 'boolean' ? s.noPassive : defaults.noPassive,
     mode: oneOf<VocabMode>(s.mode, ['card', 'mc', 'type', 'list'], defaults.mode),
     textType: typeof s.textType === 'string' ? s.textType : defaults.textType,
+    grammar: oneOf<GrammarView>(s.grammar, ['units', 'themes', 'verbs'], defaults.grammar),
   }
 }
 

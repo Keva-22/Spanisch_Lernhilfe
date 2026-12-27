@@ -2,11 +2,13 @@
 import { describe, expect, it } from 'vitest'
 import planMarkdown from '../../docs/PLAN.md?raw'
 import { checkAnswer } from '../lib/answer.ts'
+import { luminance, unitColors } from '../lib/color.ts'
 import { vocabAnswers } from '../lib/vocab.ts'
 import { bareWord, extraWordSolution } from '../lib/writing.ts'
 import { bookUnits, getUnit, textTypes, units, vocabFields } from './index.ts'
 import { areas, books, grades, partLabels } from './meta.ts'
 import { tenses } from './tenses.ts'
+import { themes } from './themes.ts'
 import type { Task } from './types.ts'
 import { verbs } from './verbs.ts'
 
@@ -344,5 +346,40 @@ describe('Verbtabellen', () => {
 describe('Zeitenübersicht', () => {
   it('verweist nur auf geplante Einheiten', () => {
     for (const t of tenses) for (const id of t.units) expect(plannedIds.has(id), `${t.id}: ${id}`).toBe(true)
+  })
+})
+
+/** Kontrast zweier Farben (WCAG) */
+const contrast = (a: string, b: string) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m)
+  return (x + 0.05) / (y + 0.05)
+}
+
+it('Schrift ist auf jeder Unidad-Farbe lesbar (mind. 4,5 : 1)', () => {
+  for (const u of bookUnits) {
+    const c = unitColors(u.color) as Record<string, string>
+    expect(contrast(c['--uc'], c['--uc-ink']), u.id).toBeGreaterThan(4.5)
+  }
+})
+
+describe('Grammatik-Themen', () => {
+  it('jede Einheit steht in genau einem Thema (src/content/themes.ts)', () => {
+    const listed = themes.flatMap((t) => t.units)
+    for (const u of units) expect(listed.filter((id) => id === u.id), `${u.id} fehlt oder steht doppelt`).toHaveLength(1)
+    for (const id of listed) expect(!!getUnit(id), `${id} gibt es nicht`).toBe(true)
+  })
+
+  it('haben Titel und Beispiel', () => {
+    expect(new Set(themes.map((t) => t.id)).size).toBe(themes.length)
+    for (const t of themes) expect(isSlug(t.id) && !!t.title && !!t.sample, t.id).toBe(true)
+  })
+
+  it('haben eine eigene Farbe, auf der Text und Spanisch lesbar sind (hell und dunkel, mind. 4,5 : 1)', () => {
+    expect(new Set(themes.flatMap((t) => t.mark)).size).toBe(themes.length * 2)
+    // --ink und --es aus src/index.css
+    for (const t of themes) {
+      for (const text of ['#1d1c21', '#2746bf']) expect(contrast(t.mark[0], text), `${t.id} hell`).toBeGreaterThan(4.5)
+      for (const text of ['#ecebf0', '#a9b8ff']) expect(contrast(t.mark[1], text), `${t.id} dunkel`).toBeGreaterThan(4.5)
+    }
   })
 })

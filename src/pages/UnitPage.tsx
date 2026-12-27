@@ -4,9 +4,10 @@ import ExerciseView from '../components/ExerciseView.tsx'
 import { Blocks, Rich } from '../components/Rich.tsx'
 import SpeakButton from '../components/SpeakButton.tsx'
 import TestRunner from '../components/TestRunner.tsx'
-import { bookUnitsOfUnit, getUnit, unitNumber } from '../content/index.ts'
-import { getArea, getBook, getGrade, levels } from '../content/meta.ts'
+import { bookUnitsOfUnit, getUnit, themeOfUnit, unitNumber } from '../content/index.ts'
+import { getBook, levels } from '../content/meta.ts'
 import type { Level, Unit } from '../content/types.ts'
+import { markColor } from '../lib/color.ts'
 import { printOnly } from '../lib/print.ts'
 import { recordTest, useProgress } from '../lib/progress.ts'
 import { defaultInstruction } from '../lib/tasks.ts'
@@ -22,18 +23,18 @@ export default function UnitPage({ tab }: { tab: Tab }) {
 }
 
 function UnitView({ unit, tab }: { unit: Unit; tab: Tab }) {
+  const theme = themeOfUnit(unit.id)
   return (
     <div className="page unit-page">
       <p className="crumbs no-print">
-        <Link to="/grammar">Grammatik</Link> › {getGrade(unit.grade)?.title ?? `${unit.grade}. Klasse`} ›{' '}
-        {getArea(unit.area)?.title}
+        <Link to="/grammar">Grammatik</Link> › {theme?.title}
       </p>
-      <header>
+      <header className="unit-head mark-band" style={markColor(theme)}>
         <h1>
           <span className="num">{unitNumber(unit)}</span> {unit.title}
         </h1>
         {tab === 'overview' && (
-          <p className="lead">
+          <p>
             <Rich text={unit.subtitle} />
           </p>
         )}

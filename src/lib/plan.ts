@@ -1,7 +1,8 @@
 // Lernplan bis zur Schularbeit und Selbsteinschätzung – erzeugt aus den gewählten Unidades.
-import { getBookUnit, getUnit } from '../content/index.ts'
+import { getBookUnit } from '../content/index.ts'
 import { getBook } from '../content/meta.ts'
 import type { BookUnit } from '../content/types.ts'
+import { topicLink } from './grammar.ts'
 
 export interface PlanItem {
   text: string
@@ -52,10 +53,9 @@ export const longDate = (date: string) => {
 /** Aufgaben einer Unidad in sinnvoller Reihenfolge */
 function unitTasks(u: BookUnit): PlanItem[] {
   const tasks: PlanItem[] = [{ text: `Vokabeln ${u.label} (Karteikarten, nur offene Wörter)`, to: `/?u=${u.id}&m=card` }]
-  for (const g of u.grammar) {
-    const id = g.units.find((x) => getUnit(x)) ?? g.units[0]
-    tasks.push({ text: `Grammatik: ${g.label.replace(/\*/g, '')}`, to: `/grammar?u=${u.id}&t=${id}` })
-  }
+  u.grammar.forEach((g, i) => {
+    tasks.push({ text: `Grammatik: ${g.label.replace(/\*/g, '')}`, to: topicLink(u, i) })
+  })
   if (u.topics?.length) tasks.push({ text: `Themen ${u.label}: Inhalte und Argumente sammeln`, to: `/writing?u=${u.id}` })
   if (u.extraWord) tasks.push({ text: `„Wort zu viel“ ${u.label}`, to: `/writing?u=${u.id}#extra-word` })
   return tasks
@@ -109,7 +109,7 @@ export function selfGroups(units: BookUnit[]): { title: string; items: SelfItem[
       ...u.grammar.map((g, i) => ({
         id: `${u.id}:g${i}`,
         text: g.label.replace(/\*/g, ''),
-        to: `/grammar?u=${u.id}&t=${g.units.find((x) => getUnit(x)) ?? g.units[0]}`,
+        to: topicLink(u, i),
       })),
       ...u.goals.map((goal, i) => ({
         id: `${u.id}:c${i}`,

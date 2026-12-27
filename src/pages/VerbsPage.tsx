@@ -22,11 +22,11 @@ export default function VerbsPage() {
   return (
     <div className="page">
       <p className="crumbs">
-        <Link to="/more">Mehr</Link> › Verbtabellen
+        <Link to="/grammar?v=verbs">Grammatik</Link> › Verbtabellen
       </p>
       <h1>Verbtabellen</h1>
       <p className="lead">
-        Alle Formen in den Zeiten der 5.–7. Klasse. Zum Üben: <Link to="/verb-drill">Verb-Drill</Link>.
+        Alle Formen in den Zeiten der 5.–7. Klasse. Zum Üben: <Link to="/grammar?v=verbs">Konjugations-Trainer</Link>.
       </p>
       <section className="grp">
         <h2>Regelmäßige Musterverben</h2>

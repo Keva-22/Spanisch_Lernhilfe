@@ -1,4 +1,5 @@
 // Sammelt alle Inhalte automatisch ein: neue Datei = neuer Inhalt, keine Registrierung nötig.
+import { themes } from './themes.ts'
 import type { Area, BookId, BookUnit, Grade, TextType, Unit, VocabField } from './types.ts'
 
 const byGradeAndOrder = (a: { grade: Grade; order: number }, b: { grade: Grade; order: number }) =>
@@ -38,3 +39,6 @@ export const unitNumber = (u: Unit) => `${u.grade}.${u.order}`
 /** Unidades, in denen eine Grammatik-Einheit vorkommt */
 export const bookUnitsOfUnit = (unitId: string) =>
   bookUnits.filter((b) => b.grammar.some((g) => g.units.includes(unitId)))
+
+/** Grammatik-Thema einer Einheit (Farbe und Name, siehe themes.ts) */
+export const themeOfUnit = (unitId: string) => themes.find((t) => t.units.includes(unitId))

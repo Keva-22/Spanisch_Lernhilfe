@@ -1,9 +1,9 @@
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { bookUnits, getBookUnit } from '../content/index.ts'
 import { books } from '../content/meta.ts'
 import type { BookUnit } from '../content/types.ts'
-import { textOn } from '../lib/color.ts'
+import { unitColors } from '../lib/color.ts'
 import { buildPlan, dayLabel, daysUntil, examLabel, isoDate, longDate, parseDate, selfGroups } from '../lib/plan.ts'
 import { setExam, setPlanDone, setSelf, useProgress, type SelfRating } from '../lib/progress.ts'
 
@@ -86,7 +86,7 @@ export default function PlanPage() {
                     key={u.id}
                     type="button"
                     className="chip uc multi"
-                    style={{ '--uc': u.color, '--uc-ink': textOn(u.color) } as CSSProperties}
+                    style={unitColors(u.color)}
                     title={u.title}
                     aria-pressed={draft.units.includes(u.id)}
                     onClick={() => toggleUnit(u.id)}

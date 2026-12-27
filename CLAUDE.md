@@ -4,6 +4,7 @@ Spanisch-Lernbox: statische Website (Vite + React + TypeScript, HashRouter) für
 AHS-Oberstufe in Österreich (2. lebende Fremdsprache ab der 5. Klasse, Ziel B1 zur Matura).
 Aufbau wie die Vorlage „Lernbox" des Nutzers (Gestaltung: Abschnitt „Design"): Tabs **Vokabeln · Grammatik · Schreiben · Plan · Mehr**,
 Band-Umschalter (*Nuevas Perspectivas* A1–A2 · A2+ · B1 · eigene Wortfelder), Unidad-Chips in den Buchfarben.
+Grammatik-Tab: **Unidades** (Themen des Bandes in den Buchfarben) · **Themen** (alle Einheiten in neun Farben) · **Verben** (Trainer, Tabelle).
 Plan, Reihenfolge und Status aller Inhalte: **docs/PLAN.md** (dort Häkchen setzen).
 
 ## Grundregeln
@@ -41,6 +42,7 @@ src/content/           Inhalte (nur Daten, kein UI)
   index.ts             sammelt units/, vocab/, text-types/, book/ automatisch ein (import.meta.glob)
   book/<id>.ts         eine Datei pro Buch-Unidad (z. B. b1-u4): Inhaltsverzeichnis, Vokabeln, Themen, „Wort zu viel"
   units/<id>.ts        eine Datei pro Grammatik-Einheit (Grammatik oder Typische Fehler)
+  themes.ts            die neun Grammatik-Themen: Titel, Beispiel, Farbe, Einheiten
   vocab/<id>.ts        eine Datei pro eigenem Wortfeld
   text-types/<id>.ts   eine Datei pro Textsorte (Aufbau, Redemittel, Mustertexte, Checks)
   verbs.ts             Verbtabellen (einfache Zeiten ausgeschrieben; Imperativ für 5 Personen wird gebildet)
@@ -48,6 +50,7 @@ src/content/           Inhalte (nur Daten, kein UI)
   content.test.ts      Inhaltsprüfung
 src/lib/               Logik: answer.ts (Antwortprüfung), vocab.ts (Karten, Varianten), progress.ts (Fortschritt),
                        settings.ts (Ansicht), stored.ts (gespeicherte Daten prüfen), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
+                       grammar.ts (Buchthemen, ihre Links, Verweise auf Einheiten), color.ts (Farben aus den Daten),
                        writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ) …
 src/index.css          gesamte Gestaltung (Abschnitt „Design")
 src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner …
@@ -60,7 +63,8 @@ docs/PLAN.md           Plan mit IDs und Status
 **Neuer Inhalt = neue Datei.** Kein Umbau, keine Registrierung. Die ID muss vorher in `docs/PLAN.md`
 stehen (der Test prüft das), nach Fertigstellung Status auf ✅ setzen (wird ebenfalls geprüft; 🧪 = teilweise).
 Buch-Unidades verweisen in `grammar` auf Einheit-IDs aus dem Plan – auch auf noch nicht geschriebene
-(der Grammatik-Tab zeigt dann „Noch in Arbeit").
+(der Grammatik-Tab zeigt dann „Noch in Arbeit"). Eine neue Grammatik-Einheit kommt außerdem in ein Thema in
+`src/content/themes.ts` (daher kommt ihre Farbe; der Test prüft das).
 **Klasse 8:** Eintrag in `grades` (`src/content/meta.ts`) + Inhalte mit `grade: 8` + Zeilen im Plan.
 
 ## Design („Korrekturrand")
@@ -70,7 +74,9 @@ Die rote Linie der Karteikarte läuft durch die ganze Seite wie der Rand einer k
 
 - **Nur Variablen** für Farben (immer `light-dark()`), Schriftgrößen, Abstände (`--space-1…7`), Ecken (`--radius-paper`, `--radius-control`).
 - **Jede Farbe hat eine Aufgabe:** Blau `--es` = Spanisch · Schwarz `--ink` = Text, Knöpfe, Auswahl · Rot `--margin` = Rand und Countdown
-  (nie kleiner Text) · Grün/Ocker/Rot = richtig/fast/falsch, **immer mit Zeichen**, nie nur Farbe · Unidad-Farben nur aus den Daten (`--uc`).
+  (nie kleiner Text) · Grün/Ocker/Rot = richtig/fast/falsch, **immer mit Zeichen**, nie nur Farbe · Unidad- und Themen-Farben nur aus den Daten (`--uc`, `--mark`; Helfer in `color.ts`).
+- **Zwei Farbzeichen in der Grammatik:** Reiter mit Linie (`.unit-band`, `.unit-tab`) = Unidad, wie im Buch · Textmarker (`.mark-band`, `<Marker unit>`)
+  = Grammatik-Thema, auf jeder Seite gleich (Vergangenheit ist überall orange). Für nichts anderes verwenden.
 - **Schrift:** Bree Serif für Titel und Spanisch (`.es`), Fira Sans für Deutsch und Bedienung. Kursives in den Inhalten ist Spanisch:
   Texte aus `src/content` immer mit `<Rich>` ausgeben.
 - **Bedienung:** wenige Möglichkeiten → `.segmented`; Unidades → `UnitChips` (Register); mehrere wählen → `.chip.multi`;
@@ -111,7 +117,8 @@ Choice-Aufgaben einer Einheit (Übungen + Mini-Test) bilden das **Schnell-Quiz**
 in jeder Einheit genug gute `choice`-Aufgaben mit kurzer Begründung.
 
 Inline-Formatierung in allen Texten: `**fett**`, `*kursiv*` (spanische Wörter im deutschen Text),
-`~~falsch~~` (durchgestrichen, für falsche Formen). Nicht verschachteln.
+`~~falsch~~` (durchgestrichen, für falsche Formen). Nicht verschachteln. „Einheit 7.4“ oder „(→ 8.1)“ wird in
+Erklärungen und Tipps von selbst zum Link (nicht in Aufgaben – ein Link würde dort den Test abbrechen).
 
 ### Aufgabentypen
 
@@ -187,7 +194,7 @@ Mini-Test-Aufgaben bekommen `instruction`, wenn die Standard-Anweisung nicht ein
 Schlüssel `spanisch-lernhilfe:progress:v1` (nur ergänzen, nie umbenennen): Übungen, Tests, Mix-Test,
 Vokabeln wie in der Vorlage `words[<unidad>|<es>] = 1 (unsicher) | 2 (gewusst)`, eigene Wörter (`own|<id>`),
 Schularbeit (`exam`: Datum + Unidades), abgehakter Lernplan, Selbsteinschätzung, Entwürfe, Bestwerte.
-Ansicht (Band, Unidad, Filter, Modus) separat unter `spanisch-lernhilfe:ui:v1`.
+Ansicht (Band, Unidad, Filter, Modus, Bereich der Grammatik) separat unter `spanisch-lernhilfe:ui:v1`.
 Beim Laden prüfen `cleanProgress`/`cleanSettings` jeden Wert (Unpassendes fällt weg – ein falscher Wert darf die Seite
 nicht weiß lassen); **neue Felder dort mitprüfen.** Stürzt eine Seite trotzdem ab, zeigt `ErrorBoundary` Fehlertext und
 Reparatur-Knöpfe (Startseite, Ansicht zurücksetzen, alles zurücksetzen).

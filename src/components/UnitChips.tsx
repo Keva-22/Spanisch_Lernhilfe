@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react'
-import { textOn } from '../lib/color.ts'
+import { unitColors } from '../lib/color.ts'
 
 export interface ChipOption {
   id: string
@@ -10,7 +9,7 @@ export interface ChipOption {
 }
 
 const colors = (o?: ChipOption) =>
-  o?.color ? ({ '--uc': o.color, '--uc-ink': textOn(o.color) } as CSSProperties) : undefined
+  o?.color ? unitColors(o.color) : undefined
 
 /** Register: Reiter in den Unidad-Farben (gewählt = Farbe als Hintergrund und als Linie darunter) */
 export default function UnitChips({

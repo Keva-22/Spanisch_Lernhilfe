@@ -59,13 +59,13 @@ export function imperativeRows(verb: Verb): { person: string; affirmative: strin
 /** Zeiten im Konjugations-Trainer (Imperativ: 5 Personen) */
 export type TrainerTense = TenseId | 'imp_afirm' | 'imp_neg'
 
-export const trainerTenses: { id: TrainerTense; name: string }[] = [
+export const trainerTenses: { id: TrainerTense; name: string; unit: string }[] = [
   ...verbTenses.map((t) => {
     const name = t.name.replace('Pretérito ', '')
-    return { id: t.id, name: name.charAt(0).toUpperCase() + name.slice(1) }
+    return { id: t.id, name: name.charAt(0).toUpperCase() + name.slice(1), unit: t.unit }
   }),
-  { id: 'imp_afirm', name: 'Imperativ bejaht' },
-  { id: 'imp_neg', name: 'Imperativ verneint' },
+  { id: 'imp_afirm', name: 'Imperativ bejaht', unit: 'imperative-affirmative' },
+  { id: 'imp_neg', name: 'Imperativ verneint', unit: 'imperative-negative' },
 ]
 
 /** weitere richtige Formen im Trainer */

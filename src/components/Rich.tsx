@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
+import { Link } from 'react-router-dom'
 import type { Block } from '../content/types.ts'
+import { splitRefs } from '../lib/grammar.ts'
 
 type TableBlock = Extract<Block, { type: 'table' }>
 
@@ -20,8 +22,20 @@ function breakAtSlash(text: string) {
 /** *kursiv* ist Spanisch; nur wenige deutsche Vergleiche (*der Tisch* → *la mesa*) stehen auch so da und beginnen damit: */
 const GERMAN = /^(der|die|das|ich|seit|Danke|I am)\b/i
 
-/** Inline-Formatierung: **fett**, *kursiv* (Spanisch), ~~falsch~~ */
-export function Rich({ text }: { text: string }) {
+/** „Einheit 7.4“ → Link zur Einheit */
+const withLinks = (text: string) =>
+  splitRefs(text).map((p, i) =>
+    p.unit ? (
+      <Link key={i} to={`/unit/${p.unit.id}`}>
+        {p.text}
+      </Link>
+    ) : (
+      <Fragment key={i}>{breakAtSlash(p.text)}</Fragment>
+    ),
+  )
+
+/** Inline-Formatierung: **fett**, *kursiv* (Spanisch), ~~falsch~~. `links`: Verweise auf Einheiten anklickbar */
+export function Rich({ text, links = false }: { text: string; links?: boolean }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|~~[^~]+~~)/g)
   return (
     <>
@@ -34,7 +48,7 @@ export function Rich({ text }: { text: string }) {
               {breakAtSlash(part.slice(1, -1))}
             </em>
           )
-        return <Fragment key={i}>{breakAtSlash(part)}</Fragment>
+        return <Fragment key={i}>{links ? withLinks(part) : breakAtSlash(part)}</Fragment>
       })}
     </>
   )
@@ -72,7 +86,7 @@ function Table({ block }: { block: TableBlock }) {
             <tr key={i}>
               {row.map((cell, j) => (
                 <td key={j} data-label={plain(block.head[j])} lang={forms && j > 0 && !hasItalic(cell) ? 'es' : undefined}>
-                  <Rich text={cell} />
+                  <Rich text={cell} links />
                 </td>
               ))}
             </tr>
@@ -88,7 +102,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'text':
       return (
         <p>
-          <Rich text={block.text} />
+          <Rich text={block.text} links />
         </p>
       )
     case 'table':
@@ -98,7 +112,7 @@ export function BlockView({ block }: { block: Block }) {
         <ul>
           {block.items.map((item, i) => (
             <li key={i}>
-              <Rich text={item} />
+              <Rich text={item} links />
             </li>
           ))}
         </ul>
@@ -108,7 +122,7 @@ export function BlockView({ block }: { block: Block }) {
         <ol className="ruled numbered">
           {block.items.map((item, i) => (
             <li key={i}>
-              <Rich text={item} />
+              <Rich text={item} links />
             </li>
           ))}
         </ol>
@@ -117,14 +131,14 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="callout callout-tip">
           <span className="sr-only">Tipp: </span>
-          <Rich text={block.text} />
+          <Rich text={block.text} links />
         </div>
       )
     case 'warning':
       return (
         <div className="callout callout-warning">
           <span className="sr-only">Achtung: </span>
-          <Rich text={block.text} />
+          <Rich text={block.text} links />
         </div>
       )
   }

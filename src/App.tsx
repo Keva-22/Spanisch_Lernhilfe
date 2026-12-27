@@ -48,15 +48,15 @@ export default function App() {
         <Route path="tenses" element={<TensesPage />} />
         <Route path="verbs" element={<VerbsPage />} />
         <Route path="verbs/:verb" element={<VerbPage />} />
-        <Route path="verb-drill" element={<Navigate to="/grammar" replace />} />
+        <Route path="verb-drill" element={<Navigate to="/grammar?v=verbs" replace />} />
         <Route path="text-types" element={<TextTypesPage />} />
         <Route path="text-types/:id" element={<OldTextType />} />
         <Route path="mistakes" element={<MistakesPage />} />
         <Route path="mix" element={<MixTestPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="progress" element={<ProgressPage />} />
-        <Route path="grade/:grade" element={<Navigate to="/grammar" replace />} />
-        <Route path="area/:area" element={<Navigate to="/grammar" replace />} />
+        <Route path="grade/:grade" element={<Navigate to="/grammar?v=themes" replace />} />
+        <Route path="area/:area" element={<Navigate to="/grammar?v=themes" replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

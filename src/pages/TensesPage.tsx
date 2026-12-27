@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Marker from '../components/grammar/Marker.tsx'
 import { Rich } from '../components/Rich.tsx'
 import SpeakButton from '../components/SpeakButton.tsx'
 import { getUnit, unitNumber } from '../content/index.ts'
@@ -9,7 +10,7 @@ export default function TensesPage() {
   return (
     <div className="page">
       <p className="crumbs">
-        <Link to="/more">Mehr</Link> › Zeitenübersicht
+        <Link to="/grammar?v=verbs">Grammatik</Link> › Zeitenübersicht
       </p>
       <h1>Zeitenübersicht</h1>
       <p className="lead">Alle Zeiten auf einem Zeitstrahl – mit Bildung, Beispiel und Link zur Einheit.</p>
@@ -24,7 +25,9 @@ export default function TensesPage() {
                 const linked = t.units.map((id) => getUnit(id)).filter((u): u is Unit => !!u)
                 return (
                   <article key={t.id} className="tense-card">
-                    <h3 lang="es">{t.name}</h3>
+                    <h3 lang="es">
+                      <Marker unit={t.units[0]}>{t.name}</Marker>
+                    </h3>
                     <p>{t.use}</p>
                     <ul className="ruled example-list">
                       <li>
