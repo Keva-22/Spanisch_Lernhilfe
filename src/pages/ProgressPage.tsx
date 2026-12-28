@@ -41,7 +41,7 @@ export default function ProgressPage() {
       <h1>Dein Fortschritt</h1>
       <p className="lead">Gespeichert nur in diesem Browser auf diesem Gerät.</p>
 
-      <div className="cols">
+      <div className="cols progress">
         <div className="box">
           <h2>Vokabeln (gewusst)</h2>
           {books.map((b) => {

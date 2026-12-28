@@ -4,6 +4,7 @@ import { bookUnits, getBookUnit } from '../content/index.ts'
 import { books } from '../content/meta.ts'
 import type { BookUnit } from '../content/types.ts'
 import { unitColors } from '../lib/color.ts'
+import { useMedia, WIDE } from '../lib/media.ts'
 import { buildPlan, dayLabel, daysUntil, examLabel, isoDate, longDate, parseDate, selfGroups } from '../lib/plan.ts'
 import { setExam, setPlanDone, setSelf, useProgress, type SelfRating } from '../lib/progress.ts'
 
@@ -23,6 +24,7 @@ export default function PlanPage() {
   const [today] = useState(() => isoDate(new Date()))
   /** ist alles eingetragen, bleibt der Kasten zu und der Lernplan steht oben */
   const [startOpen] = useState(() => !exam || exam.units.length === 0)
+  const wide = useMedia(WIDE)
   const left = exam ? daysUntil(exam.date) : null
   const counts = { 0: 0, 1: 0, 2: 0 }
   const groups = selfGroups(selected)
@@ -48,7 +50,7 @@ export default function PlanPage() {
   return (
     <section className="plan-tab">
       <h2 className="sr-only">Plan</h2>
-      <details className="exam" open={startOpen}>
+      <details className="exam" open={wide || startOpen}>
         <summary>
           <span>
             <span className="exam-title">Schularbeit{exam && ` am ${longDate(exam.date)}`}</span>

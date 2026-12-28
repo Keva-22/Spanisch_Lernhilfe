@@ -27,40 +27,42 @@ export default function SearchPage() {
       </label>
       {query.trim().length > 0 && query.trim().length < 2 && <p className="mute">Mindestens 2 Zeichen eingeben.</p>}
       {empty && <p className="mute">Nichts gefunden.</p>}
-      {results.units.length > 0 && (
-        <div className="grp">
-          <h2>Grammatik ({results.units.length})</h2>
-          <UnitList units={results.units} showArea />
-        </div>
-      )}
-      {results.words.length > 0 && (
-        <div className="grp">
-          <h2>Vokabeln ({results.words.length >= 40 ? '40+' : results.words.length})</h2>
-          <ul className="hits">
-            {results.words.map((w) => (
-              <li key={`${w.unit}|${w.es}`}>
-                <span className="es" lang="es">
-                  {w.es}
-                </span>
-                <span>{w.de}</span>
-                <Link to={`/?u=${w.unit}`}>{w.where}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {results.textTypes.length > 0 && (
-        <div className="grp">
-          <h2>Textsorten</h2>
-          <p className="links">
-            {results.textTypes.map((t) => (
-              <Link key={t.id} to={`/writing/${t.id}`}>
-                {t.title}
-              </Link>
-            ))}
-          </p>
-        </div>
-      )}
+      <div className="results">
+        {results.units.length > 0 && (
+          <div className="grp">
+            <h2>Grammatik ({results.units.length})</h2>
+            <UnitList units={results.units} showArea />
+          </div>
+        )}
+        {results.words.length > 0 && (
+          <div className="grp">
+            <h2>Vokabeln ({results.words.length >= 40 ? '40+' : results.words.length})</h2>
+            <ul className="hits">
+              {results.words.map((w) => (
+                <li key={`${w.unit}|${w.es}`}>
+                  <span className="es" lang="es">
+                    {w.es}
+                  </span>
+                  <span>{w.de}</span>
+                  <Link to={`/?u=${w.unit}`}>{w.where}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {results.textTypes.length > 0 && (
+          <div className="grp">
+            <h2>Textsorten</h2>
+            <p className="links">
+              {results.textTypes.map((t) => (
+                <Link key={t.id} to={`/writing/${t.id}`}>
+                  {t.title}
+                </Link>
+              ))}
+            </p>
+          </div>
+        )}
+      </div>
     </section>
   )
 }

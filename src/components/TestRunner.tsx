@@ -89,7 +89,7 @@ export default function TestRunner({
           </div>
         )}
 
-        <div>
+        <div className="answers">
           <h2>Deine Antworten</h2>
           <ol className="ruled task-list review-list">
             {queue.map((item, i) => (

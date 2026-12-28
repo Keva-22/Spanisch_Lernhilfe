@@ -3,6 +3,7 @@ import { Rich } from '../components/Rich.tsx'
 import SpeakButton from '../components/SpeakButton.tsx'
 import { getTextType } from '../content/index.ts'
 import { getGrade } from '../content/meta.ts'
+import { spread } from '../lib/media.ts'
 import NotFoundPage from './NotFoundPage.tsx'
 
 export default function TextTypePage() {
@@ -27,7 +28,7 @@ export default function TextTypePage() {
 
       <section className="grp">
         <h2>Aufbau und Redemittel</h2>
-        <ol className="ruled numbered">
+        <ol className="ruled numbered spread" style={spread(t.structure.length)}>
           {t.structure.map((part) => (
             <li key={part.part}>
               <h3>{part.part}</h3>
@@ -52,7 +53,7 @@ export default function TextTypePage() {
       {t.variant && (
         <section className="grp">
           <h2>Aufbau {t.variant.label}</h2>
-          <ol className="ruled numbered">
+          <ol className="ruled numbered spread" style={spread(t.variant.structure.length)}>
             {t.variant.structure.map((part) => (
               <li key={part.part}>
                 <h3>{part.part}</h3>

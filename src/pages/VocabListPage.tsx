@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import SpeakButton from '../components/SpeakButton.tsx'
 import { getVocabField } from '../content/index.ts'
 import { getGrade, posLabels } from '../content/meta.ts'
+import { spread } from '../lib/media.ts'
 import { speakable } from '../lib/vocab.ts'
 import NotFoundPage from './NotFoundPage.tsx'
 
@@ -52,24 +53,27 @@ export default function VocabListPage() {
       )}
 
       <div className="table-wrap">
-        <table className="vocab-table">
-          <thead>
-            <tr>
-              <th>
+        {/* Am großen Monitor stehen die Wörter in zwei Spalten (Zeilen als Raster), darum die Rollen für Vorleseprogramme */}
+        <table className="vocab-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">
                 <span className="sr-only">Vorlesen</span>
               </th>
-              <th>Spanisch</th>
-              <th>Deutsch</th>
-              <th className="col-pos">Wortart</th>
+              <th role="columnheader">Spanisch</th>
+              <th role="columnheader">Deutsch</th>
+              <th role="columnheader" className="col-pos">
+                Wortart
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup" className="spread" style={spread(field.words.length)}>
             {field.words.map((w) => (
-              <tr key={w.es}>
-                <td>
+              <tr key={w.es} role="row">
+                <td role="cell">
                   <SpeakButton text={speakable(w.es)} />
                 </td>
-                <td lang="es">
+                <td role="cell" lang="es">
                   {covered('es', w.es) ? (
                     <button type="button" className="cover" onClick={() => reveal(w.es)} aria-label="Aufdecken">
                       ?
@@ -81,7 +85,7 @@ export default function VocabListPage() {
                     </>
                   )}
                 </td>
-                <td>
+                <td role="cell">
                   {covered('de', w.es) ? (
                     <button type="button" className="cover" onClick={() => reveal(w.es)} aria-label="Aufdecken">
                       ?
@@ -93,7 +97,9 @@ export default function VocabListPage() {
                     </>
                   )}
                 </td>
-                <td className="col-pos mute">{posLabels[w.pos]}</td>
+                <td role="cell" className="col-pos mute">
+                  {posLabels[w.pos]}
+                </td>
               </tr>
             ))}
           </tbody>

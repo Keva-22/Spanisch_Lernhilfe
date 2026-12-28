@@ -1,20 +1,14 @@
-import { useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { getUnit } from '../../content/index.ts'
 import { themes } from '../../content/themes.ts'
 import type { BookUnit, Unit } from '../../content/types.ts'
 import { markColor, unitColors } from '../../lib/color.ts'
 import { splitTopic, topicLink } from '../../lib/grammar.ts'
+import { useMedia } from '../../lib/media.ts'
 import { useProgress } from '../../lib/progress.ts'
 import { unitDone } from '../../lib/stats.ts'
 import { Rich } from '../Rich.tsx'
-
-const media = () => window.matchMedia('(min-width: 700px)')
-const onChange = (listener: () => void) => {
-  const query = media()
-  query.addEventListener('change', listener)
-  return () => query.removeEventListener('change', listener)
-}
 
 /** aufgeklappte Blöcke, bis zum Neuladen gemerkt: „Zurück“ zeigt wieder dieselbe Stelle */
 const opened = new Set<string>()
@@ -35,8 +29,8 @@ function Group({
   head: ReactNode
   children: ReactNode
 }) {
-  const wide = useSyncExternalStore(onChange, () => media().matches)
-  if (wide)
+  const columns = useMedia('(min-width: 700px)')
+  if (columns)
     return (
       <section className="group" style={style}>
         <div className={`group-head ${look}`}>{head}</div>

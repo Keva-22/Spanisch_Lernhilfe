@@ -119,7 +119,7 @@ function Overview({ unit }: { unit: Unit }) {
   return (
     <div className="overview">
       <UnitAside unit={unit} />
-      <div>
+      <div className="overview-card">
         <section className="summary-card" id="summary">
           <div className="summary-head">
             <h2>
@@ -131,7 +131,9 @@ function Overview({ unit }: { unit: Unit }) {
           </div>
           <Blocks blocks={unit.summary} />
         </section>
+      </div>
 
+      <div className="overview-text">
         {unit.explanation.map((section, i) => (
           <section key={section.title} className="explanation" id={`section-${i}`}>
             <h2>

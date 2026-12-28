@@ -2,10 +2,11 @@ import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import UnitChips from '../components/UnitChips.tsx'
 import VocabList from '../components/vocab/VocabList.tsx'
-import VocabSide from '../components/vocab/VocabSide.tsx'
+import { KnownBox, OwnWords } from '../components/vocab/VocabSide.tsx'
 import VocabTrainer from '../components/vocab/VocabTrainer.tsx'
 import { partLabels } from '../content/meta.ts'
 import type { WordPart } from '../content/types.ts'
+import { useMedia, WIDE } from '../lib/media.ts'
 import { useProgress } from '../lib/progress.ts'
 import { currentUnit, selectUnit, setSettings, useSettings, type VocabMode } from '../lib/settings.ts'
 import { applyUnitParam, selectedItems, shelfItems, unitOptions } from '../lib/shelf.ts'
@@ -22,6 +23,7 @@ export default function VocabPage() {
   const settings = useSettings()
   const progress = useProgress()
   const [params, setParams] = useSearchParams()
+  const wide = useMedia(WIDE)
 
   useEffect(() => {
     if (applyUnitParam(params)) setParams({}, { replace: true })
@@ -52,9 +54,8 @@ export default function VocabPage() {
     .filter(Boolean)
     .join(', ')
 
-  const filters = (cards || parts.length > 1 || passive) && (
-    <details className="filters no-print">
-      <summary>Auswahl: {chosenText}</summary>
+  const choices = (cards || parts.length > 1 || passive) && (
+    <>
       {cards && (
         <div className="segmented" role="group" aria-label="Richtung">
           <button type="button" aria-pressed={settings.dir === 'es'} onClick={() => setSettings({ dir: 'es' })}>
@@ -95,6 +96,13 @@ export default function VocabPage() {
           ohne passive
         </label>
       )}
+    </>
+  )
+  // am großen Monitor steht die Auswahl offen links neben der Karte
+  const filters = choices && !wide && (
+    <details className="filters no-print">
+      <summary>Auswahl: {chosenText}</summary>
+      {choices}
     </details>
   )
 
@@ -115,6 +123,17 @@ export default function VocabPage() {
         ))}
       </div>
       <div className="vgrid">
+        {wide && (
+          <aside className="side no-print" aria-label="Auswahl">
+            {choices && (
+              <div className="box options">
+                <h3>Auswahl</h3>
+                {choices}
+              </div>
+            )}
+            <OwnWords open />
+          </aside>
+        )}
         <div>
           <UnitChips
             label="Unidad wählen"
@@ -139,7 +158,10 @@ export default function VocabPage() {
           </div>
           {cards && filters}
         </div>
-        <VocabSide units={options} items={sideItems} onSelect={(id) => selectUnit(settings.shelf, id)} />
+        <aside className="side no-print">
+          <KnownBox units={options} items={sideItems} onSelect={(id) => selectUnit(settings.shelf, id)} />
+          {!wide && <OwnWords open={false} />}
+        </aside>
       </div>
     </section>
   )

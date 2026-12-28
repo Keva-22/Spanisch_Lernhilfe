@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Exercise } from '../content/types.ts'
+import { spread } from '../lib/media.ts'
 import { recordExercise, useProgress } from '../lib/progress.ts'
 import { Rich } from './Rich.tsx'
 import TaskView from './tasks/TaskView.tsx'
@@ -51,7 +52,7 @@ export default function ExerciseView({ exercise, number }: { exercise: Exercise;
         <Rich text={exercise.instruction} />
       </p>
       {!firstRound && <p className="muted">Wiederholung der falsch beantworteten Aufgaben:</p>}
-      <ol className="ruled task-list">
+      <ol className="ruled task-list spread" style={spread(active.length)}>
         {active.map((i) => (
           <li key={`${round}-${i}`} value={i + 1} data-no={i + 1}>
             {exercise.tasks[i].instruction && (

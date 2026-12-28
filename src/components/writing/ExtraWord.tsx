@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { BookUnit } from '../../content/types.ts'
+import { spread } from '../../lib/media.ts'
 import { recordBest, useProgress } from '../../lib/progress.ts'
 import { extraWordSolution } from '../../lib/writing.ts'
 
@@ -42,7 +43,7 @@ export default function ExtraWord({ unit }: { unit: BookUnit }) {
         )}
       </div>
       <p className="instruction">Tippe in jeder Zeile das überflüssige Wort an oder „korrekt“.</p>
-      <ol className="ruled task-list" lang="es">
+      <ol className="ruled task-list spread" style={spread(lines.length)} lang="es">
         {lines.map(([text, extra], li) => {
           const right = sel[li] === sol[li]
           return (
