@@ -69,11 +69,14 @@
   --sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --size-note: 14px;
   --size-small: 15px;
+  --size-dense: 16px; /* Tabellen, Listen, Register */
   --size-text: 17px;
+  --size-lead: 18px; /* Fragen, Beispiele, Antwortknöpfe */
   --size-large: 20px;
   --size-h2: clamp(23px, 2.4vw, 26px);
   --size-h1: clamp(26px, 3vw, 32px);
   --measure: 56ch; /* rund 70 Zeichen je Zeile */
+  --page: 1240px; /* Seite samt Rand */
 
   /* Abstände */
   --space-1: 4px;
@@ -326,10 +329,10 @@ summary::after,
   white-space: nowrap;
 }
 .wrap {
-  max-width: 1240px;
+  max-width: var(--page);
   margin: 0 auto;
-  padding-left: max(16px, 4vw);
-  padding-right: max(16px, 4vw);
+  padding-left: clamp(16px, 4vw, 100px);
+  padding-right: clamp(16px, 4vw, 100px);
 }
 .lead {
   color: var(--mute);
@@ -580,7 +583,7 @@ ul.clean,
   max-width: 11em;
   min-height: var(--touch);
   padding: 4px 5px;
-  font-size: 16px;
+  font-size: var(--size-dense);
   border: 1px solid var(--line);
   border-top: 4px solid var(--uc);
   border-bottom: 0;
@@ -886,7 +889,7 @@ ul.clean,
 }
 /* Schriftgröße nach Textlänge (--n): kurze Wörter groß, lange passen in eine Zeile oder brechen bei 26px um */
 .icard .word {
-  font-size: clamp(26px, min((100cqi - 40px) * 2.1 / var(--n, 12), 10cqi), 44px);
+  font-size: clamp(26px, min((100cqi - 40px) * 2.1 / var(--n, 12), 10cqi), var(--max, 44px));
   font-weight: 500;
 }
 .icard .ans {
@@ -1055,7 +1058,7 @@ ul.clean,
 }
 .acts .btn {
   min-height: 56px;
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 /* Antworten zum Antippen: Quiz und Übungen */
 .opts {
@@ -1255,7 +1258,7 @@ ul.clean,
   padding: 7px 10px;
 }
 .table-wrap td {
-  font-size: 16px;
+  font-size: var(--size-dense);
 }
 .table-wrap tr > :first-child {
   padding-left: 2px;
@@ -1278,7 +1281,7 @@ ul.clean,
   padding: 0;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  font-size: 16px;
+  font-size: var(--size-dense);
 }
 .form-list li {
   display: contents;
@@ -1492,7 +1495,7 @@ ul.clean,
   top: 68px;
 }
 .quiz .qq {
-  font-size: 18px;
+  font-size: var(--size-lead);
   font-weight: 500;
   margin: var(--space-2) 0 var(--space-3);
 }
@@ -1536,7 +1539,7 @@ ul.clean,
 .vtable .segmented button {
   flex-basis: 0;
   padding: var(--space-2) 5px;
-  font-size: 16px;
+  font-size: var(--size-dense);
 }
 .tgrid {
   display: grid;
@@ -1612,7 +1615,7 @@ ul.clean,
   display: block;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 .sheet button span {
   color: var(--mute);
@@ -1689,7 +1692,7 @@ ul.clean,
 .picked span {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 /* Vor- und Nachteile wie im Heft: zwei Spalten, dazwischen die rote Linie */
 .pro-con {
@@ -2139,7 +2142,7 @@ ul.clean,
   display: block;
 }
 .example-list .es {
-  font-size: 18px;
+  font-size: var(--size-lead);
   line-height: 1.45;
 }
 .example-list .de,
@@ -2309,7 +2312,7 @@ input.is-wrong {
   border-radius: var(--radius-control);
   background: var(--bg);
   text-align: left;
-  font-size: 16px;
+  font-size: var(--size-dense);
   overflow-wrap: anywhere;
   line-height: 1.3;
 }
@@ -2473,6 +2476,7 @@ input.is-wrong {
   font-weight: 600;
 }
 .check {
+  text-wrap: pretty;
   display: flex;
   gap: var(--space-3);
   align-items: center;
@@ -2545,7 +2549,7 @@ input.is-wrong {
   line-height: 1.35;
 }
 .hits .es {
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 .hits a {
   display: flex;
@@ -2592,7 +2596,7 @@ input.is-wrong {
 }
 .tense-card p {
   margin: 0 0 var(--space-2);
-  font-size: 16px;
+  font-size: var(--size-dense);
   line-height: 1.45;
 }
 .tense-card .example-list {
@@ -2603,7 +2607,7 @@ input.is-wrong {
 }
 .unit-link {
   display: flex;
-  font-size: 16px;
+  font-size: var(--size-dense);
   line-height: 1.35;
 }
 /* ein Verb in allen Zeiten: Platz für lange Formen (habríamos preferido) */
@@ -2612,7 +2616,7 @@ input.is-wrong {
 }
 .tense h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 .tense h2 a {
   display: inline-flex;
@@ -2649,7 +2653,7 @@ input.is-wrong {
   padding-block: 2px;
 }
 .vocab-table .es {
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 .vocab-table .example {
   display: block;
@@ -2754,12 +2758,18 @@ input.is-wrong {
 @media (min-width: 1100px) {
   .overview {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 232px;
-    gap: var(--space-7);
+    grid-template: 'card aside' auto 'text aside' 1fr / minmax(0, 1fr) 232px;
+    column-gap: var(--space-7);
     align-items: start;
   }
+  .overview-card {
+    grid-area: card;
+  }
+  .overview-text {
+    grid-area: text;
+  }
   .unit-aside {
-    order: 1;
+    grid-area: aside;
     position: sticky;
     top: 84px;
     max-height: calc(100vh - 100px);
@@ -2988,6 +2998,375 @@ input.is-wrong {
   }
   .progress-table :is(th, td) {
     padding-inline: 3px;
+  }
+}
+
+/* ---------- große Monitore ----------
+   Das Heft ist aufgeschlagen: Was sonst untereinander steht, liegt nebeneinander. Textzeilen werden nicht länger.
+   Dieselbe Breite steht in src/lib/media.ts. */
+@media screen and (min-width: 1500px) {
+  :root {
+    --page: 1800px;
+  }
+  .page {
+    max-width: none;
+  }
+
+  /* Vokabeln: links die Auswahl, in der Mitte die Karte, rechts der Stand */
+  .vocab-tab {
+    display: grid;
+    grid-template: auto 1fr / 300px minmax(0, 1fr) 320px;
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .vgrid {
+    display: contents;
+  }
+  .vocab-tab > .modes {
+    grid-area: 1 / 2;
+  }
+  .vgrid > div {
+    grid-area: 2 / 2;
+  }
+  .vgrid > .side {
+    grid-row: 1 / span 2;
+  }
+  .options {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .options h3 {
+    margin: 0;
+  }
+  .options .segmented {
+    flex-direction: column;
+  }
+  .options .segmented button + button {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .modes {
+    max-width: none;
+  }
+  .grammar-tab > .modes {
+    max-width: 560px;
+  }
+  .own-box summary {
+    padding-block: var(--space-2);
+  }
+  .own-box ul {
+    max-height: 30vh;
+    overflow-y: auto;
+  }
+  .vt td:last-child {
+    white-space: nowrap;
+  }
+  .deck .icard:not(.short) {
+    --rows: 10;
+    --blank: 3;
+  }
+  .deck .word {
+    --max: 56px;
+  }
+  .deck .ans {
+    margin-top: var(--row);
+    font-size: 30px;
+  }
+
+  /* Grammatik */
+  .groups {
+    columns: 4;
+  }
+  .topic {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: var(--space-7);
+  }
+  .gtop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-7);
+  }
+
+  /* Erklärung: „Auf einen Blick“ bleibt links liegen, daneben der Text. Eine Karte, die höher ist als der
+     Bildschirm, läuft zuerst mit bis zu ihrem Ende. */
+  .overview {
+    grid-template: 'card text aside' / minmax(0, 1fr) minmax(0, 1fr) 232px;
+  }
+  .overview-card {
+    position: sticky;
+    bottom: var(--space-5);
+    align-self: end;
+    min-height: calc(100vh - 84px - var(--space-5));
+  }
+  .overview-text > :first-child {
+    margin-top: 0;
+  }
+  .toc button:first-child {
+    display: none;
+  }
+
+  /* Aufgaben auf zwei Heftseiten: erst links hinunter, dann rechts */
+  .spread {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(var(--half), auto);
+    column-gap: var(--space-7);
+  }
+  .task-list.spread > li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .extra-word {
+    max-width: none;
+  }
+  /* Test: links der Stand, rechts die Aufgabe, danach ebenso Ergebnis und Antworten */
+  .test-runner,
+  .test-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+  .test-runner {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .test-runner > * {
+    grid-column: 1;
+  }
+  .test-runner > .instruction {
+    grid-area: 1 / 2;
+  }
+  .test-runner > .task-list {
+    grid-area: 2 / 2 / span 3;
+    margin-top: 0;
+  }
+  .answers {
+    grid-area: 1 / 2 / span 4;
+  }
+  .answers h2 {
+    margin-top: 0;
+  }
+
+  /* Schreiben */
+  .rep {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  }
+  .phrases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: var(--space-6);
+  }
+  .phrases li,
+  .phrases li + li {
+    border-top: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .partbox .phrases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theme-cards {
+    display: block;
+    columns: 3;
+    column-gap: var(--space-4);
+  }
+  .theme-cards .tcard {
+    break-inside: avoid;
+    margin-bottom: var(--space-4);
+  }
+  .model:has(.chart) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .model > :has(> .chart) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .model .chart {
+    margin-top: 0;
+  }
+  .writer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .writer .box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  /* Plan: links die Schularbeit, daneben Lernplan und Stoffliste */
+  .plan-tab {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 0 var(--space-6);
+    align-items: start;
+  }
+  .exam-date {
+    gap: var(--space-2);
+  }
+  .exam-units {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exam-units .seg {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .exam-units .chip {
+    padding-inline: 2px;
+  }
+  .exam-units .lg {
+    display: none;
+  }
+  .exam-units .sm {
+    display: inline;
+  }
+  .plan {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .plan-tab > .note {
+    grid-column: 2;
+  }
+
+  /* Nachschlagen */
+  .progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progress .box {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 var(--space-6);
+    align-items: start;
+  }
+  .progress .box > :not(.grp) {
+    grid-column: 1 / -1;
+  }
+  .tense-groups {
+    grid-template-columns: 2fr 1fr 2fr;
+  }
+  .tense-past,
+  .tense-future {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+  .tense-group h2 {
+    grid-column: 1 / -1;
+  }
+  .tense-mood {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+  .results > :only-child {
+    grid-column: 1 / -1;
+  }
+  .unit-picker {
+    columns: 320px;
+  }
+  .mistakes-page .unit-list,
+  .text-type-page {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+  .text-type-page > :not(.grp),
+  .text-type-page > .grp:has(> .spread) {
+    grid-column: 1 / -1;
+  }
+  /* Mustertexte beginnen in einer neuen Reihe */
+  .grp:not(:has(.paper)) + .grp:has(.paper) {
+    grid-column-start: 1;
+  }
+  .more-tab .menu {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .links {
+    max-width: none;
+  }
+  /* Wortfeld: zwei Spalten, die Kopfzeile nur noch für Vorleseprogramme */
+  .table-wrap:has(> .vocab-table) {
+    overflow: visible;
+  }
+  .vocab-table {
+    display: block;
+  }
+  .vocab-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .vocab-table tr {
+    display: grid;
+    grid-template-columns: calc(var(--gutter) + 2px) minmax(0, 1fr) minmax(0, 1fr) 6em;
+    border-bottom: 1px solid var(--line);
+  }
+  .vocab-table td {
+    display: grid;
+    align-content: center;
+    border-bottom: 0;
+  }
+}
+
+/* die Schularbeit bleibt nur stehen, wenn sie ganz ins Fenster passt */
+@media screen and (min-width: 1500px) and (min-height: 900px) {
+  .exam {
+    position: sticky;
+    top: 68px;
+  }
+}
+/* sehr große Monitore: alles eine Stufe größer, dafür noch eine Spalte mehr */
+@media screen and (min-width: 2100px) {
+  :root {
+    --page: 2400px;
+    --size-note: 16px;
+    --size-small: 17px;
+    --size-dense: 18px;
+    --size-text: 20px;
+    --size-lead: 21px;
+    --size-large: 24px;
+    --size-h2: 30px;
+    --size-h1: 38px;
+    --space-3: 14px;
+    --space-4: 20px;
+    --space-5: 28px;
+    --space-6: 38px;
+    --space-7: 56px;
+    --touch: 50px;
+    --gutter: 52px;
+  }
+  .icard {
+    --row: 40px;
+    --head: 50px;
+  }
+  .vocab-tab {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1100px) minmax(0, 1fr);
+  }
+  .deck .icard:not(.short) {
+    --rows: 12;
+    --blank: 4;
+  }
+  .deck .word {
+    --max: 72px;
+  }
+  .deck .ans {
+    font-size: 36px;
+  }
+  .groups {
+    columns: 5;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px;
+  }
+  .tgrid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   }
 }
 

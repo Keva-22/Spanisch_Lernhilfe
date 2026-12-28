@@ -14,7 +14,7 @@ const List = ({ items }: { items: string[] }) => (
 /** Themen-Baukasten: Inhalte und Argumente einer Unidad */
 export default function ThemeCards({ topics }: { topics: TopicCard[] }) {
   return (
-    <div className="cols" lang="es">
+    <div className="cols theme-cards" lang="es">
       {topics.map((t) => (
         <div key={t.title} className={t.proCon || t.table ? 'tcard wide' : 'tcard'}>
           <h3>

@@ -51,6 +51,7 @@ src/content/           Inhalte (nur Daten, kein UI)
 src/lib/               Logik: answer.ts (Antwortprüfung), vocab.ts (Karten, Varianten), progress.ts (Fortschritt),
                        settings.ts (Ansicht), stored.ts (gespeicherte Daten prüfen), shelf.ts (Band/Unidad-Auswahl, ?u=-Links), plan.ts (Lernplan),
                        grammar.ts (Buchthemen, ihre Links, Verweise auf Einheiten), color.ts (Farben aus den Daten),
+                       media.ts (großer Monitor, zwei Heftseiten),
                        writing.ts (Schreibtrainer, „Wort zu viel"), verbs.ts (Trainer, Imperativ) …
 src/index.css          gesamte Gestaltung (Abschnitt „Design")
 src/components/        Layout (Kopf, Countdown, Tabs), vocab/, grammar/, writing/, Übungstypen (tasks/), TestRunner …
@@ -83,8 +84,11 @@ Die rote Linie der Karteikarte läuft durch die ganze Seite wie der Rand einer k
   nächster Schritt → **ein** gefüllter Knopf (`.btn-primary`); Listen von Seiten → `.menu`; Links in einer Reihe → `.links`.
 - **Rand:** `.ruled` (dazu `.numbered` oder `data-no` für Nummern), `.task-list` mit `.ok/.mid/.bad`, `.callout`, `.form-list`, `table.forms`.
 - **Zeichen:** `<i className="icon">` bzw. `--icon-…` (CSS-Masken; neue auch in die `forced-colors`-Regel). Keine Emojis, keine Pfeile in Links.
+- **Große Monitore** (Fenster ab 1500 px, Abschnitt in `index.css` und `WIDE` in `media.ts`): Das Heft ist aufgeschlagen. Nebeneinander
+  liegt, was sonst untereinander steht; Textzeilen werden nicht länger. Aufgabenlisten: Klasse `.spread` + `style={spread(n)}`
+  (erst links hinunter, dann rechts). Ab 2100 px werden vor allem die Variablen größer. Feste Schriftgrößen darum immer als Variable.
 - **Mindestens:** Tippflächen 44 px (`--touch`), Felder mit 16 px Schrift, höchstens rund 70 Zeichen je Zeile (`--measure`), Kontrast nach
-  WCAG AA, sichtbarer Fokus, `prefers-reduced-motion`. Nach Änderungen bei 375, 820 und 1440 px hell und dunkel ansehen: kein Querscrollen.
+  WCAG AA, sichtbarer Fokus, `prefers-reduced-motion`. Nach Änderungen bei 375, 820, 1440, 1920 und 2560 px hell und dunkel ansehen: kein Querscrollen.
 - Klassennamen gelten überall – vor einem neuen Namen mit `grep` prüfen, ob es ihn schon gibt.
 
 ## Datenmodell (Kurzfassung, Details in `src/content/types.ts`)

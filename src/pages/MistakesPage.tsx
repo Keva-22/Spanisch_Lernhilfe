@@ -4,7 +4,7 @@ import { unitsOfArea } from '../content/index.ts'
 
 export default function MistakesPage() {
   return (
-    <section>
+    <section className="mistakes-page">
       <p className="crumbs no-print">
         <Link to="/more">Mehr</Link> › Typische Fehler
       </p>
