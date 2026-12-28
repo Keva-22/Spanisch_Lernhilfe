@@ -1,6 +1,6 @@
 # AUTH-SETUP – Login einrichten, Klick für Klick
 
-Für dich als Betreiber. Warum alles so ist: [AUTH-PLAN.md](AUTH-PLAN.md). Stand der Menüs: 27.12.2026.
+Für dich als Betreiber. Warum alles so ist: [AUTH-PLAN.md](AUTH-PLAN.md). Stand der Menüs: 28.12.2026.
 
 | Schritt | Wann |
 |---|---|
@@ -17,14 +17,19 @@ Für dich als Betreiber. Warum alles so ist: [AUTH-PLAN.md](AUTH-PLAN.md). Stand
 
 ## 1. Supabase-Projekt anlegen
 
-1. Auf <https://supabase.com> mit deiner **privaten** E-Mail registrieren (das Schulkonto verschwindet irgendwann).
-2. *New project*:
+1. Auf <https://supabase.com> mit deiner **privaten** E-Mail registrieren (das Schulkonto verschwindet irgendwann) und die E-Mail bestätigen.
+2. Beim ersten Mal kommt *Create a new organization*: Name egal, *Plan* bleibt *Free* → *Create organization*.
+3. *New project*:
    - *Project name*: `spanisch-lernbox`
    - *Database password*: erzeugen lassen und im Passwortmanager speichern
    - *Region*: **Central EU (Frankfurt)**. Steht das nicht in der Liste: darunter auf *Need a specific region?* klicken.
      **Nicht** „Europe“ nehmen – dazu gehören auch London und Zürich, und die Region lässt sich später nicht mehr ändern.
    - *Enable Data API* bleibt angehakt, den Rest so lassen → *Create new project*
-3. In der Adresszeile steht jetzt `supabase.com/dashboard/project/<REF>` → `<REF>` notieren.
+4. Nachsehen unter *Project Settings* → *General*:
+   - *Project region* muss `eu-central-1` (Frankfurt) sein. Steht dort etwas anderes: neues Projekt anlegen, bevor du weitermachst.
+   - *Project ID* ist dein `<REF>` (steht auch in der Adresszeile: `supabase.com/dashboard/project/<REF>`). Es ist nicht geheim.
+
+Dauert die Antwort der IT länger, kann das Projekt pausieren. Supabase schreibt dir vorher eine Mail; *Resume project* weckt es.
 
 ## 2. Mail an die Schul-IT
 

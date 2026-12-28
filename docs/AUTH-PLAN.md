@@ -74,33 +74,39 @@ Dazu gehören auch London und Zürich, und ändern kann man es nicht mehr [7]) �
 Passwortmanager speichern.
 Danach steht es in der Adresszeile: `supabase.com/dashboard/project/<REF>`.
 
-> **Betreff:** Bitte um App-Registrierung für ein Lernprojekt (Anmeldung mit Schulkonto)
+> **Betreff:** Bitte um App-Registrierung für mein Spanisch-Lernprojekt
 >
 > Sehr geehrte Damen und Herren,
 >
-> ich heiße [Name], [Klasse], und habe für Spanisch eine Lernwebsite gebaut (Vokabeln, Grammatik, Übungen). Damit der
-> Lernfortschritt auf Handy, Laptop und iPad gleich ist, möchte ich eine Anmeldung mit dem Schulkonto einbauen – nur für
-> Schüler:innen unserer Schule.
+> ich heiße [Name] und gehe in die [Klasse]. Für Spanisch habe ich eine Lernwebsite gebaut (Vokabeln, Grammatik, Übungen). Damit
+> der Lernfortschritt auf Handy, Laptop und iPad gleich ist, möchte ich eine Anmeldung mit dem Schulkonto einbauen, nur für
+> unsere Schule.
 >
-> Dafür bräuchte ich bitte eine App-Registrierung in Entra ID:
-> - Name: Spanisch-Lernbox
-> - Kontotyp: nur Konten in diesem Organisationsverzeichnis (Single Tenant)
-> - Umleitungs-URI (Typ „Web“): https://[REF].supabase.co/auth/v1/callback
-> - Berechtigungen (delegiert): nur openid, profile und email, also Anmeldung und Basisprofil (Name, Schul-E-Mail). Kein Zugriff
->   auf E-Mails, Dateien, Kalender oder andere Daten.
-> - Administratorzustimmung, damit niemand eine Zustimmungsfrage bekommt
+> Dafür bräuchte ich bitte eine App-Registrierung in Microsoft Entra (entra.microsoft.com):
 >
-> Zurück bräuchte ich die Anwendungs-ID, die Verzeichnis-ID und einen geheimen Clientschlüssel – den Schlüssel bitte
-> persönlich oder in Teams, nicht per E-Mail.
+> 1. Entra ID > App registrations > New registration
+>    - Name: Spanisch-Lernbox
+>    - Kontotyp: Single tenant only (nur Konten unserer Schule)
+>    - Umleitungs-URI vom Typ „Web“: https://[REF].supabase.co/auth/v1/callback
+> 2. API permissions > Microsoft Graph > Delegated permissions
+>    - nur openid, profile und email
+>    - danach bitte „Grant admin consent“ (Administratorzustimmung)
+> 3. Certificates & secrets > Client secrets > New client secret
+>    - möglichst lange Laufzeit (maximal 24 Monate)
 >
-> Gespeichert werden Name, Schul-E-Mail, Lernfortschritt und technische Login-Daten (Zeitpunkt, IP-Adresse) beim Anbieter
-> Supabase, Serverstandort Frankfurt. In der App sieht jede Person nur die eigenen Daten und kann ihr Konto jederzeit löschen;
-> technisch habe nur ich als Betreiber Zugang zur Datenbank. Sie können die App jederzeit in Entra ID deaktivieren.
+> Zurück bräuchte ich:
+> - Application (client) ID
+> - Directory (tenant) ID
+> - den „Value“ des Client secret und sein Ablaufdatum, bitte persönlich oder über Teams, nicht per E-Mail
+>
+> Die App bekommt nur Name und Schul-E-Mail, keinen Zugriff auf Mails, Dateien oder Kalender. Gespeichert werden Name,
+> Schul-E-Mail, Lernfortschritt sowie Zeitpunkt und IP-Adresse der Anmeldung, beim Anbieter Supabase in Frankfurt. Jede Person
+> sieht nur ihre eigenen Daten, Zugang zur Datenbank habe nur ich. Sie können die App jederzeit in Entra deaktivieren.
 >
 > Falls das nicht möglich ist, geben Sie mir bitte kurz Bescheid.
 >
 > Vielen Dank und freundliche Grüße
-> [Name], [Klasse]
+> [Name]
 
 Die IT wird vermutlich nach der Website fragen. Sie ist öffentlich und enthält Inhalte aus *Nuevas Perspectivas* – überleg dir
 vorher, was du dazu sagst.
