@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getVerb, verbs } from '../../content/verbs.ts'
 import { trainerForms, trainerTenses, type TrainerTense } from '../../lib/verbs.ts'
+import Marker from './Marker.tsx'
 
 type Col = TrainerTense | 'gp'
 
@@ -61,10 +62,12 @@ export default function VerbTable() {
             )
           }
           const t = trainerForms(verb, col)
-          const name = col === 'present' ? 'Presente (Basis)' : trainerTenses.find((x) => x.id === col)?.name
+          const tense = trainerTenses.find((x) => x.id === col)!
           return (
             <div className="tense" key={col}>
-              <h4>{name}</h4>
+              <h4>
+                <Marker unit={tense.unit}>{col === 'present' ? 'Presente (Basis)' : tense.name}</Marker>
+              </h4>
               {t ? (
                 <ol className="form-list">
                   {t.forms.map((f, i) => (

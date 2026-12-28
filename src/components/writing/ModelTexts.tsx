@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { getBookUnit } from '../../content/index.ts'
 import type { ModelText, TextType } from '../../content/types.ts'
 import { countWords, markPhrases } from '../../lib/writing.ts'
+import { Rich } from '../Rich.tsx'
 import UnitChips from '../UnitChips.tsx'
 
 const letter = (i: number) => String.fromCharCode(65 + i)
@@ -131,7 +132,11 @@ export default function ModelTexts({ t }: { t: TextType }) {
               </div>
             ))}
             <p className="gram" lang="de">
-              {m.grammar && `Grammatik im Text: ${m.grammar}. `}
+              {m.grammar && (
+                <>
+                  Grammatik im Text: <Rich text={m.grammar} links />.{' '}
+                </>
+              )}
               {words} Wörter.
             </p>
           </div>

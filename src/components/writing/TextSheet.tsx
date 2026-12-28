@@ -53,7 +53,7 @@ export default function TextSheet({ t }: { t: TextType }) {
           {part.part}
         </h3>
         <p>
-          <Rich text={part.tip} />
+          <Rich text={part.tip} links />
         </p>
         <Phrases items={part.phrases} />
         {headings && (

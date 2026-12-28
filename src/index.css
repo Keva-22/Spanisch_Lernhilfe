@@ -1361,11 +1361,148 @@ ul.clean,
 }
 
 /* ---------- Grammatik-Tab ---------- */
-.topics {
-  margin: 0 0 var(--space-5);
+/* Zwei Farbzeichen: Reiter in der Buchfarbe = Unidad (--uc), Textmarker = Grammatik-Thema (--mark, aus themes.ts) */
+.unit-band {
+  background: color-mix(in srgb, var(--uc) 13%, var(--bg));
+  border-bottom: 3px solid var(--uc);
 }
-.register + .lead {
-  margin: var(--space-3) 0;
+.unit-tab {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 46px;
+  background: var(--uc);
+  color: var(--uc-ink);
+  font-weight: 600;
+}
+.mark-band {
+  background: var(--mark);
+  border-radius: 2px 9px 3px 11px / 8px 3px 10px 4px;
+}
+.marker {
+  margin-left: -6px;
+  padding: 1px 8px 1px 6px;
+  background: var(--mark);
+  color: var(--ink);
+  border-radius: 2px 7px 3px 8px / 6px 3px 8px 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Übersicht: am Handy klappt man einen Block auf, ab 700px stehen alle offen in Spalten */
+.groups {
+  display: grid;
+  gap: var(--space-2);
+}
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.group[open] {
+  padding-bottom: var(--space-3);
+}
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  padding-right: var(--space-3);
+}
+.group-head.mark-band {
+  padding-left: var(--space-4);
+}
+.group-head h3 {
+  flex: 1;
+  margin: 0;
+  padding: 7px 0;
+  font-size: 19px;
+  text-wrap: wrap;
+}
+.group-head small,
+.topic-head small {
+  display: block;
+  font: 400 var(--size-note) / 1.35 var(--sans);
+}
+.group-head .es {
+  font-family: var(--serif);
+}
+.unit-band small {
+  color: var(--mute);
+}
+.if-closed {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.group[open] .if-closed,
+.group:not([open]) .if-open {
+  display: none;
+}
+.group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.group a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  padding: 7px var(--space-3) 7px var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.group a > span {
+  flex: 1;
+  text-wrap: balance;
+}
+.group a:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.group a small {
+  flex: none;
+  font-size: var(--size-note);
+  font-weight: 400;
+  color: var(--mute);
+}
+/* relative: sonst verortet Safari den Vorlesetext (.sr-only) in Spalten falsch und die Seite wird viel zu lang */
+.group .share {
+  position: relative;
+  color: var(--ok);
+  font-variant-numeric: tabular-nums;
+}
+.group .fresh {
+  font-weight: 500;
+}
+/* ein Thema */
+.topic-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 52px;
+  margin-bottom: var(--space-5);
+}
+.topic-head h2 {
+  flex: 1;
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+}
+.topic-unit {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.topic-unit summary {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.topic-unit h3 {
+  margin: 0;
 }
 .topic {
   display: grid;
@@ -1373,14 +1510,11 @@ ul.clean,
   gap: var(--space-6);
   align-items: start;
 }
-.topic-unit + .topic-unit {
-  margin-top: var(--space-6);
-}
-.topic-unit h3 {
-  font-size: var(--size-h2);
-}
 .expl ul {
   margin: var(--space-2) 0 var(--space-4);
+}
+.expl > :first-child {
+  margin-top: 0;
 }
 .quiz {
   position: sticky;
@@ -1410,6 +1544,10 @@ ul.clean,
 }
 .trainer .icard {
   margin: var(--space-3) 0;
+}
+.trainer .marker {
+  align-self: center;
+  line-height: 1.6;
 }
 .trainer .icard.short {
   --rows: 4;
@@ -1932,6 +2070,18 @@ ul.clean,
 .subtabs a.active {
   color: var(--ink);
   border-bottom-color: var(--ink);
+}
+
+/* Titel der Einheit in der Farbe ihres Themas */
+.unit-head {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.unit-head h1,
+.unit-head p {
+  max-width: none;
+  margin: 0;
+  text-wrap: balance;
 }
 
 /* Nebensachen: eingeklappt über dem Text, am Laptop rechts daneben */
@@ -2467,7 +2617,7 @@ input.is-wrong {
   border-bottom: 1px solid var(--rule);
 }
 .tense-card h3 {
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
 }
 .tense-card p {
   margin: 0 0 var(--space-2);
@@ -2581,6 +2731,30 @@ input.is-wrong {
 @media (min-width: 700px) {
   .tcard.wide {
     grid-column: span 2;
+  }
+  .groups {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+  .group {
+    break-inside: avoid;
+    padding-bottom: var(--space-5);
+  }
+  .group-head {
+    min-height: 48px;
+  }
+  .if-closed,
+  .group:not([open]) .if-closed {
+    display: none;
+  }
+  .group:not([open]) .if-open {
+    display: block;
+  }
+}
+@media (min-width: 1080px) {
+  .groups {
+    columns: 3;
   }
 }
 @media (min-width: 600px) {

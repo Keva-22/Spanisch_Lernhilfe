@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { normalize } from '../../lib/answer.ts'
-import { textOn } from '../../lib/color.ts'
+import { unitColors } from '../../lib/color.ts'
 import { insertChar, spanishInputProps } from '../../lib/input.ts'
 import { getProgress, markWord } from '../../lib/progress.ts'
 import type { VocabMode } from '../../lib/settings.ts'
@@ -107,7 +107,7 @@ export default function VocabTrainer({ pool, mode, dir, open, onShowAll }: Props
     )
   }
 
-  const style = { '--uc': cur.color, '--uc-ink': textOn(cur.color) } as CSSProperties
+  const style = unitColors(cur.color)
   const same = pool.filter((w) => normalize(front(w)) === normalize(front(cur)))
   const solution = [...new Set(same.map(back))].join('  ·  ')
 

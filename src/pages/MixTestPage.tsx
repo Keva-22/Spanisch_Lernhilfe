@@ -1,10 +1,10 @@
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import TestRunner, { type TestItem } from '../components/TestRunner.tsx'
 import { bookUnits, getBookUnit, getUnit, units, unitNumber, unitsOfGrade } from '../content/index.ts'
 import { getBook, grades } from '../content/meta.ts'
 import type { BookUnit, Unit } from '../content/types.ts'
-import { textOn } from '../lib/color.ts'
+import { unitColors } from '../lib/color.ts'
 import { recordMix, useProgress } from '../lib/progress.ts'
 import { shuffle } from '../lib/random.ts'
 import { defaultInstruction } from '../lib/tasks.ts'
@@ -130,7 +130,7 @@ export default function MixTestPage() {
                   key={b.id}
                   type="button"
                   className="chip uc multi"
-                  style={{ '--uc': b.color, '--uc-ink': textOn(b.color) } as CSSProperties}
+                  style={unitColors(b.color)}
                   aria-pressed={grammarOf(b).every((id) => chosen.includes(id))}
                   onClick={() => toggleBook(b)}
                 >

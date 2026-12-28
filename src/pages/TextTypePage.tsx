@@ -32,7 +32,7 @@ export default function TextTypePage() {
             <li key={part.part}>
               <h3>{part.part}</h3>
               <p>
-                <Rich text={part.tip} />
+                <Rich text={part.tip} links />
               </p>
               <ul className="phrase-list">
                 {part.phrases.map((p) => (
@@ -57,7 +57,7 @@ export default function TextTypePage() {
               <li key={part.part}>
                 <h3>{part.part}</h3>
                 <p>
-                  <Rich text={part.tip} />
+                  <Rich text={part.tip} links />
                 </p>
               </li>
             ))}

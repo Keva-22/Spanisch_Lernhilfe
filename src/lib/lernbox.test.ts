@@ -145,7 +145,7 @@ describe('Lernplan', () => {
     expect(days.at(-1)?.date).toBe('2026-12-07')
     expect(days.at(-1)?.items[0].text).toMatch(/Unsichere/)
     expect(days.at(-2)?.items.some((i) => i.to?.startsWith('/mix'))).toBe(true)
-    expect(days.flatMap((d) => d.items).some((i) => i.to === '/grammar?u=b1-u1&t=future')).toBe(true)
+    expect(days.flatMap((d) => d.items).some((i) => i.to === '/grammar?u=b1-u1&t=0')).toBe(true)
   })
 
   it('höchstens 14 Tage, nichts nach der Schularbeit', () => {

@@ -24,9 +24,10 @@ Spanien-Spanisch inkl. *vosotros*. **Nur privat** (Buchinhalte): lokal mit `npm 
      „nur offene Wörter", „ohne passive". Modi: **Karteikarten** (gewusst / unsicher), **Quiz** (4 Antworten), **Tippen**
      (Akzent-Tasten, Artikel-Hinweis), **Liste zum Abdecken** (+ Suche, Drucken). Seitenleiste: „Gewusst" pro Unidad,
      **eigene Vokabeln** aus dem Unterricht.
-  2. **Grammatik** – oben **Konjugations-Trainer** (Zeiten wählbar, inkl. Imperativ bejaht/verneint) und **Verbtabelle**
-     (36 Verben). Darunter die **Grammatik-Themen der gewählten Unidad** (wie im Buch-Inhaltsverzeichnis) → Erklärung +
-     Schnell-Quiz daneben, Link zu Übungen (3 Stufen) und Mini-Test.
+  2. **Grammatik** – drei Bereiche: **Unidades** (Grammatik des Bandes wie im Buch-Inhaltsverzeichnis, Neues fett; ein Thema
+     öffnet „Auf einen Blick" + Schnell-Quiz, Links zu Erklärung, Übungen (3 Stufen) und Mini-Test) · **Themen** (alle Einheiten
+     in neun Farben, z. B. Vergangenheit orange – dieselbe Farbe auf der Erklärungsseite und bei den Verbformen) · **Verben**
+     (**Konjugations-Trainer**, Zeiten wählbar, inkl. Imperativ bejaht/verneint, und **Verbtabelle**, 36 Verben).
   3. **Schreiben** – Textsorten der SRDP mit Aufbau (antippbare Teile → Redemittel), **Themen-Baukasten** pro Unidad,
      **Mustertexte** (Redemittel markierbar), **Schreibtrainer** (Wortzahl, Aufbau-Checks, Entwurf bleibt gespeichert),
      **„Wort zu viel"** (SRDP-Sprachverwendung).
@@ -240,6 +241,7 @@ interface BookWord {
 |---|---|
 | `#/` | Lernbox (Tab Vokabeln) |
 | `#/grammar`, `#/unit/:id`, `#/unit/:id/exercises`, `#/unit/:id/test` | Grammatik-Tab · Einheit · Übungen · Mini-Test |
+| `#/grammar?u=<Unidad>&t=<Nummer>`, `#/grammar?v=units/themes/verbs` | ein Thema der Unidad (0 = erstes) · Bereich öffnen |
 | `#/writing`, `#/writing/:id` | Schreiben · Textsorte |
 | `#/plan` | Schularbeit, Lernplan, Selbsteinschätzung |
 | `#/verbs/:verb`, `#/tenses`, `#/mistakes`, `#/mix`, `#/search`, `#/progress` | Mehr |

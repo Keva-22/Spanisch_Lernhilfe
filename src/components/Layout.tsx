@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { books, getBook } from '../content/meta.ts'
 import { setSettings, useSettings, type Shelf } from '../lib/settings.ts'
 import Countdown from './Countdown.tsx'
@@ -28,7 +28,8 @@ const SHELVES: { id: Shelf; label: string }[] = [
 ]
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const navigate = useNavigate()
   const settings = useSettings()
   const book = settings.shelf === 'fields' ? undefined : getBook(settings.shelf)
 
@@ -52,7 +53,11 @@ export default function Layout() {
                 key={s.id}
                 type="button"
                 aria-pressed={settings.shelf === s.id}
-                onClick={() => setSettings({ shelf: s.id })}
+                onClick={() => {
+                  setSettings({ shelf: s.id })
+                  // ein offenes Grammatik-Thema gehört zu einem Band → zurück zur Übersicht
+                  if (pathname === '/grammar' && search) navigate('/grammar')
+                }}
               >
                 {s.label}
               </button>

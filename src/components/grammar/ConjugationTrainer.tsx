@@ -5,6 +5,7 @@ import { pick } from '../../lib/random.ts'
 import { trainerAnswers, trainerForms, trainerTenses, type TrainerTense } from '../../lib/verbs.ts'
 import { verbs, type Verb } from '../../content/verbs.ts'
 import AccentBar from '../AccentBar.tsx'
+import Marker from './Marker.tsx'
 
 /** haber nur als Hilfsverb – nicht abfragen */
 const POOL = verbs.filter((v) => v.inf !== 'haber')
@@ -57,21 +58,18 @@ export default function ConjugationTrainer() {
   }
 
   const t = q && trainerForms(q.verb, q.tense)
-  const tenseName = (id: TrainerTense) => trainerTenses.find((x) => x.id === id)?.name ?? id
+  const tense = q && trainerTenses.find((x) => x.id === q.tense)
 
   return (
     <div className="trainer">
       <h2>Konjugations-Trainer</h2>
-      {!q || !t ? (
+      {!q || !t || !tense ? (
         <p className="lead">Wähle unten mindestens eine Zeit.</p>
       ) : (
         <div>
           <div className="icard short">
             <span className="tab">
-              <span>
-                {tenseName(q.tense)}
-                {q.tense === 'imp_neg' && ' (mit „no“)'}
-              </span>
+              <Marker unit={tense.unit}>{tense.name}</Marker>
               <span className="num">
                 {score.ok} von {score.n} richtig
               </span>
@@ -89,7 +87,7 @@ export default function ConjugationTrainer() {
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               className={result ? `is-${result}` : undefined}
-              placeholder="Verbform"
+              placeholder={tense.id === 'imp_neg' ? 'Verbform mit „no“' : 'Verbform'}
               aria-label="Verbform"
               readOnly={!!result}
               {...spanishInputProps}

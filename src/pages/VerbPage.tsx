@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import Marker from '../components/grammar/Marker.tsx'
 import { Rich } from '../components/Rich.tsx'
 import SpeakButton from '../components/SpeakButton.tsx'
 import { getUnit } from '../content/index.ts'
@@ -19,7 +20,7 @@ export default function VerbPage() {
   return (
     <div className="page verb-page">
       <p className="crumbs no-print">
-        <Link to="/more">Mehr</Link> › <Link to="/verbs">Verbtabellen</Link> › {verb.inf}
+        <Link to="/grammar?v=verbs">Grammatik</Link> › <Link to="/verbs">Verbtabellen</Link> › {verb.inf}
       </p>
       <div className="page-head">
         <h1>
@@ -52,7 +53,7 @@ export default function VerbPage() {
               <h2>
                 {unit ? (
                   <Link to={`/unit/${unit.id}`} lang="es">
-                    {tense.name}
+                    <Marker unit={unit.id}>{tense.name}</Marker>
                   </Link>
                 ) : (
                   <span lang="es">{tense.name}</span>
@@ -72,7 +73,9 @@ export default function VerbPage() {
           )
         })}
         <div className="tense wide">
-          <h2 lang="es">Imperativo</h2>
+          <h2 lang="es">
+            <Marker unit="imperative-affirmative">Imperativo</Marker>
+          </h2>
           {imperative ? (
             <div className="table-wrap">
               <table className="forms">
